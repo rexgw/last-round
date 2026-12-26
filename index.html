@@ -3109,7 +3109,7 @@ function phone(code){
       count(c,l=>{l.go=performance.now()});const l=L;l.lab??=setInterval(()=>{if(L!==l)return clearInterval(l.lab);const b=$('#tap');if(b&&l.go)b.textContent='Stop'},50);
       $('#tap').onpointerdown=()=>{if(l.go&&mine?.c!==c.id)vote(Math.min(60000,Math.round(Math.abs(performance.now()-l.go-10000))),since())}}],
     frenzy:c=>[`<button class="go tap lav" id="tap">3</button>`,()=>{
-      count(c,l=>{l.n=0;l.on=1;const b=$('#tap');if(b)b.textContent='Tap!';setTimeout(()=>{l.on=0;if(L===l&&mine?.c!==c.id)vote(l.n,since())},5000)});const l=L;
+      count(c,l=>{l.n=0;l.on=1;const b=$('#tap');if(b)b.textContent='Tap!';setTimeout(()=>{l.on=0;if(L===l&&s.ph==='round'&&s.card?.id===c.id&&mine?.c!==c.id)vote(l.n,since())},5000)});const l=L;
       $('#tap').onpointerdown=()=>{if(l.on){l.n++;$('#tap').textContent=l.n}}}],
     memory:c=>{const l=loc(c);return l.hid?[`<h1>What was it?</h1>${textBox('Six digits','Lock it in',1)}`,()=>{onText(v=>vote(v,Math.round(performance.now()-l.hid)));$('#tx').focus()}]:
       [`<p>Remember this</p><div class="phrase huge">${esc(c.x.s)}</div>`,()=>{l.iv??=setTimeout(()=>{l.hid=performance.now();if(L===l)view()},TIME.show*1000)}]},
