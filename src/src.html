@@ -53,6 +53,7 @@ input,select{min-height:48px;border:0;border-radius:12px;padding:10px 14px;backg
 .right{display:flex;flex-direction:column;gap:20px}
 .set{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.set label{flex:1 1 150px;font-size:15px}
 .set select{margin-top:4px}
+.bots{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* table */
 .table{height:100%;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,17vw,330px);gap:12px;padding:12px;grid-template-rows:minmax(0,1fr)}
@@ -101,7 +102,7 @@ const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjk
 const COL=['#ff8a1f','#2f6fed','#12a150','#8e3ccb','#ff5fa2','#00a6a6','#7a4a21','#f2c400','#5b6472','#b5e61d','#1b2a6b','#ff9e8a'];
 const TEAM=['Orange','Blue','Green','Purple','Pink','Teal','Brown','Yellow'];
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-const ini=n=>[...n].slice(0,2).join('');
+const ini=n=>[...n.replace(/^Bot /,'')].slice(0,2).join('');
 const cup=(c,n='')=>`<svg class="cup" viewBox="0 0 60 70" aria-hidden="true"><path d="M7 10h46l-7 56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${c}"/><path d="M41 10h12l-7 56a4 4 0 0 1-4 4h-6z" fill="#0003"/><rect x="3" y="3" width="54" height="11" rx="5.5" fill="#fff" stroke="#0002"/><text x="29" y="47" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="25" fill="#fff" stroke="#0007" stroke-width="3" paint-order="stroke">${esc(n)}</text></svg>`;
 const put=(el,html)=>{if(el&&el._h!==html){el._h=html;el.innerHTML=html;return true}};
 
@@ -135,7 +136,7 @@ let G,net,snd=true,ac;
 const beep=(f,d=.12,t=0)=>{if(!snd)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch{}};
 const P=id=>G.players.find(p=>p.id===id), U=id=>G.units.find(u=>u.id===id);
 const members=u=>G.mode==='solo'?G.players.filter(p=>p.id===u.id):G.players.filter(p=>p.team===u.t);
-const here=p=>Date.now()-(p.seen||0)<40000;
+const here=p=>p.bot||Date.now()-(p.seen||0)<40000;
 const base=()=>location.href.split('#')[0];
 
 function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,len:60,every:2,phase:'lobby',players:[],units:[],bars:{},cur:null,who:null,card:null,votes:{},drinks:{},rules:[],left:0,full:0,turns:0,played:0,water:25*60e3,used:{},paused:false,die:0,steps:0};host()}
@@ -221,14 +222,14 @@ function land(u){
   const i=u.pos,s=SQ[i];G.card=null;
   if(s.k==='bar'){
     const b=G.bars[i];
-    if(!b||!U(b.u)){G.bars[i]={u:u.id,l:1};u.pts+=3;return choose(1,`${u.name} ${team()?'take':'takes'} over ${s.n}`)}
+    if(!b||!U(b.u)){G.bars[i]={u:u.id,l:1};u.pts+=3;return choose(1,`${u.name} takes over ${s.n}`)}
     if(b.u===u.id){if(b.l<3)b.l++;u.pts+=2;return choose(b.l,`${s.n} is now level ${b.l}`)}
     const o=U(b.u);o.pts++;return show(`${s.n} belongs to ${o.name}`,`House pour: ${plural(b.l,'sip')} ${team()?'each for the '+u.name:'for '+u.name}.`,all(u,b.l));
   }
   if(s.k==='door')return choose(3,'Right at the front door');
   if(s.k==='dare'){card('dare',deck('dare'));G.phase='dare';timer(75);pub();return draw()}
   if(s.k==='rule'){const r=deck('rule');G.rules=[r,...G.rules].slice(0,2);return show(r,'New house rule. Break it and take 1 sip. The two newest rules are in play.',{},10)}
-  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} ${team()?'miss':'misses'} a turn, and ${team()?'take':'takes'} 1 sip while waiting.`,all(u,1))}
+  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} misses a turn, and takes 1 sip while waiting.`,all(u,1))}
   if(s.k==='water')return water('Water station');
   if(s.k==='taxi'){let j;do j=rnd(28);while(SQ[j].k==='taxi');u.pos=j;G.phase='move';G.steps=0;G.wait=4;G.taxi=SQ[j].n;pub();return draw()}
   round(s.k);
@@ -263,11 +264,30 @@ function endRound(){
 }
 function over(){G.phase='over';G.card=null;[523,659,784,1046].forEach((f,i)=>beep(f,.25,i*.16));pub();draw()}
 function force(){({roll,choose:()=>give(pick(G.players).id),dare:()=>dare(true),round:endRound,show:next,move:()=>{}})[G.phase]?.()}
-let last=Date.now(),mv=0;
+/* ---- test bots: they live on the host screen and answer like phones do ---- */
+const BOTS=['Bima','Wati','Gus','Olive','Ziggy','Pip','Mochi','Hank','Juno','Taco','Dewi','Otto','Beans','Lulu','Rocky','Sari','Waldo','Nacho','Kiki','Moose','Fern','Dodo','Peaches','Budi'];
+function addBots(n){for(;n>0&&G.players.length<60;n--){const id='bot_'+rid(8),free=BOTS.filter(b=>!G.players.some(p=>p.n==='Bot '+b));onPhone({p:id,t:'join',n:'Bot '+pick(free.length?free:BOTS)});const p=P(id);if(p)p.bot=1}pub();draw()}
+let botKey='',botAt={};
+function runBots(){
+  const key=()=>G.phase+(G.card?.id||'')+G.turns,k=key();if(k!==botKey){botKey=k;botAt={}}
+  for(const p of G.players.filter(p=>p.bot)){
+    if(key()!==k)return;
+    const c=G.card,round=G.phase==='round',mine=G.who===p.id&&/^(roll|choose|dare)$/.test(G.phase);
+    if(botAt[p.id]===0||!(round||mine))continue;
+    if(!botAt[p.id]){botAt[p.id]=Date.now()+(round?(c.k==='tap'?c.d+400+rnd(900):1500+rnd(5000)):G.phase==='dare'?5000+rnd(2000):1500+rnd(1200));continue}
+    if(Date.now()<botAt[p.id])continue;
+    botAt[p.id]=0;const other=()=>pick(G.players.filter(q=>q.id!==p.id)).id;
+    if(G.phase==='roll')onPhone({p:p.id,t:'roll'});
+    else if(G.phase==='choose')onPhone({p:p.id,t:'give',c:c.id,x:other()});
+    else if(G.phase==='dare')onPhone({p:p.id,t:'dare',c:c.id,x:Math.random()<.6});
+    else onPhone({p:p.id,t:'vote',c:c.id,ms:2000+rnd(6000),x:c.k==='likely'?other():c.k==='split'?rnd(2):c.k==='trivia'?(Math.random()<.55?G.ans:rnd(4)):c.k==='guess'?Math.round(G.ans*(.6+Math.random()*.8)):Math.random()<.08?-1:250+rnd(500)});
+  }
+}
+let last=Date.now();
 function tick(){
   const n=Date.now(),dt=Math.min(n-last,2000);last=n;
   if(G.paused||G.phase==='lobby'||G.phase==='over')return;
-  G.played+=dt;
+  G.played+=dt;runBots();
   if(G.phase==='move'){if(G.wait>0){G.wait--;return}return step()}
   G.left-=dt;const b=$('#bar');if(b)b.style.width=Math.max(0,G.left/G.full*100)+'%';
   if(G.left<=0){if(G.phase==='roll'){const p=P(G.who);if(p&&!here(p))p.miss++}force()}
@@ -316,11 +336,13 @@ function lobby(){
   const r=put(app,`<div class="lobby"><div class="right"><div class="qr">${qr()}<div class="code">${G.code}</div></div>${online?'':'<p class="err">This page is running from your computer, so phones can\'t open it. Put the file online first, then open it from its web address.</p>'}${status()}</div>
   <div class="right"><h1>Last Round</h1><p style="margin:0;font-size:clamp(17px,1.7vw,26px)">Scan the code with your phone camera, pick a name, and grab a drink. Any drink counts, water too.</p>
   <div class="crowd">${G.players.map(p=>`<button data-p="${p.id}" title="Remove or move ${esc(p.n)}"><i>${cup(p.c,ini(p.n))}</i><span>${esc(p.n)}</span></button>`).join('')||'<p style="grid-column:1/-1">Nobody is in yet. Cups show up here as people join.</p>'}</div>
+  <div class="bots">Testing alone? <button class="ghost" id="b1">Add a bot</button><button class="ghost" id="b5">Add 5 bots</button>${G.players.some(p=>p.bot)?'<button class="ghost" id="b0">Remove all bots</button>':''}</div>
   <div class="set">${sel('mode','Play as',[['teams','Teams'],['solo','Everyone solo']],G.mode)}${G.mode==='teams'?sel('nt','Teams',[2,3,4,5,6,7,8].map(n=>[n,n]),G.nt):''}${sel('len','Length',[[30,'30 minutes'],[60,'60 minutes'],[90,'90 minutes'],[0,'Until I end it']],G.len)}${sel('every','Whole-room round',[[1,'After every turn'],[2,'Every 2 turns'],[3,'Every 3 turns'],[5,'Every 5 turns']],G.every)}
   <button class="go" id="start"${G.players.length<2?' disabled':''}>Start with ${G.players.length}</button></div></div></div>`);
   if(!r)return;
   for(const k of['nt','len','every'])if($('#'+k))$('#'+k).onchange=e=>{G[k]=+e.target.value;if(k==='nt')G.players.forEach((p,i)=>{if(p.team>=G.nt)p.team=i%G.nt});paint();pub();draw()};
   $('#mode').onchange=e=>{G.mode=e.target.value;G.players.forEach(p=>p.own=0);paint();pub();draw()};
+  $('#b1').onclick=()=>addBots(1);$('#b5').onclick=()=>addBots(5);if($('#b0'))$('#b0').onclick=()=>{G.players=G.players.filter(p=>!p.bot);pub();draw()};
   $('#start').onclick=start;app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>person(b.dataset.p));
 }
 function finale(){
