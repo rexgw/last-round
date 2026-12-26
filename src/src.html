@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Round</title>
+<meta name="description" content="A house-party board game. One big screen, and everyone plays on their phone.">
+<meta name="theme-color" content="#d9232e">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#d9232e;--dark:#a5131f;--ink:#241013;--sun:#ffd23f;--sky:#a9e0f7;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+@font-face{font-family:'Lilita One';src:url(data:font/woff2;base64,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) format('woff2')}
+html,body,#app{height:100%}
+body{margin:0;background:var(--red);color:var(--w);font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:"Lilita One",Rubik,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:var(--ink)}
+button{min-height:48px;border:0;border-radius:14px;background:var(--w);padding:10px 18px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--sun);font:400 26px/1.1 "Lilita One",Rubik,sans-serif;padding:16px 26px;box-shadow:0 5px 0 #b98a00}
+button.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+button:disabled{opacity:.45}
+button.ghost{background:var(--dark);color:var(--w)}
+input,select{min-height:48px;border:0;border-radius:12px;padding:10px 14px;background:var(--w);width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.cup{display:block;width:100%;height:auto;overflow:visible}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* phone and start */
+.phone{max-width:520px;min-height:100%;margin:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:16px}
+.phone .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.phone h1{font-size:clamp(34px,10vw,52px)}
+.phone p{margin:0}
+.me{display:flex;align-items:center;gap:10px;font-weight:600}.me i{width:30px;flex:none}.me span{margin-left:auto}
+.opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts button{min-height:58px;overflow-wrap:anywhere}
+.opts .on{outline:4px solid var(--sun)}
+.num{font-size:34vw;font-size:min(34vw,180px);line-height:.9}
+.drink{background:var(--sun);color:var(--ink)}
+.time{height:8px;border-radius:9px;background:var(--dark);overflow:hidden}.time b{display:block;height:100%;background:var(--sun)}
+.tap{flex:1;font-size:44px!important;min-height:50vh}.tap.now{background:#fff;box-shadow:none}
+.err{background:var(--w);color:var(--ink);border-radius:12px;padding:12px 14px}
+
+/* lobby */
+.lobby{min-height:100%;display:grid;grid-template-columns:minmax(300px,30vw) minmax(0,1fr);gap:3vw;padding:3vw}
+.lobby h1{font-size:clamp(40px,6vw,104px)}
+.qr{background:#fff;border-radius:22px;padding:14px;color:var(--ink);text-align:center}
+.qr svg{width:100%;height:auto;display:block}
+.code{font:400 clamp(34px,4.4vw,70px)/1 "Lilita One",sans-serif;letter-spacing:.08em}
+.crowd{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;align-content:start;flex:1}
+.crowd button{background:none;color:#fff;padding:0;min-height:0}.crowd button:hover{opacity:.6}
+.crowd i{display:block;width:62%;margin:0 auto 6px}
+.crowd span{display:block;overflow-wrap:anywhere;font-size:15px;line-height:1.15}
+.right{display:flex;flex-direction:column;gap:20px}
+.set{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.set label{flex:1 1 150px;font-size:15px}
+.set select{margin-top:4px}
+
+/* table */
+.table{height:100%;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,17vw,330px);gap:12px;padding:12px;grid-template-rows:minmax(0,1fr)}
+.board{position:relative;container-type:size}
+.tiles{position:absolute;inset:0;display:grid;grid-template:repeat(6,minmax(0,1fr))/repeat(10,minmax(0,1fr));gap:5px}
+.t{background:var(--w);color:var(--ink);border-radius:9px;padding:.5cqw;font-weight:600;font-size:max(11px,1.15cqw);line-height:1.08;overflow:hidden;overflow-wrap:anywhere;border-bottom:.8cqh solid #e3d5d6}
+.t.x{background:var(--sun);border-color:#d9a900}.t.r{background:var(--sky);border-color:#74bcd9}.t.k{background:var(--ink);color:#fff;border-color:#000}
+.t small{display:block;font-weight:400;font-size:max(10px,.95cqw)}
+.stage{grid-area:2/2/6/10;background:var(--dark);border-radius:16px;padding:2cqw 3cqw;display:flex;flex-direction:column;justify-content:center;gap:1.3cqw;text-align:center;overflow:hidden}
+.stage h2{font-size:min(4.6cqw,9cqh)}.stage p{margin:0;font-size:min(2.1cqw,4.2cqh);line-height:1.3}
+.stage .who{color:var(--sun);font-weight:600}
+.stage .opt{display:grid;grid-template-columns:1fr 1fr;gap:1cqw}.stage .opt div{background:#fff;color:var(--ink);border-radius:12px;padding:1cqw;font-weight:600;font-size:min(2cqw,4cqh)}
+.stage .opt .ok{background:var(--sun)}
+.stage .dr{display:flex;flex-wrap:wrap;gap:.7cqw;justify-content:center;max-height:22cqh;overflow:hidden}
+.stage .dr b{background:var(--sun);color:var(--ink);border-radius:99px;padding:.4cqw 1.3cqw;font-size:min(1.8cqw,3.6cqh)}
+.dice{display:inline-grid;grid-template-columns:repeat(3,1fr);width:min(8cqw,14cqh);aspect-ratio:1;background:#fff;border-radius:20%;padding:12%;padding:1.1cqw;margin:0 auto;gap:4%}
+.dice i{border-radius:50%}.dice .p{background:var(--ink)}
+.tok{position:absolute;transition:left .24s,top .24s;transform:translate(-50%,-50%);z-index:2}
+.tok.cur{z-index:5;filter:drop-shadow(0 0 0 #fff);transform:translate(-50%,-60%) scale(1.5)}
+.side{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.side .qr{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;padding:8px;border-radius:14px;font-size:14px;line-height:1.2}
+.side .code{font-size:26px}
+.sc{flex:1;overflow:auto;background:var(--dark);border-radius:14px;padding:10px 12px}
+.sc div{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:16px}.sc i{width:18px;flex:none}.sc span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rules{background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.25}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ctl button{padding:8px;min-height:44px;font-size:15px}.ctl .wide{grid-column:1/-1;background:var(--sun)}
+.over{min-height:100%;padding:4vw;display:flex;flex-direction:column;gap:3vw;justify-content:center;text-align:center}
+.over h1{font-size:clamp(44px,8vw,130px)}
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.aw div{background:#fff;color:var(--ink);border-radius:20px;padding:22px}.aw h3{font-size:clamp(26px,3vw,48px)}.aw i{display:block;width:70px;margin:0 auto 12px}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(560px,92vw);color:var(--ink)}dialog::backdrop{background:#240609cc}
+dialog .opts button{background:#f3e6e7}
+@media(max-width:820px){.lobby{grid-template-columns:minmax(0,1fr)}.table{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}.board{height:70vh}}
+</style></head><body>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<script>/*LIB_MQTT*/</script>
+<script>/*LIB_QR*/</script>
+<script>/*CARDS*/</script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const COL=['#ff8a1f','#2f6fed','#12a150','#8e3ccb','#ff5fa2','#00a6a6','#7a4a21','#f2c400','#5b6472','#b5e61d','#1b2a6b','#ff9e8a'];
+const TEAM=['Orange','Blue','Green','Purple','Pink','Teal','Brown','Yellow'];
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const ini=n=>[...n].slice(0,2).join('');
+const cup=(c,n='')=>`<svg class="cup" viewBox="0 0 60 70" aria-hidden="true"><path d="M7 10h46l-7 56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${c}"/><path d="M41 10h12l-7 56a4 4 0 0 1-4 4h-6z" fill="#0003"/><rect x="3" y="3" width="54" height="11" rx="5.5" fill="#fff" stroke="#0002"/><text x="29" y="47" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="25" fill="#fff" stroke="#0007" stroke-width="3" paint-order="stroke">${esc(n)}</text></svg>`;
+const put=(el,html)=>{if(el&&el._h!==html){el._h=html;el.innerHTML=html;return true}};
+
+/* ---- network: every message goes through two free public relays, so one can fail ---- */
+const Q=new URLSearchParams(location.search);
+const RELAYS=Q.get('b')?Q.get('b').split(','):['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+function link(code,sub,onmsg,onup){
+  const base='lastround-game-v1/'+code, seen=new Set(), cs=RELAYS.map(u=>{
+    const c=mqtt.connect(u,{clientId:'lr_'+rid(14),clean:true,reconnectPeriod:2000,connectTimeout:8000,keepalive:20});
+    c.on('connect',()=>c.subscribe(base+'/'+sub,{qos:1},()=>onup()));
+    c.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch{return}
+      if(!m||typeof m!=='object')return;if(m.mid){if(seen.has(m.mid))return;seen.add(m.mid);if(seen.size>3000)seen.delete(seen.values().next().value)}
+      onmsg(m)});
+    c.on('error',()=>{}); return c});
+  return {send(to,m){m.mid=rid(10);const s=JSON.stringify(m);cs.forEach(c=>c.connected&&c.publish(base+'/'+to,s,{qos:to==='s'?0:1}))},
+    up:()=>cs.filter(c=>c.connected).length, wake(){cs.forEach(c=>{if(!c.connected)try{c.reconnect()}catch{}})}, end(){cs.forEach(c=>c.end(true))}};
+}
+let lock;const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
+
+/* ---- board ---- */
+const B=n=>({k:'bar',n}), S=(k,n,s)=>({k,n,s});
+const SQ=[S('door','Front door','Land here: hand out 3'),B('The Sticky Floor'),S('dare','Dare'),B('Kitchen Island'),S('likely','Most likely to'),B('Fridge Raid'),S('rule','New house rule'),B('Couch Club'),S('dare','Dare'),S('queue','Washroom line','Miss a turn'),
+ B('Karaoke Corner'),S('split','This or that'),B('Balcony Bar'),S('trivia','Trivia'),
+ S('water','Water station','Everyone, water'),B('Bean Bag Lounge'),S('dare','Dare'),B('The Loud Neighbour'),S('tap','Fastest thumb'),B('Laundry Rave'),S('rule','New house rule'),B('The Last Chip'),S('dare','Dare'),S('taxi','Taxi','Ride to a random square'),
+ B('Garage Disco'),S('guess','Closest guess'),B('Hallway Hangout'),S('likely','Most likely to')];
+const cell=i=>i<10?[i,0]:i<14?[9,i-9]:i<24?[23-i,5]:[0,28-i];
+const ROUND=['likely','split','trivia','tap','guess'];
+
+/* ================= HOST ================= */
+let G,net,snd=true,ac;
+const beep=(f,d=.12,t=0)=>{if(!snd)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch{}};
+const P=id=>G.players.find(p=>p.id===id), U=id=>G.units.find(u=>u.id===id);
+const members=u=>G.mode==='solo'?G.players.filter(p=>p.id===u.id):G.players.filter(p=>p.team===u.t);
+const here=p=>Date.now()-(p.seen||0)<40000;
+const base=()=>location.href.split('#')[0];
+
+function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,len:60,every:2,phase:'lobby',players:[],units:[],bars:{},cur:null,who:null,card:null,votes:{},drinks:{},rules:[],left:0,full:0,turns:0,played:0,water:25*60e3,used:{},paused:false,die:0,steps:0};host()}
+function host(){
+  net?.end();net=link(G.code,'c',onPhone,()=>{pub();draw()});
+  awake();setInterval(tick,250);setInterval(()=>send(),4000);
+  addEventListener('keydown',e=>{if(e.code==='Space'&&G.phase!=='lobby'&&G.phase!=='over'&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();force()}});
+  draw();
+}
+let pubT;
+function pub(){G.v=Math.max(G.v+1,Date.now());store.set('lr_host',{at:Date.now(),G});clearTimeout(pubT);pubT=setTimeout(send,50)}
+function send(){
+  const c=G.card, hide=G.phase==='round';
+  net.send('s',{v:G.v,ph:G.phase,mode:G.mode,nt:G.nt,pl:G.players.map(p=>[p.id,p.n,p.c,p.team,p.sips]),un:G.units.map(u=>[u.id,u.pts]),
+    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,t:hide?undefined:c.t},left:G.paused?null:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},rules:G.rules});
+}
+const num=(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b;
+function onPhone(m){
+  if(typeof m.p!=='string'||m.p.length>20)return;
+  const p=P(m.p); if(p){p.seen=Date.now();p.miss=0}
+  if(m.t==='hi'){send();return}
+  if(m.t==='join'&&typeof m.n==='string'){
+    let n=m.n.replace(/\s+/g,' ').trim().slice(0,14); if(!n)return;
+    let k=2,b=n;while(G.players.some(q=>q.id!==m.p&&q.n.toLowerCase()===n.toLowerCase()))n=b.slice(0,12)+' '+k++;
+    if(p)p.n=n;else{
+      if(G.players.length>=60)return;
+      const q={id:m.p,n,c:'',team:0,sips:0,seen:Date.now(),miss:0};
+      q.team=num(m.team,0,G.nt-1)?Math.floor(m.team):smallest();
+      G.players.push(q);paint();
+      if(G.phase!=='lobby'&&G.mode==='solo')G.units.push(unit(q));
+      beep(500+30*G.players.length);
+    }
+    pub();draw();return}
+  if(!p)return;
+  if(m.t==='roll'&&G.phase==='roll'&&G.who===p.id)roll();
+  else if(m.t==='give'&&G.phase==='choose'&&G.who===p.id&&P(m.x)&&m.c===G.card.id)give(m.x);
+  else if(m.t==='dare'&&G.phase==='dare'&&G.who===p.id&&m.c===G.card.id)dare(!!m.x);
+  else if(m.t==='vote'&&G.phase==='round'&&m.c===G.card.id&&!G.votes[p.id]){
+    const k=G.card.k, x=m.x;
+    if(k==='likely'?!P(x):k==='guess'?!num(x,-1e9,1e9):k==='tap'?!num(x,-1,20000):!num(x,0,3))return;
+    G.votes[p.id]={x,ms:num(m.ms,0,60000)?m.ms:60000};pub();draw();
+    if(G.players.filter(here).every(q=>G.votes[q.id])&&G.left>900)G.left=900;
+  }
+}
+const smallest=()=>{const c=Array(G.nt).fill(0);G.players.forEach(p=>c[p.team]++);return c.indexOf(Math.min(...c))};
+const paint=()=>G.players.forEach((p,i)=>p.c=G.mode==='teams'?COL[p.team]:p.c&&p.own?p.c:(p.own=1,COL[i%COL.length]));
+const unit=p=>({id:p.id,name:p.n,c:p.c,pos:0,pts:0,skip:false,ri:0});
+function start(){
+  if(G.players.length<2)return; beep(520);beep(660,.12,.12);beep(780,.2,.24);
+  if(G.mode==='solo')G.units=G.players.map(unit).sort(()=>Math.random()-.5);
+  else G.units=TEAM.slice(0,G.nt).map((n,i)=>({id:'t'+i,t:i,name:n+' team',c:COL[i],pos:0,pts:0,skip:false,ri:0}));
+  next();
+}
+const timer=s=>{G.left=G.full=s*1000};
+function next(){
+  G.drinks={};G.votes={};G.die=0;
+  if(G.len&&G.played>=G.len*60e3)return over();
+  if(G.played>G.water){G.water=G.played+25*60e3;return water('Water break')}
+  if(G.turns&&G.turns%G.every===0&&G.rd!==G.turns){G.rd=G.turns;return round(ROUND[(G.rn=(G.rn??rnd(5))+1)%5])}
+  if(!G.units.length||!G.players.length){G.phase='show';G.card={id:rid(4),k:'msg',q:'Waiting for players',d:'Scan the code to jump in.'};timer(15);pub();return draw()}
+  let i=G.units.findIndex(u=>u.id===G.cur);
+  if(i<0)i=(G.ci??0)-1;
+  for(let n=0;n<G.units.length*2;n++){
+    i=(i+1)%G.units.length;const u=G.units[i],ms=members(u),act=ms.filter(p=>p.miss<2);
+    if(!ms.length||(!act.length&&n<G.units.length))continue;
+    if(u.skip){u.skip=false;if(n<G.units.length)continue}
+    const l=act.length?act:ms;
+    G.cur=u.id;G.ci=i;G.who=l[u.ri++%l.length].id;break}
+  G.turns++;G.phase='roll';G.card=null;timer(25);beep(700);pub();draw();
+}
+function roll(){G.die=1+rnd(6);G.steps=G.die;G.phase='move';G.left=0;beep(300,.08);beep(360,.08,.08);beep(420,.1,.16);pub();draw()}
+function step(){
+  const u=U(G.cur);if(!u)return next();
+  if(G.steps>0){G.steps--;u.pos=(u.pos+1)%28;if(!u.pos)u.pts+=2;beep(260+G.steps*30,.06);return draw()}
+  land(u);
+}
+const deck=k=>{const a=CARDS[k];let s=G.used[k]||[];if(s.length>=a.length)s=[];const f=a.map((_,i)=>i).filter(i=>!s.includes(i)),i=pick(f);G.used[k]=[...s,i];return a[i]};
+const card=(k,q,o={})=>G.card={id:rid(6),k,q,...o};
+function show(q,d,dr={},s=8){card('msg',q,{d,o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
+const all=(u,n)=>Object.fromEntries(members(u).map(p=>[p.id,n]));
+const team=()=>G.mode==='teams';
+function land(u){
+  const i=u.pos,s=SQ[i];G.card=null;
+  if(s.k==='bar'){
+    const b=G.bars[i];
+    if(!b||!U(b.u)){G.bars[i]={u:u.id,l:1};u.pts+=3;return choose(1,`${u.name} ${team()?'take':'takes'} over ${s.n}`)}
+    if(b.u===u.id){if(b.l<3)b.l++;u.pts+=2;return choose(b.l,`${s.n} is now level ${b.l}`)}
+    const o=U(b.u);o.pts++;return show(`${s.n} belongs to ${o.name}`,`House pour: ${plural(b.l,'sip')} ${team()?'each for the '+u.name:'for '+u.name}.`,all(u,b.l));
+  }
+  if(s.k==='door')return choose(3,'Right at the front door');
+  if(s.k==='dare'){card('dare',deck('dare'));G.phase='dare';timer(75);pub();return draw()}
+  if(s.k==='rule'){const r=deck('rule');G.rules=[r,...G.rules].slice(0,2);return show(r,'New house rule. Break it and take 1 sip. The two newest rules are in play.',{},10)}
+  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} ${team()?'miss':'misses'} a turn, and ${team()?'take':'takes'} 1 sip while waiting.`,all(u,1))}
+  if(s.k==='water')return water('Water station');
+  if(s.k==='taxi'){let j;do j=rnd(28);while(SQ[j].k==='taxi');u.pos=j;G.phase='move';G.steps=0;G.wait=4;G.taxi=SQ[j].n;pub();return draw()}
+  round(s.k);
+}
+function water(t){show(t,'Everyone drinks a glass of water. Refill your cups, the game waits 30 seconds.',{},30)}
+function choose(n,q){card('give',q,{n});G.phase='choose';timer(20);pub();draw()}
+function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} drinks ${n}`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n},6)}
+function dare(ok){const p=P(G.who),u=U(G.cur);if(ok){u.pts+=2;show(`${p?.n??'Someone'} did it`,'2 points. Give them some noise.',{},5)}else show(`${p?.n??'Someone'} drinks 2`,'The dare got the better of them.',p?{[p.id]:2}:{},6)}
+function round(k){
+  G.votes={};const c=deck(k);
+  if(k==='likely')card(k,`Who's most likely to ${c}?`);
+  if(k==='split')card(k,'This or that?',{o:c});
+  if(k==='trivia'){const o=c[1].map((x,i)=>[x,i]).sort(()=>Math.random()-.5);card(k,c[0],{o:o.map(x=>x[0])});G.ans=o.findIndex(x=>x[1]===0)}
+  if(k==='guess'){card(k,c[0]);G.ans=c[1]}
+  if(k==='tap')card(k,'Fastest thumb',{d:2000+rnd(4000)});
+  G.phase='round';timer({likely:25,split:18,trivia:20,guess:30,tap:14}[k]);beep(520);beep(780,.15,.12);pub();draw();
+}
+const win=(id,n)=>{const p=P(id);if(!p)return;const u=team()?G.units.find(u=>u.t===p.team):U(id);if(u)u.pts+=n};
+const names=ids=>{const n=ids.map(i=>P(i)?.n).filter(Boolean);return n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]||'Nobody'};
+function endRound(){
+  const k=G.card.k,V=Object.entries(G.votes).filter(([id])=>P(id)),d={};
+  if(!V.length)return show('Nobody answered','Everyone drinks 1 for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
+  if(k==='likely'){const c={};V.forEach(([,v])=>{if(P(v.x))c[v.x]=(c[v.x]||0)+1});const m=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(x=>c[x]===m);w.forEach(x=>d[x]=2);return show(`${names(w.slice(0,4))}${w.length>4?' and more':''}`,`${G.card.q.replace("Who's most",'Most').replace('?','')}. ${plural(m,'vote')}, 2 sips.`,d)}
+  if(k==='split'){const a=V.filter(([,v])=>v.x===0),b=V.filter(([,v])=>v.x===1),o=G.card.o,l=a.length===b.length||!a.length||!b.length?V:a.length<b.length?a:b;l.forEach(([id])=>d[id]=1);
+    return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all drink 1.':`"${o[l===a?0:1]}" is the minority. Drink 1.`),d)}
+  if(k==='trivia'){const r=V.filter(([,v])=>v.x===G.ans).sort((a,b)=>a[1].ms-b[1].ms);V.forEach(([id,v])=>{if(v.x!==G.ans)d[id]=1});if(r[0])win(r[0][0],2);G.card.a=G.ans;
+    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and earns 2 points. Wrong answers drink 1.`:'Nobody got it. Drink 1.',d,9)}
+  if(k==='guess'){const s=V.map(([id,v])=>[id,Math.abs(v.x-G.ans),v.x]).sort((a,b)=>a[1]-b[1]);win(s[0][0],2);if(s.length>1){const f=s.at(-1)[1];if(f>s[0][1])s.filter(x=>x[1]===f).forEach(x=>d[x[0]]=2)}
+    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and earns 2 points. Furthest away drinks 2.`,d,9)}
+  const f=V.filter(([,v])=>v.x<0),g=V.filter(([,v])=>v.x>=0).sort((a,b)=>a[1].x-b[1].x);f.forEach(([id])=>d[id]=2);if(g[0])win(g[0][0],2);if(g.length>1)d[g.at(-1)[0]]=2;
+  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?'2 points for the win. ':''}Slowest thumb${f.length?' and early tappers drink':' drinks'} 2.`,d,9);
+}
+function over(){G.phase='over';G.card=null;[523,659,784,1046].forEach((f,i)=>beep(f,.25,i*.16));pub();draw()}
+function force(){({roll,choose:()=>give(pick(G.players).id),dare:()=>dare(true),round:endRound,show:next,move:()=>{}})[G.phase]?.()}
+let last=Date.now(),mv=0;
+function tick(){
+  const n=Date.now(),dt=Math.min(n-last,2000);last=n;
+  if(G.paused||G.phase==='lobby'||G.phase==='over')return;
+  G.played+=dt;
+  if(G.phase==='move'){if(G.wait>0){G.wait--;return}return step()}
+  G.left-=dt;const b=$('#bar');if(b)b.style.width=Math.max(0,G.left/G.full*100)+'%';
+  if(G.left<=0){if(G.phase==='roll'){const p=P(G.who);if(p&&!here(p))p.miss++}force()}
+}
+function kick(id){
+  G.players=G.players.filter(p=>p.id!==id);
+  if(G.mode==='solo'&&G.phase!=='lobby'){const i=G.units.findIndex(u=>u.id===id);if(i>=0){G.units.splice(i,1);if(i<=G.ci)G.ci--;for(const b in G.bars)if(G.bars[b].u===id)delete G.bars[b];if(G.cur===id){G.cur=null;G.ci++}}}
+  if(G.who===id&&G.phase!=='lobby'&&G.phase!=='over'){next();return}
+  pub();draw();
+}
+const qr=()=>{const q=qrcode(0,'M');q.addData(base()+'#'+G.code);q.make();return q.createSvgTag({scalable:true,margin:2})};
+const status=()=>net.up()?'':'<p class="err">Connecting to the relay. If this stays, check the wifi on this computer.</p>';
+
+function draw(){
+  if(G.phase==='lobby')return lobby();
+  if(G.phase==='over')return finale();
+  if(!$('.table')){app._h=null;app.innerHTML=`<div class="table"><div class="board"><div class="tiles">${SQ.map((s,i)=>{const[c,r]=cell(i);return`<div class="t ${s.k==='bar'?'':s.k==='dare'||s.k==='rule'?'x':ROUND.includes(s.k)?'r':'k'}" id="q${i}" style="grid-area:${r+1}/${c+1}"></div>`}).join('')}<section class="stage" id="stage" aria-live="polite"></section></div><div id="toks"></div></div>
+  <aside class="side"><div class="qr">${qr()}<div>Scan to join<div class="code">${G.code}</div></div></div><div class="sc" id="sc"></div><div class="rules" id="rules"></div>
+  <div class="ctl"><button class="wide" id="force"></button><button id="pause"></button><button id="sound"></button><button id="ppl">Players</button><button id="end">End game</button></div></aside></div>`;
+    $('#force').onclick=e=>{e.target.blur();force()};$('#pause').onclick=e=>{e.target.blur();G.paused=!G.paused;pub();draw()};$('#sound').onclick=()=>{snd=!snd;draw()};$('#ppl').onclick=people;
+    $('#end').onclick=()=>ask('End the game now?','Show the winners',over)}
+  SQ.forEach((s,i)=>{const b=G.bars[i],o=b&&U(b.u),e=$('#q'+i);put(e,`${s.n}<small>${o?`${esc(o.name)}, ${plural(b.l,'sip')}`:s.s||(s.k==='bar'?'Up for grabs':'')}</small>`);if(s.k==='bar')e.style.borderColor=o?o.c:''});
+  const by={};G.units.forEach(u=>(by[u.pos]??=[]).push(u));
+  const T=$('#toks');G.units.forEach(u=>{let e=document.getElementById('k_'+u.id);if(!e){e=document.createElement('div');e.id='k_'+u.id;e.className='tok';e.innerHTML=cup(u.c,ini(u.name));T.append(e)}
+    const g=by[u.pos],j=g.indexOf(u),n=g.length,cols=n<4?n:n<9?4:7,w=n<4?2.7:n<9?2.1:1.25,[c,r]=cell(u.pos);
+    e.style.width=w+'cqw';e.style.left=(c+.5+((j%cols)-(Math.min(n,cols)-1)/2)*(.86/Math.max(cols,3)))*10+'%';e.style.top=(r+(n<9?.75:.88)-Math.floor(j/cols)*(n<9?.27:.14))*100/6+'%';e.classList.toggle('cur',u.id===G.cur&&/roll|move/.test(G.phase))});
+  [...T.children].forEach(e=>{if(!U(e.id.slice(2)))e.remove()});
+  put($('#sc'),[...G.units].sort((a,b)=>b.pts-a.pts).map(u=>`<div><i>${cup(u.c)}</i><span>${esc(u.name)}</span><b>${u.pts}</b></div>`).join(''));
+  put($('#rules'),`<b>House rules</b><br>${G.rules.map(esc).join('<br>')||'None yet.'}`);
+  put($('#pause'),G.paused?'Resume':'Pause');put($('#sound'),snd?'Mute':'Unmute');
+  put($('#force'),{roll:'Roll for them',choose:'Pick at random',dare:'They did it',round:'Close voting',show:'Next',move:'Moving'}[G.phase]);
+  const u=U(G.cur),w=P(G.who),c=G.card,wn=w?esc(w.n):'';let h='';
+  if(G.phase==='roll')h=`<h2>${wn}, you're up</h2><p>${team()?esc(u.name)+'. ':''}Tap roll on your phone.</p>`;
+  if(G.phase==='move')h=`<div class="dice">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]})[G.die]?.includes(i)?'p':''}"></i>`).join('')}</div><p>${G.wait?'Taxi to '+esc(G.taxi):wn+' rolled '+G.die}</p>`;
+  if(G.phase==='choose')h=`<p class="who">${esc(c.q)}</p><h2>${wn}, hand out ${plural(c.n,'sip')}</h2><p>Pick someone on your phone.</p>`;
+  if(G.phase==='dare')h=`<p class="who">Dare for ${wn}</p><h2>${esc(c.q)}</h2><p>Do it for 2 points, or drink 2.</p>`;
+  if(G.phase==='round'){const n=Object.keys(G.votes).length;h=`<p class="who">Everyone, look at your phone</p><h2>${esc(c.q)}</h2>${c.o?`<div class="opt">${c.o.map(o=>`<div>${esc(o)}</div>`).join('')}</div>`:''}<p>${c.k==='tap'?'Wait for your screen to turn white, then tap.':n+' of '+G.players.length+' answered'}</p>`}
+  if(G.phase==='show'){const e=Object.entries(G.drinks).filter(([i])=>P(i));h=`<h2>${esc(c.q)}</h2><p>${esc(c.d)}</p>${e.length>1&&e.length===G.players.length?'<div class="dr"><b>Everyone drinks '+e[0][1]+'</b></div>':e.length?`<div class="dr">${e.map(([i,n])=>`<b>${esc(P(i).n)} ${n}</b>`).join('')}</div>`:''}`}
+  if(G.paused)h='<h2>Paused</h2><p>Press Resume when everyone is back.</p>';
+  if(!net.up())h+=status();
+  put($('#stage'),h+(G.phase==='move'?'':'<div class="time"><b id="bar"></b></div>'));
+}
+function lobby(){
+  const sel=(id,l,o,v)=>`<label>${l}<select id="${id}">${o.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select></label>`;
+  const online=/^https?:/.test(location.protocol)&&!/^(localhost|127)/.test(location.hostname);
+  const r=put(app,`<div class="lobby"><div class="right"><div class="qr">${qr()}<div class="code">${G.code}</div></div>${online?'':'<p class="err">This page is running from your computer, so phones can\'t open it. Put the file online first, then open it from its web address.</p>'}${status()}</div>
+  <div class="right"><h1>Last Round</h1><p style="margin:0;font-size:clamp(17px,1.7vw,26px)">Scan the code with your phone camera, pick a name, and grab a drink. Any drink counts, water too.</p>
+  <div class="crowd">${G.players.map(p=>`<button data-p="${p.id}" title="Remove or move ${esc(p.n)}"><i>${cup(p.c,ini(p.n))}</i><span>${esc(p.n)}</span></button>`).join('')||'<p style="grid-column:1/-1">Nobody is in yet. Cups show up here as people join.</p>'}</div>
+  <div class="set">${sel('mode','Play as',[['teams','Teams'],['solo','Everyone solo']],G.mode)}${G.mode==='teams'?sel('nt','Teams',[2,3,4,5,6,7,8].map(n=>[n,n]),G.nt):''}${sel('len','Length',[[30,'30 minutes'],[60,'60 minutes'],[90,'90 minutes'],[0,'Until I end it']],G.len)}${sel('every','Whole-room round',[[1,'After every turn'],[2,'Every 2 turns'],[3,'Every 3 turns'],[5,'Every 5 turns']],G.every)}
+  <button class="go" id="start"${G.players.length<2?' disabled':''}>Start with ${G.players.length}</button></div></div></div>`);
+  if(!r)return;
+  for(const k of['nt','len','every'])if($('#'+k))$('#'+k).onchange=e=>{G[k]=+e.target.value;if(k==='nt')G.players.forEach((p,i)=>{if(p.team>=G.nt)p.team=i%G.nt});paint();pub();draw()};
+  $('#mode').onchange=e=>{G.mode=e.target.value;G.players.forEach(p=>p.own=0);paint();pub();draw()};
+  $('#start').onclick=start;app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>person(b.dataset.p));
+}
+function finale(){
+  const w=[...G.units].sort((a,b)=>b.pts-a.pts)[0],s=[...G.players].sort((a,b)=>b.sips-a.sips)[0],l=[...G.players].sort((a,b)=>a.sips-b.sips)[0];
+  const n={};Object.values(G.bars).forEach(b=>n[b.u]=(n[b.u]||0)+1);const o=U(Object.keys(n).sort((a,b)=>n[b]-n[a])[0]);
+  const a=(x,t,d)=>x?`<div><i>${cup(x.c,ini(x.n||x.name))}</i><p style="margin:0">${t}</p><h3>${esc(x.n||x.name)}</h3><p style="margin:0">${d}</p></div>`:'';
+  if(put(app,`<div class="over"><h1>${w?esc(w.name)+' wins':'Game over'}</h1><div class="aw">${a(w,'Champion',w&&plural(w.pts,'point'))}${a(s,'Thirstiest',s&&plural(s.sips,'sip'))}${a(l,'Suspiciously sober',l&&plural(l.sips,'sip'))}${a(o,'Owns the house',o&&plural(n[o.id],'room'))}</div><p>Drink some water, eat something, and get a ride home.</p><p><button class="go" id="again">Play again with the same people</button></p></div>`))
+    $('#again').onclick=()=>{Object.assign(G,{phase:'lobby',units:[],bars:{},cur:null,ci:0,who:null,card:null,votes:{},drinks:{},rules:[],turns:0,rd:0,played:0,water:25*60e3,paused:false});G.players.forEach(p=>{p.sips=0;p.miss=0});pub();draw()};
+}
+const modal=(h,f)=>{dlg.innerHTML=h;dlg.showModal();dlg.querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();f(b.dataset)})};
+const ask=(q,y,f)=>modal(`<h2>${q}</h2><br><div class="opts two"><button data-y="1">${y}</button><button>Cancel</button></div>`,d=>d.y&&f());
+const people=()=>modal(`<h2>Players</h2><p>Pick someone to move or remove.</p><div class="opts two">${G.players.map(p=>`<button data-id="${p.id}">${esc(p.n)}${here(p)?'':' (phone asleep)'}</button>`).join('')}<button>Close</button></div>`,d=>d.id&&person(d.id));
+const person=id=>{const p=P(id);if(!p)return;modal(`<h2>${esc(p.n)}</h2><br><div class="opts two">${team()?TEAM.slice(0,G.nt).map((t,i)=>i===p.team?'':`<button data-t="${i}">Move to ${t}</button>`).join(''):''}<button data-x="1">Remove</button><button>Cancel</button></div>`,d=>{if(d.x)kick(id);else if(d.t){p.team=+d.t;paint();pub();draw()}})};
+
+/* ================= PHONE ================= */
+function phone(code){
+  const me=store.get('lr_pid')||rid(12);store.set('lr_pid',me);
+  let s=null,at=0,mine=null,sent=0,shown='',shownAt=0,team=null,nm=store.get('lr_name')||'',tapT=null,tapS=null,tapped='',buzz='',joining=false;
+  const out=m=>n.send('c',{p:me,...m});
+  const n=link(code,'s',m=>{if(!Array.isArray(m.pl)||(s&&m.v<s.v))return;s=m;at=Date.now();view()},()=>out({t:'hi'}));
+  setInterval(()=>{if(!document.hidden)out({t:'ping'})},8000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){n.wake();out({t:'hi'});if(s?.pl.some(p=>p[0]===me))awake()}});
+  // resend an unconfirmed answer, and keep the clock moving
+  setInterval(()=>{if(mine&&s&&s.ph==='round'&&s.card.id===mine.c&&!s.voted.includes(me)&&Date.now()-sent>2000){sent=Date.now();out(mine)}
+    if(joining&&s&&!s.pl.some(p=>p[0]===me)&&Date.now()-sent>2500){sent=Date.now();out(joining)}
+    const b=$('#bar');if(b&&s){b.style.width=s.left==null?'100%':Math.max(0,(s.left-(Date.now()-at))/s.full*100)+'%'}
+    if(!s||Date.now()-at>13000)view()},250);
+  const act=(sel,f)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b.dataset,b));
+  const vote=(x,ms)=>{mine={t:'vote',c:s.card.id,x,ms:ms??Date.now()-shownAt};sent=Date.now();out(mine);view()};
+  setTimeout(()=>{if(!s)view()},8000);const t0=Date.now();
+  function view(){
+    const wrap=(h,c='',top='')=>put(app,`<div class="phone ${c}">${top}<div class="mid">${h}</div></div>`);
+    if(!s){wrap(`<h1>Finding room ${esc(code)}</h1><p>${Date.now()-t0>7000?'Still looking. Check that the code matches the big screen and that your phone has signal.':'One second.'}</p><button class="ghost" id="other">Type a different code</button>`)&&($('#other').onclick=()=>{location.hash='';location.reload()});return}
+    if(Date.now()-at>13000){wrap('<h1>Lost the big screen</h1><p>Hang tight. You will reconnect by yourself.</p>');n.wake();return}
+    const p=s.pl.find(p=>p[0]===me);
+    if(!p){
+      if(joining){wrap('<h1>Joining</h1><p>One second.</p>');return}
+      const tm=s.mode==='teams';
+      if(put(app,`<form class="phone"><div class="mid"><h1>What do we call you?</h1><input id="nm" maxlength="14" autocomplete="off" aria-label="Your name" placeholder="Your name" value="${esc(nm)}">${tm?`<p>Pick a team, or leave it and we'll even things out.</p><div class="opts two">${TEAM.slice(0,s.nt).map((t,i)=>`<button type="button" data-t="${i}" style="background:${COL[i]};color:${[7].includes(i)?'#241013':'#fff'}">${t} (${s.pl.filter(q=>q[3]===i).length})</button>`).join('')}</div>`:''}<button class="go">Join the party</button></div></form>`)){
+        const f=$('form');$('#nm').oninput=e=>nm=e.target.value;
+        const mark=()=>app.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===team));mark();
+        act('[data-t]',d=>{team=team===+d.t?null:+d.t;mark()});
+        f.onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim();if(!v)return $('#nm').focus();store.set('lr_name',v);joining={t:'join',n:v,team};sent=Date.now();out(joining);awake();view()}}
+      return}
+    joining=false;
+    const c=s.card,mineTurn=s.who===me,time='<div class="time"><b id="bar"></b></div>',nameOf=id=>esc(s.pl.find(q=>q[0]===id)?.[1]??'Someone');
+    const u=s.un.find(x=>x[0]===(s.mode==='teams'?'t'+p[3]:me));
+    const top=`<div class="me"><i>${cup(p[2],ini(p[1]))}</i>${esc(p[1])}<span>${u?plural(u[1],'point'):''}${s.ph==='lobby'?'':', '+plural(p[4],'sip')}</span></div>`;
+    const key=s.ph+(c?.id||'')+(s.who||'');if(key!==shown){shown=key;shownAt=Date.now();if(s.ph!=='round')mine=null}
+    if(s.left==null){wrap('<h1>Paused</h1><p>Good time for a refill.</p>','',top);return}
+    if(s.ph==='lobby'){wrap(`<h1>You're in</h1><p>${s.mode==='teams'?TEAM[p[3]]+' team. ':''}Watch the big screen. ${plural(s.pl.length,'player')} so far.</p>`,'',top);return}
+    if(s.ph==='roll'){
+      if(mineTurn){if(buzz!==key){buzz=key;navigator.vibrate?.([120,80,120])}
+        if(wrap(`<h1>Your turn</h1><button class="go" id="roll">Roll the die</button>${time}`,'',top))$('#roll').onclick=e=>{out({t:'roll'});e.target.disabled=true;setTimeout(()=>{e.target.disabled=false},2500)}}
+      else wrap(`<h1>${nameOf(s.who)} is rolling</h1><p>Sip if you feel like it.</p>`,'',top);return}
+    if(s.ph==='move'){wrap('<h1>Eyes on the board</h1>','',top);return}
+    if(s.ph==='choose'){
+      if(mineTurn){if(wrap(`<h1>Hand out ${plural(c.n,'sip')}</h1>${time}<div class="opts two">${s.pl.filter(q=>q[0]!==me).map(q=>`<button data-x="${q[0]}">${esc(q[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>out({t:'give',c:s.card.id,x:d.x}))}
+      else wrap(`<h1>${nameOf(s.who)} is picking someone</h1><p>Look innocent.</p>`,'',top);return}
+    if(s.ph==='dare'){
+      if(mineTurn){if(wrap(`<h1 style="font-size:32px">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, 2 points</button><button data-d="">I'll drink 2 instead</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
+      else wrap(`<h1>Dare for ${nameOf(s.who)}</h1><p>${esc(c.q)}</p>`,'',top);return}
+    if(s.ph==='round'){
+      if(s.voted.includes(me)||mine?.c===c.id){wrap(`<h1>Locked in</h1><p>${c.k==='tap'?(mine?.x<0?'Too early! That one costs you.':mine?`${(mine.x/1000).toFixed(2)} seconds.`:''):'Waiting for the others.'}</p>${time}`,'',top);return}
+      if(c.k==='tap'){if(wrap(`<button class="go tap" id="tap">Wait for white</button>`,'',top)&&tapped!==c.id){tapped=c.id;tapS=null;clearTimeout(tapT);tapT=setTimeout(()=>{const b=$('#tap');if(b){b.classList.add('now');b.textContent='Tap!'}requestAnimationFrame(()=>tapS=performance.now());navigator.vibrate?.(60)},c.d)}
+        const b=$('#tap');if(b)b.onpointerdown=()=>{if(mine?.c===c.id)return;clearTimeout(tapT);vote(tapS==null?-1:Math.round(performance.now()-tapS))};return}
+      const q=`<h1 style="font-size:32px">${esc(c.q)}</h1>${time}`;
+      if(c.k==='guess'){if(wrap(`${q}<form class="opts"><input id="g" type="number" inputmode="numeric" step="any" aria-label="Your guess" placeholder="Your guess"><button class="go">Lock it in</button></form>`,'',top))$('form').onsubmit=e=>{e.preventDefault();const v=$('#g').valueAsNumber;if(isFinite(v))vote(v)};return}
+      const o=c.k==='likely'?s.pl.map(x=>[x[0],x[1]]):c.o.map((x,i)=>[i,x]);
+      if(wrap(`${q}<div class="opts ${c.k==='likely'?'two':''}">${o.map(x=>`<button data-x="${x[0]}">${esc(x[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>vote(c.k==='likely'?d.x:+d.x));return}
+    if(s.ph==='show'){const d=s.dr[me];
+      if(d){if(buzz!==key){buzz=key;navigator.vibrate?.(300)}wrap(`<h1>Drink</h1><div class="big num">${d}</div><h2>${esc(c.q)}</h2><p>${esc(c.d)}</p>`,'drink',top)}
+      else wrap(`<h1>${esc(c.q)}</h1><p>${esc(c.d)}</p>`,'',top);return}
+    wrap(`<h1>That's the game</h1><p>You took ${plural(p[4],'sip')}. Have some water, and get a ride home.</p>`,'',top);
+  }
+  view();
+}
+
+/* ================= START ================= */
+function home(){
+  const old=store.get('lr_host'),ok=old&&Date.now()-old.at<12*3600e3&&old.G.players.length;
+  app.innerHTML=`<div class="phone"><div class="mid"><h1>Last Round</h1><div style="width:42%;margin:auto">${cup('#ff8a1f')}</div><p>A house-party board game. One big screen, and everyone plays on their phone.</p>
+  ${ok?`<button class="go" id="res">Resume room ${esc(old.G.code)}</button>`:''}<button class="go" id="new">Host on this screen</button>
+  <form class="opts two"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code" placeholder="Room code"><button>Join a room</button></form></div></div>`;
+  $('#new').onclick=()=>newGame();
+  if(ok)$('#res').onclick=()=>{G=old.G;if(G.phase!=='lobby'&&G.phase!=='over')G.paused=true;host()};
+  $('form').onsubmit=e=>{e.preventDefault();const c=$('#code').value.trim().toUpperCase();if(/^[A-Z0-9]{5}$/.test(c)){location.hash=c;boot()}};
+}
+let booted='';
+function boot(){const c=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(/^[A-Z0-9]{5}$/.test(c)){if(booted===c)return;if(booted)return location.reload();booted=c;phone(c)}else if(!booted)home()}
+addEventListener('hashchange',()=>{if(!G)boot()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G){awake();net.wake()}});
+boot();
+}
+</script></body></html>
