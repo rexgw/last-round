@@ -38,7 +38,8 @@ input,select{min-height:48px;border:0;border-radius:12px;padding:10px 14px;backg
 .drink{background:var(--sun);color:var(--ink)}
 .time{height:8px;border-radius:9px;background:var(--dark);overflow:hidden}.time b{display:block;height:100%;background:var(--sun)}
 .clock{display:flex;align-items:center;gap:12px}.clock .time{flex:1}.clock span{font:400 26px/1 "Lilita One",sans-serif;min-width:1.5em;text-align:right;color:var(--sun)}.stage .clock span{font-size:min(4cqw,8cqh)}
-.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px}.picker button{padding:9px;min-height:50px;border-radius:12px;background:var(--dark);color:#fff}.picker button.on{background:var(--sun);color:var(--ink)}.picker button:disabled{opacity:.22}.stick{position:sticky;bottom:12px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px}.picker button{padding:4px;font-size:28px;line-height:1;min-height:50px;border-radius:12px;background:var(--dark);color:#fff}.picker button.on{background:var(--sun);color:var(--ink)}.picker button:disabled{opacity:.18;filter:grayscale(1)}.stick{position:sticky;bottom:12px}
+.flash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:"Lilita One",sans-serif;animation:flash .35s ease-out}.flash span{font-size:200px;line-height:1}.flash b{font-weight:400;font-size:56px}.good{background:#0aa82f}.bad{background:#ff0019}@keyframes flash{from{background:#fff}}
 .tap{flex:1;font-size:44px!important;min-height:50vh}.tap.now{background:#fff;box-shadow:none}
 .err{background:var(--w);color:var(--ink);border-radius:12px;padding:12px 14px}
 
@@ -120,12 +121,13 @@ const COL=['#ff8a1f','#2f6fed','#12a150','#8e3ccb','#ff5fa2','#00a6a6','#7a4a21'
 const TEAM=['Orange','Blue','Green','Purple','Pink','Teal','Brown','Yellow'];
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const ini=n=>[...n.replace(/^Bot /,'')].slice(0,2).join('');
-const cup=(c,n='')=>`<svg class="cup" viewBox="0 0 60 70" aria-hidden="true"><path d="M7 10h46l-7 56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${c}"/><path d="M41 10h12l-7 56a4 4 0 0 1-4 4h-6z" fill="#0003"/><rect x="3" y="3" width="54" height="11" rx="5.5" fill="#fff" stroke="#0002"/><text x="29" y="47" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="25" fill="#fff" stroke="#0007" stroke-width="3" paint-order="stroke">${Object.hasOwn(ICON,n)?'':esc(n)}</text>${Object.hasOwn(ICON,n)?`<path transform="translate(11 21) scale(.142)" d="${ICON[n]}" fill="#fff" stroke="#0008" stroke-width="16" paint-order="stroke"/>`:''}</svg>`;
+const TOKENS='😎 🤠 🥳 🤡 👻 👽 🤖 💀 🎃 😈 🤓 🥸 🐶 🐱 🐸 🐵 🐼 🐷 🦁 🐯 🐨 🐔 🐧 🦆 🦉 🦄 🐝 🦋 🐌 🐙 🦀 🦐 🐳 🦈 🐢 🦖 🦥 🦦 🦔 🐓 🍕 🍔 🌮 🍜 🍣 🍩 🍪 🍉 🍌 🍑 🍒 🥑 🌶️ 🌽 🧀 🍺 🍹 ☕ 🚀 🛸 🏎️ 🚲 ⚽ 🏀 🎳 🎸 🎤 🎮 🎲 👑 💎 🔥 🌈 ⚡ 🌵 🍄 🌻 🗿 💩'.split(' ');
+const cup=(c,n='')=>`<svg class="cup" viewBox="0 0 60 70" aria-hidden="true"><path d="M7 10h46l-7 56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${c}"/><path d="M41 10h12l-7 56a4 4 0 0 1-4 4h-6z" fill="#0003"/><rect x="3" y="3" width="54" height="11" rx="5.5" fill="#fff" stroke="#0002"/><text x="30" y="${TOKENS.includes(n)?54:47}" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="${TOKENS.includes(n)?36:25}" fill="#fff" ${TOKENS.includes(n)?'':'stroke="#0007" stroke-width="3" paint-order="stroke"'}>${esc(n)}</text></svg>`;
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const TURN={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};   // cube rotation that brings each face to the front
 const die=n=>`<div class="die"><div class="cube ${n?'land':'spin'}" style="--x:${TURN[n||1][0]}deg;--y:${TURN[n||1][1]}deg;--t:${TIME.tumble}s">${[1,2,3,4,5,6].map(f=>`<div class="f f${f}">${[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS[f].includes(i)?' class="p"':''}></i>`).join('')}</div>`).join('')}</div></div>`;
 const icon=n=>`<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="${ICON[n]}" fill="currentColor"/></svg>`;
-const face=p=>p.ic||ini(p.n);
+const face=p=>TOKENS.includes(p.ic)?p.ic:ini(p.n);
 const put=(el,html)=>{if(el&&el._h!==html){el._h=html;el.innerHTML=html;return true}};
 
 /* ---- network: every message goes through two free public relays, so one can fail ---- */
@@ -166,6 +168,7 @@ const TIME={
   water:30,       // water break
   waterEvery:25,  // MINUTES between automatic water breaks
   likely:70, split:63, trivia:65, guess:75, tap:14,  // whole-room rounds, which end early once everyone answers
+  flash:1.8,      // green or red flash on phones after trivia and guesses
   answered:1.5    // pause after the last answer comes in
 };
 const ticks=s=>Math.max(0,Math.round(s*4)-1);
@@ -191,7 +194,7 @@ function pub(){G.v=Math.max(G.v+1,Date.now());store.set('lr_host',{at:Date.now()
 function send(){
   const c=G.card, hide=G.phase==='round';
   net.send('s',{v:G.v,ph:G.phase,mode:G.mode,nt:G.nt,pl:G.players.map(p=>[p.id,p.n,p.c,p.team,p.sips,p.ic||'']),
-    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},rules:G.rules});
+    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},ok:G.phase==='show'?G.ok||{}:{},rules:G.rules});
 }
 const num=(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b;
 function onPhone(m){
@@ -235,6 +238,7 @@ function start(){
 }
 const timer=s=>{G.left=G.full=s*1000};
 function next(){
+  G.ok={};
   if(G.after){const a=G.after;G.after=null;if(P(a.id)){G.who=a.id;return choose(a.n,`${P(a.id).n} won that one`)}}
   G.drinks={};G.votes={};G.die=0;
   if(G.len&&G.played>=G.len*60e3)return over();
@@ -259,7 +263,9 @@ function step(){
   if(G.steps>0){G.steps--;u.pos=(u.pos+1)%28;beep(260+G.steps*30,.06);G.wait=ticks(G.steps?TIME.square:TIME.land);return draw()}
   land(u);
 }
-const deck=k=>{const a=CARDS[k];let s=G.used[k]||[];if(s.length>=a.length)s=[];const f=a.map((_,i)=>i).filter(i=>!s.includes(i)),i=pick(f);G.used[k]=[...s,i];return a[i]};
+const deck=(k,ok=()=>true)=>{const a=CARDS[k],all=a.map((_,i)=>i).filter(i=>ok(a[i]));let s=G.used[k]||[];if(all.every(i=>s.includes(i)))s=s.filter(i=>!all.includes(i));const i=pick(all.filter(i=>!s.includes(i)));G.used[k]=[...s,i];return a[i]};
+// trivia and guesses: exactly one general-knowledge card in every five
+const quiz=k=>{G.mix??={};if(!G.mix[k]?.length)G.mix[k]=[1,0,0,0,0].sort(()=>Math.random()-.5);const g=G.mix[k].pop();return deck(k,c=>+!!c[2]===g)};
 const card=(k,q,o={})=>G.card={id:rid(6),k,q,...o};
 function show(q,d,dr={},s=TIME.result){card('msg',q,{d,o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
 const all=(u,n)=>Object.fromEntries(members(u).map(p=>[p.id,n]));
@@ -285,7 +291,7 @@ function choose(n,q){card('give',q,{n});G.phase='choose';timer(TIME.pick);pub();
 function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} drinks ${n}`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n})}
 function dare(ok){const p=P(G.who);if(ok){if(!p)return next();choose(2,`${p.n} did it`)}else show(`${p?.n??'Someone'} drinks 2`,'The dare got the better of them.',p?{[p.id]:2}:{})}
 function round(k){
-  G.votes={};const c=deck(k);
+  G.votes={};const c=k==='trivia'||k==='guess'?quiz(k):deck(k);
   if(k==='likely')card(k,`Who's most likely to ${c}?`);
   if(k==='split')card(k,'This or that?',{o:c});
   if(k==='trivia'){const o=c[1].map((x,i)=>[x,i]).sort(()=>Math.random()-.5);card(k,c[0],{o:o.map(x=>x[0])});G.ans=o.findIndex(x=>x[1]===0)}
@@ -302,9 +308,9 @@ function endRound(){
   if(k==='likely'){const c={};V.forEach(([,v])=>{if(P(v.x))c[v.x]=(c[v.x]||0)+1});const m=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(x=>c[x]===m);w.forEach(x=>d[x]=2);return show(`${names(w.slice(0,4))}${w.length>4?' and more':''}`,`${G.card.q.replace("Who's most",'Most').replace('?','')}. ${plural(m,'vote')}, 2 sips.`,d)}
   if(k==='split'){const a=V.filter(([,v])=>v.x===0),b=V.filter(([,v])=>v.x===1),o=G.card.o,l=a.length===b.length||!a.length||!b.length?V:a.length<b.length?a:b;l.forEach(([id])=>d[id]=1);
     return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all drink 1.':`"${o[l===a?0:1]}" is the minority. Drink 1.`),d)}
-  if(k==='trivia'){const r=V.filter(([,v])=>v.x===G.ans).sort((a,b)=>a[1].ms-b[1].ms);V.forEach(([id,v])=>{if(v.x!==G.ans)d[id]=1});if(r[0])win(r[0][0],2);G.card.a=G.ans;
+  if(k==='trivia'){G.ok=Object.fromEntries(V.map(([id,v])=>[id,v.x===G.ans?1:0]));const r=V.filter(([,v])=>v.x===G.ans).sort((a,b)=>a[1].ms-b[1].ms);V.forEach(([id,v])=>{if(v.x!==G.ans)d[id]=1});if(r[0])win(r[0][0],2);G.card.a=G.ans;
     return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and hands out 2. Wrong answers drink 1.`:'Nobody got it. Drink 1.',d)}
-  if(k==='guess'){const s=V.map(([id,v])=>[id,Math.abs(v.x-G.ans),v.x]).sort((a,b)=>a[1]-b[1]);win(s[0][0],2);if(s.length>1){const f=s.at(-1)[1];if(f>s[0][1])s.filter(x=>x[1]===f).forEach(x=>d[x[0]]=2)}
+  if(k==='guess'){const s=V.map(([id,v])=>[id,Math.abs(v.x-G.ans),v.x]).sort((a,b)=>a[1]-b[1]);G.ok=Object.fromEntries(s.map(x=>[x[0],x[1]===s[0][1]?1:0]));win(s[0][0],2);if(s.length>1){const f=s.at(-1)[1];if(f>s[0][1])s.filter(x=>x[1]===f).forEach(x=>d[x[0]]=2)}
     return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and hands out 2. Furthest away drinks 2.`,d)}
   const f=V.filter(([,v])=>v.x<0),g=V.filter(([,v])=>v.x>=0).sort((a,b)=>a[1].x-b[1].x);f.forEach(([id])=>d[id]=2);if(g[0])win(g[0][0],2);if(g.length>1)d[g.at(-1)[0]]=2;
   show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?'The winner hands out 2. ':''}Slowest thumb${f.length?' and early tappers drink':' drinks'} 2.`,d);
@@ -409,7 +415,7 @@ const person=id=>{const p=P(id);if(!p)return;modal(`<h2>${esc(p.n)}</h2><br><div
 /* ================= PHONE ================= */
 function phone(code){
   const me=store.get('lr_pid')||rid(12);store.set('lr_pid',me);
-  let s=null,at=0,mine=null,sent=0,shown='',shownAt=0,team=null,nm=store.get('lr_name')||'',tapT=null,tapS=null,tapped='',buzz='',joining=false,ic=null,rolling=0;
+  let s=null,at=0,mine=null,sent=0,shown='',shownAt=0,team=null,nm=store.get('lr_name')||'',tapT=null,tapS=null,tapped='',buzz='',joining=false,ic=null,rolling=0,flashed='';
   const out=m=>n.send('c',{p:me,...m});
   const n=link(code,'s',m=>{if(!Array.isArray(m.pl)||(s&&m.v<s.v))return;s=m;at=Date.now();view()},()=>out({t:'hi'}));
   setInterval(()=>{if(!document.hidden)out({t:'ping'})},8000);
@@ -423,8 +429,10 @@ function phone(code){
   const act=(sel,f)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b.dataset,b));
   const vote=(x,ms)=>{mine={t:'vote',c:s.card.id,x,ms:ms??Date.now()-shownAt};sent=Date.now();out(mine);view()};
   setTimeout(()=>{if(!s)view()},8000);const t0=Date.now();
-  const picker=()=>`<div class="picker" role="group" aria-label="Your icon">${TOKENS.map(t=>`<button type="button" data-i="${t}" aria-label="${t.replace(/-/g,' ')}">${icon(t)}</button>`).join('')}</div>`;
+  const picker=()=>`<button type="button" id="rand">🎲 Random emoji</button><div class="picker" role="group" aria-label="Your emoji">${TOKENS.map(t=>`<button type="button" data-i="${t}" aria-label="${t}">${t}</button>`).join('')}</div>`;
   const markIcons=cur=>{const tk=new Set(s.pl.filter(q=>q[0]!==me).map(q=>q[5]));app.querySelectorAll('[data-i]').forEach(b=>{b.disabled=tk.has(b.dataset.i);b.classList.toggle('on',b.dataset.i===cur);b.setAttribute('aria-pressed',b.dataset.i===cur)})};
+  const flash=good=>{const f=document.createElement('div');f.className='flash '+(good?'good':'bad');f.setAttribute('role','status');f.innerHTML=`<span>${good?'✓':'✕'}</span><b>${good?'Correct':'Wrong'}</b>`;document.body.append(f);navigator.vibrate?.(good?[60,60,60]:400);setTimeout(()=>f.remove(),TIME.flash*1000)};
+  const randomIcon=()=>pick(TOKENS.filter(t=>!s.pl.some(q=>q[5]===t)));
   function view(){
     const wrap=(h,c='',top='')=>put(app,`<div class="phone ${c}">${top}<div class="mid">${h}</div></div>`);
     if(!s){wrap(`<h1>Finding room ${esc(code)}</h1><p>${Date.now()-t0>7000?'Still looking. Check that the code matches the big screen and that your phone has signal.':'One second.'}</p><button class="ghost" id="other">Type a different code</button>`)&&($('#other').onclick=()=>{location.hash='';location.reload()});return}
@@ -433,8 +441,8 @@ function phone(code){
     if(!p){
       if(joining){wrap('<h1>Joining</h1><p>One second.</p>');return}
       const tm=s.mode==='teams';
-      if(put(app,`<form class="phone"><div class="mid"><h1>What do we call you?</h1><input id="nm" maxlength="14" autocomplete="off" aria-label="Your name" placeholder="Your name">${tm?`<p>Pick a team, or leave it and we'll even things out.</p><div class="opts two">${TEAM.slice(0,s.nt).map((t,i)=>`<button type="button" data-t="${i}" style="background:${COL[i]};color:${[7].includes(i)?'#241013':'#fff'}">${t}</button>`).join('')}</div>`:''}<p>Pick your icon. Greyed-out ones are taken.</p>${picker()}<button class="go stick">Join the party</button></div></form>`)){
-        $('#nm').value=nm;act('[data-i]',d=>{ic=ic===d.i?null:d.i;markIcons(ic)});
+      if(put(app,`<form class="phone"><div class="mid"><h1>What do we call you?</h1><input id="nm" maxlength="14" autocomplete="off" aria-label="Your name" placeholder="Your name">${tm?`<p>Pick a team, or leave it and we'll even things out.</p><div class="opts two">${TEAM.slice(0,s.nt).map((t,i)=>`<button type="button" data-t="${i}" style="background:${COL[i]};color:${[7].includes(i)?'#241013':'#fff'}">${t}</button>`).join('')}</div>`:''}<p>Pick your emoji. Faded ones are taken.</p>${picker()}<button class="go stick">Join the party</button></div></form>`)){
+        $('#nm').value=nm;$('#rand').onclick=()=>{ic=randomIcon()||null;markIcons(ic);app.querySelector('.picker .on')?.scrollIntoView({block:'nearest'})};act('[data-i]',d=>{ic=ic===d.i?null:d.i;markIcons(ic)});
         const f=$('form');$('#nm').oninput=e=>nm=e.target.value;
         const mark=()=>app.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===team));mark();
         act('[data-t]',d=>{team=team===+d.t?null:+d.t;mark()});
@@ -446,8 +454,9 @@ function phone(code){
     const rank=1+s.pl.filter(q=>q[4]>p[4]).length;
     const top=`<div class="me"><i>${cup(p[2],p[5]||ini(p[1]))}</i>${esc(p[1])}<span>${s.ph==='lobby'?'':plural(p[4],'sip')+(p[4]?', #'+rank:'')}</span></div>`;
     const key=s.ph+(c?.id||'')+(s.who||'');if(key!==shown){shown=key;shownAt=Date.now();if(s.ph!=='round')mine=null}
+    if(s.ph==='show'&&s.ok?.[me]!==undefined&&flashed!==c.id){flashed=c.id;flash(s.ok[me])}
     if(s.left==null){wrap('<h1>Paused</h1><p>Good time for a refill.</p>','',top);return}
-    if(s.ph==='lobby'){wrap(`<h1>You're in</h1><p>${s.mode==='teams'?TEAM[p[3]]+' team. ':''}Watch the big screen. <span id="cnt"></span></p><p>Want a different icon? Tap one.</p>${picker()}`,'',top)&&act('[data-i]',d=>out({t:'icon',x:d.i}));$('#cnt').textContent=plural(s.pl.length,'player')+' so far.';markIcons(p[5]);return}
+    if(s.ph==='lobby'){if(wrap(`<h1>You're in</h1><p>${s.mode==='teams'?TEAM[p[3]]+' team. ':''}Watch the big screen. <span id="cnt"></span></p><p>Want a different emoji? Tap one.</p>${picker()}`,'',top)){act('[data-i]',d=>out({t:'icon',x:d.i}));$('#rand').onclick=()=>out({t:'icon',x:randomIcon()})}$('#cnt').textContent=plural(s.pl.length,'player')+' so far.';markIcons(p[5]);return}
     if(s.ph==='roll'){
       if(mineTurn){if(buzz!==key){buzz=key;navigator.vibrate?.([120,80,120])}
         if(rolling){wrap(`${die(0)}<h1>Rolling</h1>`,'',top);return}
