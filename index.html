@@ -75,19 +75,29 @@ input,select{min-height:48px;border:0;border-radius:12px;padding:10px 14px;backg
 .stage .opt .ok{background:var(--sun)}
 .stage .dr{display:flex;flex-wrap:wrap;gap:.7cqw;justify-content:center;max-height:22cqh;overflow:hidden}
 .stage .dr b{background:var(--sun);color:var(--ink);border-radius:99px;padding:.4cqw 1.3cqw;font-size:min(1.8cqw,3.6cqh)}
-.dice{display:inline-grid;grid-template-columns:repeat(3,1fr);width:min(8cqw,14cqh);aspect-ratio:1;background:#fff;border-radius:20%;padding:12%;padding:1.1cqw;margin:0 auto;gap:4%}
 .dice{animation:toss .6s ease-out}@keyframes toss{from{transform:translateY(-60%) rotate(-300deg)}}.dice i{border-radius:50%}.dice .p{background:var(--ink)}
+.die{--s:min(11cqw,20cqh);width:var(--s);height:var(--s);margin:calc(var(--s)*.35) auto;perspective:calc(var(--s)*5);flex:none}
+.phone .die{--s:min(38vw,170px)}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--x)) rotateY(var(--y))}
+.f{position:absolute;inset:0;background:#fff;border-radius:16%;padding:14%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:7%;box-shadow:inset 0 0 calc(var(--s)*.12) #a5131f40;backface-visibility:hidden}
+.f i{border-radius:50%}.f .p{background:var(--ink)}
+.f1{transform:translateZ(calc(var(--s)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f5{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.f3{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.f4{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube.land{animation:land var(--t) cubic-bezier(.15,.6,.3,1) both}.cube.spin{animation:spin .7s linear infinite}
+@keyframes land{from{transform:translateY(-45%) rotateX(calc(var(--x) - 720deg)) rotateY(calc(var(--y) - 900deg))}60%{transform:translateY(6%) rotateX(calc(var(--x) - 90deg)) rotateY(calc(var(--y) - 60deg))}to{transform:rotateX(var(--x)) rotateY(var(--y))}}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(720deg)}}
+.after{animation:show .2s var(--t,1s) both}@keyframes show{from{opacity:0}}
 .tok{position:absolute;transition:left .4s,top .4s;transform:translate(-50%,-50%);z-index:2}
 .tok.cur{z-index:5;filter:drop-shadow(0 0 0 #fff);transform:translate(-50%,-60%) scale(1.5)}
 .side{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .side .qr{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;padding:8px;border-radius:14px;font-size:14px;line-height:1.2}
 .side .code{font-size:26px}
-.sc{flex:1;overflow:auto;background:var(--dark);border-radius:14px;padding:10px 12px}
-.sc div{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:16px}.sc i{width:24px;flex:none}.sc span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{flex:1;background:var(--dark);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}.sc h3{font-size:24px}.sc i{flex:none}
+.tt{display:flex;flex-wrap:wrap;gap:4px 10px}.tt span{display:flex;gap:4px;align-items:center;font-weight:600}.tt i{width:18px}
+.rows{flex:1;min-height:0;container-type:size}.rows div{display:flex;gap:8px;align-items:center;height:min(36px,100cqh/13);font-size:clamp(11px,5.6cqh,18px)}.rows i{width:min(24px,6cqh)}.rows span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rules{background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.25}
 .ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ctl button{padding:8px;min-height:44px;font-size:15px}.ctl .wide{grid-column:1/-1;background:var(--sun)}
-.over{min-height:100%;padding:4vw;display:flex;flex-direction:column;gap:3vw;justify-content:center;text-align:center}
-.over h1{font-size:clamp(44px,8vw,130px)}
+.over{min-height:100%;padding:min(4vw,4vh);display:flex;flex-direction:column;gap:min(3vw,3vh);justify-content:center;text-align:center}
+.over h1{font-size:clamp(40px,min(7vw,12vh),130px)}
 .aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.aw div{background:#fff;color:var(--ink);border-radius:20px;padding:22px}.aw h3{font-size:clamp(26px,3vw,48px)}.aw i{display:block;width:70px;margin:0 auto 12px}
 dialog{border:0;border-radius:18px;padding:22px;max-width:min(560px,92vw);color:var(--ink)}dialog::backdrop{background:#240609cc}
 dialog .opts button{background:#f3e6e7}
@@ -2628,6 +2638,9 @@ const TEAM=['Orange','Blue','Green','Purple','Pink','Teal','Brown','Yellow'];
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const ini=n=>[...n.replace(/^Bot /,'')].slice(0,2).join('');
 const cup=(c,n='')=>`<svg class="cup" viewBox="0 0 60 70" aria-hidden="true"><path d="M7 10h46l-7 56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${c}"/><path d="M41 10h12l-7 56a4 4 0 0 1-4 4h-6z" fill="#0003"/><rect x="3" y="3" width="54" height="11" rx="5.5" fill="#fff" stroke="#0002"/><text x="29" y="47" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="25" fill="#fff" stroke="#0007" stroke-width="3" paint-order="stroke">${Object.hasOwn(ICON,n)?'':esc(n)}</text>${Object.hasOwn(ICON,n)?`<path transform="translate(11 21) scale(.142)" d="${ICON[n]}" fill="#fff" stroke="#0008" stroke-width="16" paint-order="stroke"/>`:''}</svg>`;
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const TURN={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};   // cube rotation that brings each face to the front
+const die=n=>`<div class="die"><div class="cube ${n?'land':'spin'}" style="--x:${TURN[n||1][0]}deg;--y:${TURN[n||1][1]}deg;--t:${TIME.tumble}s">${[1,2,3,4,5,6].map(f=>`<div class="f f${f}">${[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS[f].includes(i)?' class="p"':''}></i>`).join('')}</div>`).join('')}</div></div>`;
 const icon=n=>`<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="${ICON[n]}" fill="currentColor"/></svg>`;
 const face=p=>p.ic||ini(p.n);
 const put=(el,html)=>{if(el&&el._h!==html){el._h=html;el.innerHTML=html;return true}};
@@ -2659,7 +2672,8 @@ const cell=i=>i<10?[i,0]:i<14?[9,i-9]:i<24?[23-i,5]:[0,28-i];
 /* ---- PACE: every time in the game, in seconds. Change these to speed up or slow down. ---- */
 const TIME={
   roll:25,        // wait for a player to tap Roll
-  die:1,          // die rolls and shows its number
+  tumble:1,       // die tumbles
+  die:1,          // die shows its number before the piece moves
   square:0.5,     // piece moves one square
   land:1.5,       // pause on the square it lands on
   taxi:2,         // pause after a taxi ride
@@ -2693,8 +2707,8 @@ let pubT;
 function pub(){G.v=Math.max(G.v+1,Date.now());store.set('lr_host',{at:Date.now(),G});clearTimeout(pubT);pubT=setTimeout(send,50)}
 function send(){
   const c=G.card, hide=G.phase==='round';
-  net.send('s',{v:G.v,ph:G.phase,mode:G.mode,nt:G.nt,pl:G.players.map(p=>[p.id,p.n,p.c,p.team,p.sips,p.ic||'']),un:G.units.map(u=>[u.id,u.pts]),
-    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,t:hide?undefined:c.t},left:G.paused?null:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},rules:G.rules});
+  net.send('s',{v:G.v,ph:G.phase,mode:G.mode,nt:G.nt,pl:G.players.map(p=>[p.id,p.n,p.c,p.team,p.sips,p.ic||'']),
+    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},rules:G.rules});
 }
 const num=(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b;
 function onPhone(m){
@@ -2729,15 +2743,16 @@ function onPhone(m){
 const freeIcon=(x,me)=>TOKENS.includes(x)&&!G.players.some(p=>p.id!==me&&p.ic===x);
 const smallest=()=>{const c=Array(G.nt).fill(0);G.players.forEach(p=>c[p.team]++);return c.indexOf(Math.min(...c))};
 const paint=()=>G.players.forEach((p,i)=>p.c=G.mode==='teams'?COL[p.team]:p.c&&p.own?p.c:(p.own=1,COL[i%COL.length]));
-const unit=p=>({id:p.id,name:p.n,c:p.c,pos:0,pts:0,skip:false,ri:0});
+const unit=p=>({id:p.id,name:p.n,c:p.c,pos:0,skip:false,ri:0});
 function start(){
   if(G.players.length<2)return; beep(520);beep(660,.12,.12);beep(780,.2,.24);
   if(G.mode==='solo')G.units=G.players.map(unit).sort(()=>Math.random()-.5);
-  else G.units=TEAM.slice(0,G.nt).map((n,i)=>({id:'t'+i,t:i,name:n+' team',c:COL[i],pos:0,pts:0,skip:false,ri:0}));
+  else G.units=TEAM.slice(0,G.nt).map((n,i)=>({id:'t'+i,t:i,name:n+' team',c:COL[i],pos:0,skip:false,ri:0}));
   next();
 }
 const timer=s=>{G.left=G.full=s*1000};
 function next(){
+  if(G.after){const a=G.after;G.after=null;if(P(a.id)){G.who=a.id;return choose(a.n,`${P(a.id).n} won that one`)}}
   G.drinks={};G.votes={};G.die=0;
   if(G.len&&G.played>=G.len*60e3)return over();
   if(G.played>G.water){G.water=G.played+TIME.waterEvery*60e3;return water('Water break')}
@@ -2753,10 +2768,12 @@ function next(){
     G.cur=u.id;G.ci=i;G.who=u.last=l[u.ri++%l.length].id;break}
   G.turns++;G.phase='roll';G.card=null;timer(TIME.roll);beep(700);pub();draw();
 }
-function roll(){G.die=1+rnd(6);G.steps=G.die;G.taxi='';G.wait=ticks(TIME.die);G.phase='move';G.left=0;beep(300,.08);beep(360,.08,.08);beep(420,.1,.16);pub();draw()}
+// a fair die from the browser's secure random source: 252 is a multiple of 6, so higher bytes are thrown again
+const d6=()=>{const b=new Uint8Array(1);do crypto.getRandomValues(b);while(b[0]>=252);return 1+b[0]%6};
+function roll(){G.die=d6();G.steps=G.die;G.taxi='';G.wait=ticks(TIME.tumble+TIME.die);G.phase='move';G.left=0;for(let i=0;i<6;i++)beep(240+rnd(160),.05,i*TIME.tumble/6);beep(620,.18,TIME.tumble);pub();draw()}
 function step(){
   const u=U(G.cur);if(!u)return next();
-  if(G.steps>0){G.steps--;u.pos=(u.pos+1)%28;if(!u.pos)u.pts+=2;beep(260+G.steps*30,.06);G.wait=ticks(G.steps?TIME.square:TIME.land);return draw()}
+  if(G.steps>0){G.steps--;u.pos=(u.pos+1)%28;beep(260+G.steps*30,.06);G.wait=ticks(G.steps?TIME.square:TIME.land);return draw()}
   land(u);
 }
 const deck=k=>{const a=CARDS[k];let s=G.used[k]||[];if(s.length>=a.length)s=[];const f=a.map((_,i)=>i).filter(i=>!s.includes(i)),i=pick(f);G.used[k]=[...s,i];return a[i]};
@@ -2768,9 +2785,9 @@ function land(u){
   const i=u.pos,s=SQ[i];G.card=null;
   if(s.k==='bar'){
     const b=G.bars[i];
-    if(!b||!U(b.u)){G.bars[i]={u:u.id,l:1};u.pts+=3;return choose(1,`${u.name} takes over ${s.n}`)}
-    if(b.u===u.id){if(b.l<3)b.l++;u.pts+=2;return choose(b.l,`${s.n} is now level ${b.l}`)}
-    const o=U(b.u);o.pts++;return show(`${s.n} belongs to ${o.name}`,`House pour: ${plural(b.l,'sip')} ${team()?'each for the '+u.name:'for '+u.name}.`,all(u,b.l));
+    if(!b||!U(b.u)){G.bars[i]={u:u.id,l:1};return choose(1,`${u.name} takes over ${s.n}`)}
+    if(b.u===u.id){if(b.l<3)b.l++;return choose(b.l,`${s.n} is now level ${b.l}`)}
+    const o=U(b.u);return show(`${s.n} belongs to ${o.name}`,`House pour: ${plural(b.l,'sip')} ${team()?'each for the '+u.name:'for '+u.name}.`,all(u,b.l));
   }
   if(s.k==='door')return choose(3,'Right at the front door');
   if(s.k==='dare'){card('dare',deck('dare'));G.phase='dare';timer(TIME.dare);pub();return draw()}
@@ -2783,7 +2800,7 @@ function land(u){
 function water(t){show(t,`Everyone drinks a glass of water. Refill your cups, the game waits ${TIME.water} seconds.`,{},TIME.water)}
 function choose(n,q){card('give',q,{n});G.phase='choose';timer(TIME.pick);pub();draw()}
 function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} drinks ${n}`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n})}
-function dare(ok){const p=P(G.who),u=U(G.cur);if(ok){u.pts+=2;show(`${p?.n??'Someone'} did it`,'2 points. Give them some noise.')}else show(`${p?.n??'Someone'} drinks 2`,'The dare got the better of them.',p?{[p.id]:2}:{})}
+function dare(ok){const p=P(G.who);if(ok){if(!p)return next();choose(2,`${p.n} did it`)}else show(`${p?.n??'Someone'} drinks 2`,'The dare got the better of them.',p?{[p.id]:2}:{})}
 function round(k){
   G.votes={};const c=deck(k);
   if(k==='likely')card(k,`Who's most likely to ${c}?`);
@@ -2793,7 +2810,8 @@ function round(k){
   if(k==='tap')card(k,'Fastest thumb',{d:2000+rnd(4000)});
   G.phase='round';timer(TIME[k]);beep(520);beep(780,.15,.12);pub();draw();
 }
-const win=(id,n)=>{const p=P(id);if(!p)return;const u=team()?G.units.find(u=>u.t===p.team):U(id);if(u)u.pts+=n};
+// a round winner hands out sips once the result has been shown
+const win=(id,n)=>{if(P(id)&&G.players.length>1)G.after={id,n}};
 const names=ids=>{const n=ids.map(i=>P(i)?.n).filter(Boolean);return n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]||'Nobody'};
 function endRound(){
   const k=G.card.k,V=Object.entries(G.votes).filter(([id])=>P(id)),d={};
@@ -2802,11 +2820,11 @@ function endRound(){
   if(k==='split'){const a=V.filter(([,v])=>v.x===0),b=V.filter(([,v])=>v.x===1),o=G.card.o,l=a.length===b.length||!a.length||!b.length?V:a.length<b.length?a:b;l.forEach(([id])=>d[id]=1);
     return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all drink 1.':`"${o[l===a?0:1]}" is the minority. Drink 1.`),d)}
   if(k==='trivia'){const r=V.filter(([,v])=>v.x===G.ans).sort((a,b)=>a[1].ms-b[1].ms);V.forEach(([id,v])=>{if(v.x!==G.ans)d[id]=1});if(r[0])win(r[0][0],2);G.card.a=G.ans;
-    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and earns 2 points. Wrong answers drink 1.`:'Nobody got it. Drink 1.',d)}
+    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and hands out 2. Wrong answers drink 1.`:'Nobody got it. Drink 1.',d)}
   if(k==='guess'){const s=V.map(([id,v])=>[id,Math.abs(v.x-G.ans),v.x]).sort((a,b)=>a[1]-b[1]);win(s[0][0],2);if(s.length>1){const f=s.at(-1)[1];if(f>s[0][1])s.filter(x=>x[1]===f).forEach(x=>d[x[0]]=2)}
-    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and earns 2 points. Furthest away drinks 2.`,d)}
+    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and hands out 2. Furthest away drinks 2.`,d)}
   const f=V.filter(([,v])=>v.x<0),g=V.filter(([,v])=>v.x>=0).sort((a,b)=>a[1].x-b[1].x);f.forEach(([id])=>d[id]=2);if(g[0])win(g[0][0],2);if(g.length>1)d[g.at(-1)[0]]=2;
-  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?'2 points for the win. ':''}Slowest thumb${f.length?' and early tappers drink':' drinks'} 2.`,d);
+  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?'The winner hands out 2. ':''}Slowest thumb${f.length?' and early tappers drink':' drinks'} 2.`,d);
 }
 function over(){G.phase='over';G.card=null;[523,659,784,1046].forEach((f,i)=>beep(f,.25,i*.16));pub();draw()}
 function force(){({roll,choose:()=>give(pick(G.players).id),dare:()=>dare(true),round:endRound,show:next,move:()=>{}})[G.phase]?.()}
@@ -2862,15 +2880,16 @@ function draw(){
     const g=by[u.pos],j=g.indexOf(u),n=g.length,cols=n<4?n:n<9?4:7,w=n<4?2.7:n<9?2.1:1.25,[c,r]=cell(u.pos);
     e.style.width=w+'cqw';e.style.left=(c+(n<3?.33:.5)+((j%cols)-(Math.min(n,cols)-1)/2)*(.86/Math.max(cols,3)))*10+'%';e.style.top=(r+(n<9?.75:.88)-Math.floor(j/cols)*(n<9?.27:.14))*100/6+'%';e.classList.toggle('cur',u.id===G.cur&&/roll|move/.test(G.phase))});
   [...T.children].forEach(e=>{if(!U(e.id.slice(2)))e.remove()});
-  put($('#sc'),[...G.units].sort((a,b)=>b.pts-a.pts).map(u=>`<div><i>${cup(u.c,(team()?P(u.last):P(u.id))?.ic||'')}</i><span>${esc(u.name)}</span><b>${u.pts}</b></div>`).join(''));
+  const top=[...G.players].sort((a,b)=>b.sips-a.sips),more=top.length-12;
+  put($('#sc'),`<h3>Drink board</h3>${team()?`<div class="tt">${G.units.map(u=>`<span><i>${cup(u.c)}</i>${members(u).reduce((n,p)=>n+p.sips,0)}</span>`).join('')}</div>`:''}<div class="rows">${top.slice(0,12).map(p=>`<div><i>${cup(p.c,face(p))}</i><span>${esc(p.n)}</span><b>${p.sips}</b></div>`).join('')}${more>0?`<div><span>and ${more} more</span></div>`:''}</div>`);
   put($('#rules'),`<b>House rules</b><br>${G.rules.map(esc).join('<br>')||'None yet.'}`);
   put($('#pause'),G.paused?'Resume':'Pause');put($('#sound'),snd?'Mute':'Unmute');
   put($('#force'),{roll:'Roll for them',choose:'Pick at random',dare:'They did it',round:'Close voting',show:'Next',move:'Moving'}[G.phase]);
   const u=U(G.cur),w=P(G.who),c=G.card,wn=w?esc(w.n):'';let h='';
   if(G.phase==='roll')h=`<h2>${wn}, you're up</h2><p>${team()?esc(u.name)+'. ':''}Tap roll on your phone.</p>`;
-  if(G.phase==='move')h=`<div class="dice">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]})[G.die]?.includes(i)?'p':''}"></i>`).join('')}</div><p>${G.taxi?'Taxi to '+esc(G.taxi):wn+' rolled '+G.die}</p>`;
+  if(G.phase==='move')h=G.taxi?`${icon('taxi')}<h2>Taxi to ${esc(G.taxi)}</h2>`:`${die(G.die)}<h2 class="after" style="--t:${TIME.tumble}s">${wn} rolled ${G.die}</h2>`;
   if(G.phase==='choose')h=`<p class="who">${esc(c.q)}</p><h2>${wn}, hand out ${plural(c.n,'sip')}</h2><p>Pick someone on your phone.</p>`;
-  if(G.phase==='dare')h=`${icon('mask-happy')}<p class="who">Dare for ${wn}</p><h2>${esc(c.q)}</h2><p>Do it for 2 points, or drink 2.</p>`;
+  if(G.phase==='dare')h=`${icon('mask-happy')}<p class="who">Dare for ${wn}</p><h2>${esc(c.q)}</h2><p>Do it and hand out 2, or drink 2.</p>`;
   if(G.phase==='round'){const n=Object.keys(G.votes).length;h=`${icon(KIND[c.k])}<p class="who">Everyone, look at your phone</p><h2>${esc(c.q)}</h2>${c.o?`<div class="opt">${c.o.map(o=>`<div>${esc(o)}</div>`).join('')}</div>`:''}<p>${c.k==='tap'?'Wait for your screen to turn white, then tap.':n+' of '+G.players.length+' answered'}</p>`}
   if(G.phase==='show'){const e=Object.entries(G.drinks).filter(([i])=>P(i));h=`<h2>${esc(c.q)}</h2><p>${esc(c.d)}</p>${e.length>1&&e.length===G.players.length?'<div class="dr"><b>Everyone drinks '+e[0][1]+'</b></div>':e.length?`<div class="dr">${e.map(([i,n])=>`<b>${esc(P(i).n)} ${n}</b>`).join('')}</div>`:''}`}
   if(G.paused)h='<h2>Paused</h2><p>Press Resume when everyone is back.</p>';
@@ -2893,11 +2912,11 @@ function lobby(){
   $('#start').onclick=start;app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>person(b.dataset.p));
 }
 function finale(){
-  const w=[...G.units].sort((a,b)=>b.pts-a.pts)[0],s=[...G.players].sort((a,b)=>b.sips-a.sips)[0],l=[...G.players].sort((a,b)=>a.sips-b.sips)[0];
+  const o1=[...G.players].sort((a,b)=>b.sips-a.sips),s=o1[0],l=o1.at(-1),tot=u=>members(u).reduce((n,p)=>n+p.sips,0),w=team()?[...G.units].sort((a,b)=>tot(b)-tot(a))[0]:o1[1];
   const n={};Object.values(G.bars).forEach(b=>n[b.u]=(n[b.u]||0)+1);const o=U(Object.keys(n).sort((a,b)=>n[b]-n[a])[0]);
   const a=(x,t,d)=>x?`<div><i>${cup(x.c,x.ic||P(x.id)?.ic||P(x.last)?.ic||ini(x.n||x.name))}</i><p style="margin:0">${t}</p><h3>${esc(x.n||x.name)}</h3><p style="margin:0">${d}</p></div>`:'';
-  if(put(app,`<div class="over"><h1>${w?esc(w.name)+' wins':'Game over'}</h1><div class="aw">${a(w,'Champion',w&&plural(w.pts,'point'))}${a(s,'Thirstiest',s&&plural(s.sips,'sip'))}${a(l,'Suspiciously sober',l&&plural(l.sips,'sip'))}${a(o,'Owns the house',o&&plural(n[o.id],'room'))}</div><p>Drink some water, eat something, and get a ride home.</p><p><button class="go" id="again">Play again with the same people</button></p></div>`))
-    $('#again').onclick=()=>{Object.assign(G,{phase:'lobby',units:[],bars:{},cur:null,ci:0,who:null,card:null,votes:{},drinks:{},rules:[],turns:0,rd:0,played:0,water:TIME.waterEvery*60e3,paused:false});G.players.forEach(p=>{p.sips=0;p.miss=0});pub();draw()};
+  if(put(app,`<div class="over"><h1>${s?esc(s.n)+' tops the drink board':'Game over'}</h1><div class="aw">${a(s,'Most sips',s&&plural(s.sips,'sip'))}${a(w,team()?'Thirstiest team':'Runner-up',w&&plural(team()?tot(w):w.sips,'sip'))}${a(l,'Suspiciously sober',l&&plural(l.sips,'sip'))}${a(o,'Owns the house',o&&plural(n[o.id],'room'))}</div><p>Drink some water, eat something, and get a ride home.</p><p><button class="go" id="again">Play again with the same people</button></p></div>`))
+    $('#again').onclick=()=>{Object.assign(G,{phase:'lobby',units:[],bars:{},cur:null,ci:0,after:null,who:null,card:null,votes:{},drinks:{},rules:[],turns:0,rd:0,played:0,water:TIME.waterEvery*60e3,paused:false});G.players.forEach(p=>{p.sips=0;p.miss=0});pub();draw()};
 }
 const modal=(h,f)=>{dlg.innerHTML=h;dlg.showModal();dlg.querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();f(b.dataset)})};
 const ask=(q,y,f)=>modal(`<h2>${q}</h2><br><div class="opts two"><button data-y="1">${y}</button><button>Cancel</button></div>`,d=>d.y&&f());
@@ -2907,7 +2926,7 @@ const person=id=>{const p=P(id);if(!p)return;modal(`<h2>${esc(p.n)}</h2><br><div
 /* ================= PHONE ================= */
 function phone(code){
   const me=store.get('lr_pid')||rid(12);store.set('lr_pid',me);
-  let s=null,at=0,mine=null,sent=0,shown='',shownAt=0,team=null,nm=store.get('lr_name')||'',tapT=null,tapS=null,tapped='',buzz='',joining=false,ic=null;
+  let s=null,at=0,mine=null,sent=0,shown='',shownAt=0,team=null,nm=store.get('lr_name')||'',tapT=null,tapS=null,tapped='',buzz='',joining=false,ic=null,rolling=0;
   const out=m=>n.send('c',{p:me,...m});
   const n=link(code,'s',m=>{if(!Array.isArray(m.pl)||(s&&m.v<s.v))return;s=m;at=Date.now();view()},()=>out({t:'hi'}));
   setInterval(()=>{if(!document.hidden)out({t:'ping'})},8000);
@@ -2915,6 +2934,7 @@ function phone(code){
   // resend an unconfirmed answer, and keep the clock moving
   setInterval(()=>{if(mine&&s&&s.ph==='round'&&s.card.id===mine.c&&!s.voted.includes(me)&&Date.now()-sent>2000){sent=Date.now();out(mine)}
     if(joining&&s&&!s.pl.some(p=>p[0]===me)&&Date.now()-sent>2500){sent=Date.now();out(joining)}
+    if(rolling&&s?.ph==='roll'&&s.who===me&&Date.now()-sent>2000){sent=Date.now();out({t:'roll'})}
     const b=$('#bar');if(b&&s){$('#sec').textContent=s.left==null?'':Math.max(0,Math.ceil((s.left-(Date.now()-at))/1000));b.style.width=s.left==null?'100%':Math.max(0,(s.left-(Date.now()-at))/s.full*100)+'%'}
     if(!s||Date.now()-at>13000)view()},250);
   const act=(sel,f)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b.dataset,b));
@@ -2940,21 +2960,23 @@ function phone(code){
       app.querySelectorAll('[data-t]').forEach(b=>b.textContent=`${TEAM[b.dataset.t]} (${s.pl.filter(q=>q[3]===+b.dataset.t).length})`);markIcons(ic);return}
     joining=false;
     const c=s.card,mineTurn=s.who===me,time='<div class="clock"><div class="time"><b id="bar"></b></div><span id="sec"></span></div>',nameOf=id=>esc(s.pl.find(q=>q[0]===id)?.[1]??'Someone');
-    const u=s.un.find(x=>x[0]===(s.mode==='teams'?'t'+p[3]:me));
-    const top=`<div class="me"><i>${cup(p[2],p[5]||ini(p[1]))}</i>${esc(p[1])}<span>${u?plural(u[1],'point'):''}${s.ph==='lobby'?'':', '+plural(p[4],'sip')}</span></div>`;
+    const rank=1+s.pl.filter(q=>q[4]>p[4]).length;
+    const top=`<div class="me"><i>${cup(p[2],p[5]||ini(p[1]))}</i>${esc(p[1])}<span>${s.ph==='lobby'?'':plural(p[4],'sip')+(p[4]?', #'+rank:'')}</span></div>`;
     const key=s.ph+(c?.id||'')+(s.who||'');if(key!==shown){shown=key;shownAt=Date.now();if(s.ph!=='round')mine=null}
     if(s.left==null){wrap('<h1>Paused</h1><p>Good time for a refill.</p>','',top);return}
     if(s.ph==='lobby'){wrap(`<h1>You're in</h1><p>${s.mode==='teams'?TEAM[p[3]]+' team. ':''}Watch the big screen. <span id="cnt"></span></p><p>Want a different icon? Tap one.</p>${picker()}`,'',top)&&act('[data-i]',d=>out({t:'icon',x:d.i}));$('#cnt').textContent=plural(s.pl.length,'player')+' so far.';markIcons(p[5]);return}
     if(s.ph==='roll'){
       if(mineTurn){if(buzz!==key){buzz=key;navigator.vibrate?.([120,80,120])}
-        if(wrap(`<h1>Your turn</h1><button class="go" id="roll">Roll the die</button>${time}`,'',top))$('#roll').onclick=e=>{out({t:'roll'});e.target.disabled=true;setTimeout(()=>{e.target.disabled=false},2500)}}
+        if(rolling){wrap(`${die(0)}<h1>Rolling</h1>`,'',top);return}
+        if(wrap(`<h1>Your turn</h1><button class="go" id="roll">Roll the die</button>${time}`,'',top))$('#roll').onclick=()=>{rolling=sent=Date.now();out({t:'roll'});navigator.vibrate?.([40,40,40,40,40]);view()}}
       else wrap(`<h1>${nameOf(s.who)} is rolling</h1><p>Sip if you feel like it.</p>`,'',top);return}
-    if(s.ph==='move'){wrap('<h1>Eyes on the board</h1>','',top);return}
+    if(s.ph!=='roll')rolling=0;
+    if(s.ph==='move'){wrap(mineTurn&&s.die?`${die(s.die)}<h1 class="after">You rolled ${s.die}</h1>`:'<h1>Eyes on the board</h1>','',top);return}
     if(s.ph==='choose'){
       if(mineTurn){if(wrap(`<h1>Hand out ${plural(c.n,'sip')}</h1>${time}<div class="opts two">${s.pl.filter(q=>q[0]!==me).map(q=>`<button data-x="${q[0]}">${esc(q[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>out({t:'give',c:s.card.id,x:d.x}))}
       else wrap(`<h1>${nameOf(s.who)} is picking someone</h1><p>Look innocent.</p>`,'',top);return}
     if(s.ph==='dare'){
-      if(mineTurn){if(wrap(`<h1 style="font-size:32px">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, 2 points</button><button data-d="">I'll drink 2 instead</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
+      if(mineTurn){if(wrap(`<h1 style="font-size:32px">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, hand out 2</button><button data-d="">I'll drink 2 instead</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
       else wrap(`<h1>Dare for ${nameOf(s.who)}</h1><p>${esc(c.q)}</p>`,'',top);return}
     if(s.ph==='round'){
       if(s.voted.includes(me)||mine?.c===c.id){wrap(`<h1>Locked in</h1><p>${c.k==='tap'?(mine?.x<0?'Too early! That one costs you.':mine?`${(mine.x/1000).toFixed(2)} seconds.`:''):'Waiting for the others.'}</p>${time}`,'',top);return}
