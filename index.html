@@ -2828,7 +2828,8 @@ const EMOJI={"😎":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128
 const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
-const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+// secure random numbers from the browser, with no bias toward any card
+const rnd=n=>{const b=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(b);while(b[0]>=m);return b[0]%n}, pick=a=>a[rnd(a.length)];
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 const COL=['#FF719F','#84CAFF','#D9FA57','#AB9AFF','#FFBD42','#5DE1BE','#FFA77D','#F7F4E7','#FF5C4D','#4C9DFF','#C98BFF','#8FD14F'];
 const TEAM=['Red Flags','Delulus','Wildcards','Plot Twists','Hot Takes','Side Quests','Loose Ends','Night Owls'];
@@ -3115,7 +3116,7 @@ const members=u=>G.mode==='solo'?G.players.filter(p=>p.id===u.id):G.players.filt
 const here=p=>p.bot||Date.now()-(p.seen||0)<40000;
 const base=()=>location.href.split('#')[0];
 
-function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,len:60,every:2,phase:'lobby',players:[],units:[],bars:{},cur:null,who:null,card:null,votes:{},drinks:{},rules:[],left:0,full:0,turns:0,played:0,water:TIME.waterEvery*60e3,used:{},paused:false,die:0,steps:0};host()}
+function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,len:60,every:2,phase:'lobby',players:[],units:[],bars:{},cur:null,who:null,card:null,votes:{},drinks:{},rules:[],left:0,full:0,turns:0,played:0,water:TIME.waterEvery*60e3,used:seen(),paused:false,die:0,steps:0};host()}
 function host(){
   net?.end();net=link(G.code,['c'],onPhone,()=>{pub();draw()});
   awake();setInterval(tick,250);setInterval(()=>send(),4000);
@@ -3179,7 +3180,7 @@ function next(){
   if(G.len&&G.played>=G.len*60e3)return over();
   if(G.played>G.water){G.water=G.played+TIME.waterEvery*60e3;return water('Water break')}
   if(G.nextMini){const k=G.nextMini;G.nextMini=null;return mini(k)}
-  if(G.turns&&G.turns%G.every===0&&G.rd!==G.turns){G.rd=G.turns;return round(ROUND[(G.rn=(G.rn??rnd(5))+1)%5])}
+  if(G.turns&&G.turns%G.every===0&&G.rd!==G.turns){G.rd=G.turns;if(!G.rbag?.length){G.rbag=shuffle(ROUND);if(G.rbag[0]===G.rl)G.rbag.push(G.rbag.shift())}return round(G.rl=G.rbag.shift())}
   if(!G.units.length||!G.players.length){G.phase='show';G.card={id:rid(4),k:'msg',q:'Waiting for players',d:'Scan the code to jump in.'};timer(15);pub();return draw()}
   let i=G.units.findIndex(u=>u.id===G.cur);
   if(i<0)i=(G.ci??0)-1;
@@ -3199,7 +3200,10 @@ function step(){
   if(G.steps>0){G.steps--;u.pos=(u.pos+1)%28;beep(260+G.steps*30,.06);G.wait=ticks(G.steps?TIME.square:TIME.land);return draw()}
   land(u);
 }
-const deck=(k,ok=()=>true)=>{const a=CARDS[k],all=a.map((_,i)=>i).filter(i=>ok(a[i]));let s=G.used[k]||[];if(all.every(i=>s.includes(i)))s=s.filter(i=>!all.includes(i));const i=pick(all.filter(i=>!s.includes(i)));G.used[k]=[...s,i];return a[i]};
+const deck=(k,ok=()=>true)=>{const a=CARDS[k],all=a.map((_,i)=>i).filter(i=>ok(a[i]));let s=G.used[k]||[];if(all.every(i=>s.includes(i))){const z=s.findLast(i=>all.includes(i));s=s.filter(i=>!all.includes(i));if(all.length>1)s.push(z)}const i=pick(all.filter(i=>!s.includes(i)));G.used[k]=[...s,i];store.set('bd_used',{sig:SIG(),used:G.used});return a[i]};
+// cards already seen carry over to the next game on this screen, until a list runs out or the cards are edited
+const SIG=()=>JSON.stringify(CARDS).length;
+const seen=()=>{const o=store.get('bd_used');return o&&o.sig===SIG()&&o.used||{}};
 // trivia and guesses: exactly one general-knowledge card in every five
 const quiz=k=>{G.mix??={};if(!G.mix[k]?.length)G.mix[k]=shuffle([1,0,0,0,0]);const g=G.mix[k].pop();return deck(k,c=>+!!c[2]===g)};
 const card=(k,q,o={})=>G.card={id:rid(6),k,q,...o};
