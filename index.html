@@ -2483,69 +2483,120 @@ var qrcode = function() {
    A 1 at the end marks general knowledge. Every 5 trivia (and every 5 guess) cards include exactly one of those. */
 const CARDS = {
 dare: [
-"Give a 20-second TED Talk on why forks are overrated.",
-"Do your best impression of someone in this room until somebody guesses who.",
-"Speak only in questions until your next turn.",
-"Sell the nearest object to the room like it costs $10,000.",
-"Do a slow-motion replay of the last thing you did.",
-"Narrate the room like a nature documentary for 30 seconds.",
-"Balance a cup on the back of your hand for 10 seconds.",
-"Sing the last text you sent as if it were an opera.",
-"Do your best runway walk across the room and back.",
-"Name 10 animals in 10 seconds. The room counts out loud.",
-"Talk like a pirate until your next turn.",
-"Have a staring contest with the person across from you. Lose and you failed the dare.",
-"Show the room your best dad dance for 15 seconds.",
-"Explain how the internet works without using the words computer, phone or wifi.",
-"Say the alphabet backwards from M. You get one try.",
-"Commentate the next turn like a football final.",
-"Give a wedding toast for two objects in this room.",
-"Let the room pick your new nickname. It lasts until the game ends.",
-"Act out a movie with no words. The room has 30 seconds to guess it.",
-"Do 10 seconds of air guitar like the stadium is sold out.",
-"Compliment five different people in 20 seconds.",
-"Pretend to be a flight attendant giving the safety briefing for this party.",
-"Tell your worst joke. If nobody laughs, you failed the dare.",
-"Speak in slow motion until your next turn.",
-"Be a statue until the next person finishes their turn.",
-"Rap about what you ate today for four lines.",
-"Order a pizza from the person on your left, in the most dramatic way possible.",
-"Do your best evil laugh. The room rates it out of 10 by holding up fingers.",
-"Swap seats with whoever is furthest from you.",
-"Walk to the door and make the grandest entrance of the night.",
-"Give the weather forecast for this living room.",
-"Play rock paper scissors with the person on your left. If you lose, you failed the dare.",
-"Name something you're weirdly good at, then prove it.",
-"Read the last meme you saved out loud, with feeling.",
+"Leave a dramatic voicemail for an imaginary ex. You have 20 seconds.",
+"Read a text you'd send at 2 a.m. in your sexiest voice. Make it up.",
+"Seduce the nearest piece of furniture for 15 seconds.",
+"Give the room your best bedroom eyes. If anyone laughs, you failed the dare.",
+"Pitch yourself like a used car. Mention the mileage.",
+"Perform your dating profile as a movie trailer.",
+"Say 'I left something at your place' in five different moods.",
+"Describe your last meal like it was a one-night stand.",
+"Do the walk of shame across the room and back.",
+"Give your worst pickup line to a lamp. Commit to it.",
 "Break up with your drink. Make it emotional.",
-"Do an interview as the world champion of doing nothing.",
-"Teach the room a dance move you're inventing right now.",
+"Review kissing you as if it were a restaurant. Include the star rating.",
+"Act out a first date going wrong, playing both people.",
+"Tell the room your biggest ick in one sentence, then defend it.",
+"Explain the birds and the bees like a sports commentator.",
+"Read out the ingredients on any package like it's a steamy novel.",
+"Give a toast to everyone's bad decisions this year.",
+"Do your best 'I'm totally sober' walk along a straight line.",
+"Name five red flags in 10 seconds. The room counts out loud.",
+"Name three of your own red flags. The room decides if they count.",
+"Do a sexy slow-motion hair flip. Hair is optional.",
+"Write a one-star review of your own flirting, out loud.",
+"Show the room how you'd dance if nobody was sober enough to remember.",
+"Do a stripper entrance, but the only thing you take off is one sock.",
+"Act out sneaking out of someone's place without waking them.",
+"Whisper the weather forecast like a phone sex operator.",
+"Give a TED Talk called 'Why I'm still like this'. 20 seconds.",
+"Do your best impression of someone in this room until somebody guesses who.",
+"Commentate the next turn like a late-night dating show.",
+"Let the room pick your stripper name. It lasts until the game ends.",
+"Sell the nearest object to the room like it's an adult toy.",
+"Tell your worst dirty joke. If nobody laughs, you failed the dare.",
+"Do your best runway walk across the room and back.",
+"Walk to the door and make the grandest entrance of the night.",
+"Speak only in questions until your next turn.",
+"Do 10 seconds of body rolls like the music video depends on it.",
+"Rap about your love life for four lines.",
+"Pretend to be a flight attendant giving the safety briefing for a one-night stand.",
 "Say 'Irish wristwatch' five times fast. One slip and you failed the dare.",
-"Speak with your tongue touching your bottom lip until your next turn.",
 "Get the whole room to do a wave. You have 20 seconds."
 ],
 likely: [
-"cry at Taylor Swift's wedding photos","call in sick to play GTA VI","rewatch Heated Rivalry for the fifth time","fall for an AI fruit drama","get caught mogging in the gym mirror","camp out for a Swatch drop","audition to be the next James Bond","pay resale price for World Cup tickets","have the most embarrassing Spotify Wrapped","take a plush monkey everywhere",
-"lose their phone while holding it","cry at a commercial","survive a zombie apocalypse",
-"become famous by accident","fall asleep first tonight",
-"adopt ten cats","show up an hour late and blame traffic","win a hot dog eating contest","start a cult by accident",
-"argue with a self-checkout machine","get banned from a buffet","spend rent money on concert tickets","wave back at someone who wasn't waving at them",
-"trip on a flat floor","befriend a raccoon","forget their own birthday","become a billionaire and tell nobody",
-"start karaoke without being asked","talk their way out of anything",
-"order food right after dinner","ghost a group chat for a month","win an argument they're wrong about","still have an unopened box from their last move",
-"start a business tonight and forget it by morning","own the most hoodies","reply 'on my way' from bed","get attached to a houseplant",
-"be the first one eliminated in a spy movie","sing the wrong lyrics with full confidence","make friends in the washroom line"
+"text 'you up?' to the wrong person",
+"hook up with someone because of their dog",
+"write a dating bio that is entirely lies",
+"fall in love on the dance floor tonight",
+"wake up somewhere with no idea whose hoodie they're wearing",
+"get caught sneaking out in the morning",
+"send a risky text and throw their phone across the room",
+"have the loudest neighbours, because they are the loud neighbours",
+"go back to an ex and call it closure",
+"have a folder on their phone they'd delete in a fire",
+"make out with a stranger on vacation",
+"get the ick over a pair of shoes",
+"say 'I love you' by accident on the second date",
+"flirt their way out of a parking ticket",
+"have the wildest search history",
+"join an OnlyFans as a business decision",
+"like a photo from 2017 while stalking someone",
+"use the same pickup line on three people in one night",
+"have the best stories and never tell them",
+"ghost someone, then bump into them at Costco",
+"fall for someone they matched with as a joke",
+"get a tattoo tonight and regret it by brunch",
+"be the one who suggests skinny dipping",
+"buy something from a sex shop with a straight face",
+"start drama and then ask what happened",
+"be the reason the group chat needs a second group chat",
+"cry in the washroom, then dance on a table",
+"get kicked out of a club for dancing too hard",
+"marry someone in Vegas and keep it quiet for a year",
+"own handcuffs and not be a cop",
+"practise flirting in the mirror",
+"turn a one-night stand into a three-year relationship",
+"date someone purely for their Netflix password",
+"have a situationship longer than most marriages",
+"make a sex playlist and leave a podcast in it",
+"call their boss 'babe' by accident",
+"forget the name of the person they're flirting with",
+"fall asleep first tonight",
+"still be here at breakfast",
+"give great dating advice and follow none of it"
 ],
 split: [
-["See Avengers: Doomsday", "See Dune: Part Three"],["Taylor and Travis's wedding", "Dua Lipa's Sicily wedding"],["Bad Bunny's halftime show", "The World Cup halftime show"],["Be mogged once in public", "Be ratioed every day online"],["Live inside GTA VI", "Live inside The Odyssey"],["Bieber at Coachella", "Beyoncé at the Met Gala"],["Trade phones with your mom", "Trade search history with a friend"],["No music for a year", "No shows for a year"],
-["Fight one horse-sized duck","Fight 100 duck-sized horses"],["Never use a fork again","Never use a spoon again"],["Be able to fly, very slowly","Be invisible, but you hum"],
-["Pineapple on pizza","Straight to jail"],["Always 10 minutes late","Always 45 minutes early"],["Live in the mountains","Live by the beach"],
-["Give up cheese","Give up chocolate"],["Know every language","Play every instrument"],["Socks with sandals","Jeans at the beach"],
-["Free flights for life","Free food for life"],["Cereal first","Milk first"],["Night in a haunted house","Night in an IKEA"],
-["Only whisper","Only shout"],["Teleport anywhere","Pause time"],
-["Have a tail","Have antennae"],["Karaoke in front of strangers","Stand-up in front of friends"],["Text back instantly","Text back in three business days"],
-["Breakfast for every meal","Never eat breakfast again"],["Win the lottery once","Win small every week"],["Hot weather forever","Cold weather forever"],
-["Meet your ancestors","Meet your descendants"],["Hiccup all day","Feel a sneeze coming all day"],["Be the DJ","Be the dancer"]
+["Text your ex by accident", "Like their photo from 2017"],
+["Your mom reads your texts", "Your boss reads your search history"],
+["Great kisser, terrible texter", "Great texter, terrible kisser"],
+["Hot but boring", "Hilarious but messy"],
+["Walk in on your parents", "Your parents walk in on you"],
+["Lights on", "Lights off"],
+["Kiss with morning breath", "Kiss with garlic breath"],
+["No dating apps ever again", "No alcohol ever again"],
+["One great night", "One great year"],
+["Sleep with socks on forever", "Never wear underwear again"],
+["Loud neighbours", "Being the loud neighbour"],
+["Date someone who claps when planes land", "Date someone who bites ice cream"],
+["Call them the wrong name", "Get called the wrong name"],
+["Say 'I love you' too soon", "Hear 'thank you' back"],
+["A partner who snores", "A partner who sleep talks secrets"],
+["Send a risky text to your boss", "Send it to the family group chat"],
+["Big spoon", "Little spoon"],
+["Fall asleep during", "Get a call from mom during"],
+["Kiss on the first date", "Make them wait"],
+["Ten bad first dates", "One very awkward wedding"],
+["Know everyone's body count", "Everyone knows yours"],
+["Give up kissing", "Give up cheese"],
+["Hotel room", "Back seat"],
+["A leaked voice note", "A leaked screenshot"],
+["Dirty talk in a Shrek voice", "Dirty talk in a Yoda voice"],
+["Meet the parents hungover", "Meet the parents still drunk"],
+["Date your clone", "Date your best friend's clone"],
+["Bad breath", "Bad playlist"],
+["Skinny dip in the ocean in December", "Streak across a football field in July"],
+["Be the ex everyone misses", "Be the ex everyone warns about"]
 ],
 trivia: [
 ["Who officiated Taylor Swift and Travis Kelce's wedding?", ["Adam Sandler", "Ed Sheeran", "Andy Reid", "Jason Kelce"]],
@@ -2573,21 +2624,21 @@ trivia: [
 ["What is the title of BTS's 2026 comeback album?", ["ARIRANG", "SWIM", "HANOK", "BEYOND"]],
 ["Which film won Best Picture at the 2026 Oscars?", ["One Battle After Another", "Sinners", "Hamnet", "Marty Supreme"]],
 ["Who did the Knicks beat in the 2026 NBA Finals?", ["San Antonio Spurs", "Oklahoma City Thunder", "Denver Nuggets", "Los Angeles Lakers"]],
-["What was Google called before it was Google?", ["BackRub", "PageHunter", "Whoogle", "SiteSeer"]],
-["What was the first item ever sold on eBay?", ["A broken laser pointer", "A Beanie Baby", "A used toaster", "A signed baseball"]],
+["What was Viagra first being developed to treat?", ["Chest pain", "Baldness", "Migraines", "Asthma"]],
+["Which flower gets its name from the Greek word for testicle?", ["Orchid", "Tulip", "Lily", "Peony"]],
+["Which flavour's name traces back to the Latin word vagina?", ["Vanilla", "Cherry", "Cinnamon", "Mint"]],
+["Which animal has a four-headed penis?", ["Echidna", "Platypus", "Armadillo", "Hedgehog"]],
+["Which bird is famous for its corkscrew-shaped penis?", ["Duck", "Ostrich", "Flamingo", "Turkey"]],
+["Which animal has three vaginas?", ["Kangaroo", "Giraffe", "Camel", "Dolphin"]],
+["What is the scientific study of kissing called?", ["Philematology", "Osculomancy", "Labiology", "Amorology"]],
+["Which dating app says it's \"designed to be deleted\"?", ["Hinge", "Tinder", "Bumble", "Feeld"]],
+["Which cleaning product was once advertised for intimate hygiene?", ["Lysol", "Windex", "Pledge", "Mr. Clean"]],
+["What is the Coolidge effect?", ["New partners renew sexual interest", "Cold rooms kill the mood", "Alcohol makes everyone hotter", "Opposites attract"]],
+["In which sea creature do the males get pregnant?", ["Seahorse", "Clownfish", "Lobster", "Octopus"]],
+["Which sea creature has the longest penis for its body size?", ["Barnacle", "Blue whale", "Dolphin", "Squid"]],
+["Which US president's affair was exposed by a blue dress?", ["Bill Clinton", "John F. Kennedy", "Warren Harding", "Grover Cleveland"]],
 ["What was Pepsi originally called?", ["Brad's Drink", "Carolina Cola", "Pep Tonic", "Dr. Bradham"]],
-["What is Mr. Pringles' first name?", ["Julius", "Reginald", "Walter", "Otis"]],
-["What is Barbie's last name?", ["Roberts", "Handler", "Carter", "Collins"]],
-["What is Cap'n Crunch's first name?", ["Horatio", "Cornelius", "Magnus", "Barnaby"]],
-["What is a group of pugs called?", ["A grumble", "A snort", "A wrinkle", "A huddle"]],
-["Which letter is in no US state's name?", ["Q", "X", "Z", "J"]],
-["About how long was the shortest war in history?", ["40 minutes", "9 hours", "2 days", "1 week"]],
-["Which sea has no coastline?", ["Sargasso Sea", "Coral Sea", "Tasman Sea", "Barents Sea"]],
-["On which planet is a day longer than a year?", ["Venus", "Mercury", "Neptune", "Uranus"]],
-["Which of these is botanically a berry?", ["Banana", "Strawberry", "Raspberry", "Blackberry"]],
-["What is the dot over a lowercase i called?", ["A tittle", "A jot", "A pip", "A serif"]],
-["Which company began in 1889 making playing cards?", ["Nintendo", "Hasbro", "Sony", "Mattel"]],
-["Which animal's fingerprints are almost identical to a human's?", ["Koala", "Raccoon", "Sloth", "Lemur"]],
+["What was Google called before it was Google?", ["BackRub", "PageHunter", "Whoogle", "SiteSeer"]],
 ["How many hearts does an octopus have?", ["Three", "One", "Two", "Eight"], 1],
 ["What is the capital of Australia?", ["Canberra", "Sydney", "Melbourne", "Perth"], 1],
 ["What is the smallest country in the world?", ["Vatican City", "Monaco", "San Marino", "Malta"], 1],
@@ -2610,12 +2661,12 @@ guess: [
 ["How many different years has Bad Bunny been Spotify's top artist worldwide?", 5],
 ["How many million dollars did Avengers: Doomsday make in North America on opening weekend?", 365],
 ["How many points did the winning team score in the 2026 Super Bowl?", 29],
-["How many rooms does Buckingham Palace have?", 775],
-["How many steps go from the ground to the top of the Eiffel Tower?", 1665],
-["How many floors does the Burj Khalifa have?", 163],
-["How many years did the longest recorded case of hiccups last?", 68],
-["How many seconds was the longest recorded flight of a chicken?", 13],
-["How many official languages does South Africa have?", 12],
+["How many hours did Britney Spears' 2004 Vegas marriage last?", 55],
+["How many days were Kim Kardashian and Kris Humphries married before she filed for divorce?", 72],
+["How many hours was the longest kiss on record? Round down.", 58],
+["How many thousand condoms were supplied to athletes at the Rio 2016 Olympics?", 450],
+["In what year did Tinder launch?", 2012],
+["How many times did Elizabeth Taylor get married?", 8],
 ["How many bones are in an adult human body?", 206, 1],
 ["How many keys are on a standard piano?", 88, 1],
 ["In what year did humans first land on the Moon?", 1969, 1],
@@ -2623,29 +2674,41 @@ guess: [
 ],
 tap: ["Fastest thumb in the room"],
 rule: [
-"No saying anyone's name.","Drink with your weaker hand only.","No pointing.","Nobody can say the word 'shot'.","Pinkies out whenever you drink.",
-"No phones above chest height unless you're tapping.","Every question must be answered with another question.","No saying 'yes' or 'no'.",
-"You must clink someone's cup before every shot.","Anyone who sits down has to announce it.","Everyone must whisper.","No crossing your arms or legs.",
-"Bow before you roll.","Applaud after every dare, no matter what.","Refer to yourself in the third person.","No saying the word 'what'."
+"No saying anyone's name. Use 'babe' instead.",
+"Drink with your weaker hand only.",
+"No pointing.",
+"Nobody can say the word 'shot'.",
+"Pinkies out whenever you drink.",
+"No saying 'ex', 'date' or 'crush'.",
+"Every question must be answered with another question.",
+"No saying 'yes' or 'no'.",
+"Wink at someone before every shot.",
+"Anyone who sits down has to moan like it's been a long day.",
+"Everyone must talk in a bedroom voice.",
+"No crossing your arms or legs.",
+"Say 'that's what she said' whenever it fits. Miss an obvious one and it counts.",
+"Applaud after every dare, no matter what.",
+"Refer to yourself in the third person.",
+"Blow the die a kiss before you roll."
 ]
 };
 </script>
 <script>/* ---- minigame content ---- */
 Object.assign(CARDS,{
-typing:["The dice made me do it","I was never here tonight","Whose idea was this anyway","Please hide the good snacks","My phone is at two percent","Nobody touch the thermostat","We should have ordered tacos","That was not my fault","I can stop dancing any time","The floor is suspiciously sticky","Trust me I saw a tutorial","One more round and then home"],
-reverse:["karaoke","pickle","tequila","balloon","napkin","giraffe","blanket","popcorn","volcano","penguin","mustard","bicycle","lobster","cabbage"],
-match:[["Name a breakfast food.",["Eggs","Pancakes","Bacon"]],["Name something you lose at a party.",["Phone","Keys","Jacket"]],["Name a pizza topping.",["Pepperoni","Mushroom","Pineapple"]],["Name a reason to be late.",["Traffic","Overslept","Bus"]],["Name something in every junk drawer.",["Batteries","Tape","Pens"]],["Name a karaoke song.",["Dancing Queen","Mr Brightside","Wonderwall"]],["Name an animal you could beat in a fight.",["Chicken","Goose","Cat"]],["Name a bad first date spot.",["Gym","Funeral","Costco"]],["Name something sticky.",["Honey","Glue","Gum"]],["Name a chip flavour.",["Ketchup","Barbecue","Salt and vinegar"]],["Name a thing people pretend to like.",["Kale","Jazz","Running"]],["Name a movie everyone has seen.",["Titanic","Shrek","Frozen"]]],
-secret:[["Karaoke",["Loud","Microphone","Brave"]],["Sauna",["Sweaty","Wooden","Towel"]],["Airport",["Waiting","Gates","Snacks"]],["Wedding",["Cake","Crying","Dancing"]],["IKEA",["Maze","Arrows","Allen key"]],["Camping",["Tent","Bugs","Smoke"]],["Dentist",["Chair","Bright light","Floss"]],["Pizza",["Slice","Round","Friday"]],["Zoom call",["Muted","Frozen","Pajamas"]],["Casino",["Lights","Regret","Chips"]],["Gym",["Mirrors","January","Sweat"]],["Halloween",["Costume","Candy","Dark"]],["Hot tub",["Bubbles","Warm","Friends"]],["Moving day",["Boxes","Friends","Tape"]]],
+typing:["You up is not a love language", "I was never here last night", "Whose bed is this anyway", "My ex still has my hoodie", "It was only one tequila", "We are just really good friends", "That text was for someone else", "I swear I never do this", "Please do not tell my mother", "He was a ten until he spoke", "Lose my number but keep the hoodie", "One more round and then home"],
+reverse:["tequila", "hickey", "lingerie", "spanking", "bedroom", "seduce", "thirsty", "cuddle", "naughty", "handcuffs", "massage", "flirting", "condom", "cougar"],
+match:[["Name a reason to leave a date early.", ["Boring", "Rude", "Ex"]], ["Name something people fake.", ["Orgasms", "Laughing", "Confidence"]], ["Name a food that belongs in the bedroom.", ["Whipped cream", "Chocolate", "Strawberries"]], ["Name the worst place to hook up.", ["Beach", "Car", "Airplane"]], ["Name an instant turn-off.", ["Bad breath", "Rude", "Socks"]], ["Name something you hide when guests come over.", ["Laundry", "Toys", "Mess"]], ["Name a song for a sexy playlist.", ["Careless Whisper", "Pony", "Earned It"]], ["Name something you'd find in a nightstand.", ["Condoms", "Charger", "Lotion"]], ["Name a bad first date spot.", ["Gym", "Funeral", "Costco"]], ["Name an excuse for a hickey.", ["Curling iron", "Vacuum", "Allergies"]], ["Name a job people find hot.", ["Firefighter", "Doctor", "Bartender"]], ["Name something you should never yell in bed.", ["Mom", "Bingo", "Wrong name"]]],
+secret:[["Strip club", ["Pole", "Cash", "Neon"]], ["One-night stand", ["Regret", "Taxi", "Morning"]], ["Hot tub", ["Bubbles", "Warm", "Friends"]], ["Lingerie", ["Lace", "Drawer", "Gift"]], ["Honeymoon", ["Beach", "Tired", "Champagne"]], ["Tinder", ["Swipe", "Fish", "Bio"]], ["Hickey", ["Neck", "Scarf", "Vacuum"]], ["Walk of shame", ["Heels", "Sunrise", "Sunglasses"]], ["Massage", ["Oil", "Candles", "Knots"]], ["Skinny dipping", ["Cold", "Moonlight", "Lake"]], ["Handcuffs", ["Metal", "Key", "Trouble"]], ["Vegas wedding", ["Elvis", "Fast", "Regret"]], ["Hangover", ["Water", "Sunglasses", "Bed"]], ["Speed dating", ["Timer", "Nervous", "Name tag"]]],
 // question, the truth, and stand-in lies for small groups
-bluff:[["What did Wombats evolve to poop in the shape of?","Cubes",["Spirals","Stars","Tiny logs"]],["What was the first food microwaved on purpose?","Popcorn",["Butter","A potato","Fish sticks"]],["What did people use to erase pencil before rubber erasers?","Bread",["Wax","Damp wool","Fish skin"]],["What vegetable were the first jack-o'-lanterns carved from?","Turnips",["Squash","Cabbages","Potatoes"]],["What colour were carrots mostly grown in before orange took over?","Purple",["White","Green","Black"]],["What was bubble wrap first sold as?","Wallpaper",["A pool cover","Packing for eggs","A toy"]],["What was Play-Doh originally made to clean?","Wallpaper",["Ovens","Boots","Typewriters"]],["What do you call the fear of the number 13?","Triskaidekaphobia",["Tredecimania","Thirteenitis","Decatriphobia"]],["What animal can sleep while holding hands with its friends?","Sea otter",["Sloth","Penguin","Bat"]],["What did Nintendo sell before video games?","Playing cards",["Umbrellas","Fishing rods","Rice cookers"]],["What is the national animal of Scotland?","Unicorn",["Badger","Red squirrel","Highland cow"]],["What item did ancient Romans use as mouthwash?","Urine",["Vinegar","Olive oil","Sea water"]]],
+bluff:[["What vegetable did ancient Egyptians link to fertility and offer to the god Min?", "Lettuce", ["Cucumber", "Leeks", "Radishes"]], ["What do male bowerbirds collect to impress a date?", "Shiny or colourful objects", ["Dead spiders", "Feathers of rivals", "Rival eggs"]], ["What gift do male Gentoo penguins give a female they like?", "A pebble", ["A fish", "A feather", "A snowball"]], ["What do giraffes taste to find out if a female is ready to mate?", "Her urine", ["Her sweat", "Her ears", "Her breath"]], ["What vegetable were the first jack-o'-lanterns carved from?", "Turnips", ["Squash", "Cabbages", "Potatoes"]], ["What was bubble wrap first sold as?", "Wallpaper", ["A pool cover", "Packing for eggs", "A mattress"]], ["What did ancient Romans use as mouthwash?", "Urine", ["Vinegar", "Olive oil", "Sea water"]], ["What does a female praying mantis sometimes do to her date?", "Eats his head", ["Steals his food", "Locks him in", "Pushes him off a leaf"]], ["What animal can sleep while holding hands with its friends?", "Sea otter", ["Sloth", "Penguin", "Bat"]], ["What do snails stab each other with before mating?", "Love darts", ["Their eyes", "Their teeth", "Shell chips"]], ["What do male porcupines spray on a female to win her over?", "Urine", ["Musk", "Mud", "Saliva"]], ["What did wombats evolve to poop in the shape of?", "Cubes", ["Spirals", "Stars", "Tiny logs"]]],
 });
 const INKS=[['Pink','#FF719F'],['Blue','#4C9DFF'],['Green','#39D26A'],['Yellow','#FFE14A'],['Orange','#FF8A2B'],['White','#FFFFFF']];
 /* ---- out-loud games ---- */
 Object.assign(CARDS,{
-cats:["Things you'd shout at a referee","Things you'd find in a hospital","Things you'd find in a junk drawer","Excuses for being late","Things you'd never say to your boss","Pizza toppings","Things in an airport","Reasons to call in sick","Things you'd find under a couch","Bad names for a baby","Things people lie about","Breakfast foods","Things that are sticky","Board games","Things at a wedding","Karaoke songs","Things you'd pack for a beach day","Animals with four legs","Things that smell bad","Things you'd buy at 2 a.m.","Famous people named Chris","Kitchen appliances","Things you'd find at a gym","Chip flavours","Things you do before bed","Movies with a sequel"],
-rhyme:["Cat","Day","Light","Ring","Bee","Snow","Cake","Ball","Rock","Chair","Moon","Fun","Spell","Beer"],
+cats:["Things you'd say after a bad kiss", "Excuses to leave a date early", "Red flags", "Things you'd find in a nightstand", "Things you shouldn't say in bed", "Things you could say at work or in bed", "Reasons to delete a dating app", "Worst places to hook up", "Sexy accents", "Celebrity crushes", "Things people lie about on dating apps", "Pickup lines", "Things you'd find at a strip club", "Things you'd regret in the morning", "Reasons someone is still single", "Songs to make out to", "Things that are sticky", "Things you'd hide from your mom", "Pet names for a partner", "Turn-offs", "Things you'd wear to seduce someone", "Cocktails", "Things you'd buy at 2 a.m.", "Bad names for a stripper", "Things that get better when you're drunk", "Things you'd never do sober"],
+rhyme:["Bed", "Kiss", "Lick", "Thick", "Shot", "Wet", "Tight", "Strip", "Tease", "Date", "Ex", "Hot", "Moan", "Beer"],
 rhymehard:["Orange","Purple","Silver","Month","Circle","Chimney"],
-gov:["becomes a dog bark","is said in an accent","reverses direction","is whispered","is sung","is a clap instead of a word","is said while standing up","skips the next person","is said in another language","is yelled","is said with your eyes closed","becomes the name of the person on your left"],
+gov:["becomes a moan", "is said in a sexy accent", "reverses direction", "is whispered like a secret", "is sung", "is a clap instead of a word", "is said with a hair flip", "skips the next person", "becomes 'yes, daddy'", "is yelled", "is said while winking", "becomes the name of the person on your left"],
 });
 </script>
 <script>/* Icons from Phosphor (phosphoricons.com), MIT licence */
@@ -2847,22 +2910,22 @@ const MINIS={
   imposter:['The Imposter','Everyone on the list knows the word except one.'],
   bluff:['Bluff Battle','Invent a fake answer, then spot the real one.'],
   // played out loud; the host taps whoever lost
-  snake:['Snake Eyes','Look down. On "Look up", stare at someone. Lock eyes and you both drink 1.'],
-  count:['Count to Ten','Count to 10 as a room, one number each, no planning. Talk over someone and you both drink 1.'],
-  potato:['Hot Potato','Name something in the category, then pass. Holding it when it blows? Drink 1.'],
-  rhyme:['Rhyme Time','Around the circle, 5 seconds each. Miss the rhyme or repeat a word and drink 1.'],
-  clash:['Category Clash','Name something on every snap. Miss the beat or repeat and drink 1.'],
-  gov:['Cheers to the Governor','Count to 21 around the circle. Break a rule or miss a number and drink 1.']};
+  snake:['Snake Eyes','Look down. On "Look up", stare at someone. Lock eyes and you both take a shot.'],
+  count:['Count to Ten','Count to 10 as a room, one number each, no planning. Talk over someone and you both take a shot.'],
+  potato:['Hot Potato','Name something in the category, then pass. Holding it when it blows? Take a shot.'],
+  rhyme:['Rhyme Time','Around the circle, 5 seconds each. Miss the rhyme or repeat a word and take a shot.'],
+  clash:['Category Clash','Name something on every snap. Miss the beat or repeat and take a shot.'],
+  gov:['Cheers to the Governor','Count to 21 around the circle. Break a rule or miss a number and take a shot.']};
 const LOUD=new Set(['snake','count','potato','rhyme','clash','gov']);
 const DUELS={
-  rps:['Rock Paper Scissors','One throw. The loser drinks 2.'],
-  sos:['Split or Steal','Both split and the room drinks. Steal alone and they drink 3. Both steal and you both drink 2.'],
-  dquiz:['Trivia Duel','First correct answer wins. The loser drinks 2.'],
-  dtype:['Typing Duel','First to type the phrase wins. The loser drinks 2.'],
-  ddraw:['Quick Draw Duel','Wait for white, then tap. The slower one drinks 2.'],
-  dtap:['Tap Duel','Most taps in 5 seconds wins. The loser drinks 2.'],
-  dnum:['Number Duel','Tap 1 to 9 in order. The slower one drinks 2.'],
-  stare:['Stare Down','No blinking. The room votes on who blinked first, and they drink 2.']};
+  rps:['Rock Paper Scissors','One throw. The loser takes a shot.'],
+  sos:['Split or Steal','Both split and everyone else takes a shot. Steal alone and they take it. Both steal and you both do.'],
+  dquiz:['Trivia Duel','First correct answer wins. The loser takes a shot.'],
+  dtype:['Typing Duel','First to type the phrase wins. The loser takes a shot.'],
+  ddraw:['Quick Draw Duel','Wait for white, then tap. The slower one takes a shot.'],
+  dtap:['Tap Duel','Most taps in 5 seconds wins. The loser takes a shot.'],
+  dnum:['Number Duel','Tap 1 to 9 in order. The slower one takes a shot.'],
+  stare:['Stare Down','No blinking. The room votes on who blinked first, and they take a shot.']};
 const GAMES={...MINIS,...DUELS};
 const THROW=['Rock','Paper','Scissors'],HAND=['✊','✋','✌️'];
 // in a duel only the two players answer, except in a stare down, where everyone else judges
@@ -2894,22 +2957,22 @@ function beginDuel(k){
 function endDuel(){
   const c=G.card,k=c.k,g=c.x.g2,[a,b]=c.x.duel,A=P(a),B=P(b);if(!A||!B)return show('Duel cancelled','Someone left the game.');
   const V=G.votes,va=V[a],vb=V[b],sec=t=>(t/1000).toFixed(2);
-  const lose=(id,head,detail='')=>{const w=id===a?B:A;show(head||`${w.n} wins`,`${detail} ${P(id).n} drinks 2.`.trim(),{[id]:2})},both=(head,d,n)=>show(head,`${d} You both drink ${n}.`,{[a]:n,[b]:n});
+  const lose=(id,head,detail='')=>{const w=id===a?B:A;show(head||`${w.n} wins`,`${detail} ${P(id).n} takes a shot.`.trim(),{[id]:1})},both=(head,d)=>show(head,`${d} You both take a shot.`.trim(),{[a]:1,[b]:1});
   if(k==='stare'){const n=[0,0];Object.values(V).forEach(v=>n[v.x===a?0:1]++);return n[0]===n[1]?both('Too close to call','The room is split.',1):lose(n[0]>n[1]?a:b,`${(n[0]>n[1]?A:B).n} blinked`,`${Math.max(...n)} to ${Math.min(...n)}.`)}
-  if(!va&&!vb)return both('Nobody showed up','Neither of you answered.',1);
+  if(!va&&!vb)return both('Nobody showed up','Neither of you answered.');
   if(!va||!vb)return lose(va?b:a,'',`${(va?B:A).n} didn't answer in time.`);
   if(k==='rps'){
-    if(va.x===vb.x){if(++G.mg.ties<3)return go('rps',`Two ${THROW[va.x].toLowerCase().replace(/([^s])$/,'$1s')}! Throw again`,c.x,TIME.duelPick);return both('Three ties in a row','Great minds.',1)}
+    if(va.x===vb.x){if(++G.mg.ties<3)return go('rps',`Two ${THROW[va.x].toLowerCase().replace(/([^s])$/,'$1s')}! Throw again`,c.x,TIME.duelPick);return both('Three ties in a row','Great minds.')}
     const aw=(va.x-vb.x+3)%3===1,[w,l]=aw?[va,vb]:[vb,va];return lose(aw?b:a,`${(aw?A:B).n} wins`,`${THROW[w.x]} beats ${THROW[l.x].toLowerCase()}.`)}
   if(k==='sos'){
-    if(!va.x&&!vb.x)return show('Both split',`${A.n} and ${B.n} kept their word. Everyone else drinks 1.`,Object.fromEntries(G.players.filter(p=>p.id!==a&&p.id!==b).map(p=>[p.id,1])));
-    if(va.x&&vb.x)return both('Both stole','No honour among thieves.',2);
-    const th=va.x?A:B,vi=va.x?B:A;return show(`${th.n} stole it`,`${vi.n} trusted them and drinks 3.`,{[vi.id]:3})}
+    if(!va.x&&!vb.x)return show('Both split',`${A.n} and ${B.n} kept their word. Everyone else takes a shot.`,Object.fromEntries(G.players.filter(p=>p.id!==a&&p.id!==b).map(p=>[p.id,1])));
+    if(va.x&&vb.x)return both('Both stole','No honour among thieves.');
+    const th=va.x?A:B,vi=va.x?B:A;return show(`${th.n} stole it`,`${vi.n} trusted them and takes a shot.`,{[vi.id]:1})}
   let ga=true,gb=true,ma=va.ms,mb=vb.ms,txt=v=>`${sec(v)} s`;
-  if(k==='dquiz'){ga=va.x===G.ans;gb=vb.x===G.ans;G.ok={[a]:+ga,[b]:+gb};if(!ga&&!gb)return both(c.x.o[G.ans],'Neither of you got it.',1);const w=ga&&(!gb||ma<=mb);return lose(w?b:a,c.x.o[G.ans],`${(w?A:B).n} ${ga&&gb?'was faster':'got it right'}.`)}
-  if(k==='tap'){ga=va.x>=0;gb=vb.x>=0;ma=va.x;mb=vb.x;if(!ga&&!gb)return both('Both too early','',1)}
+  if(k==='dquiz'){ga=va.x===G.ans;gb=vb.x===G.ans;G.ok={[a]:+ga,[b]:+gb};if(!ga&&!gb)return both(c.x.o[G.ans],'Neither of you got it.');const w=ga&&(!gb||ma<=mb);return lose(w?b:a,c.x.o[G.ans],`${(w?A:B).n} ${ga&&gb?'was faster':'got it right'}.`)}
+  if(k==='tap'){ga=va.x>=0;gb=vb.x>=0;ma=va.x;mb=vb.x;if(!ga&&!gb)return both('Both too early','')}
   if(k==='frenzy'){ma=-va.x;mb=-vb.x;txt=v=>plural(-v,'tap')}
-  if(ga&&gb&&ma===mb)return both('Dead heat',`${txt(ma)} each.`,1);
+  if(ga&&gb&&ma===mb)return both('Dead heat',`${txt(ma)} each.`);
   const w=ga&&(!gb||ma<mb);lose(w?b:a,'',ga&&gb?`${txt(w?ma:mb)} against ${txt(w?mb:ma)}.`:`${(w?B:A).n} jumped the gun.`);
 }
 function mini(k){
@@ -2935,7 +2998,7 @@ function passPotato(id){const g=G.mg;if(G.card.x.hold!==id||Date.now()-g.since<8
   let i=g.ring.indexOf(id);for(let n=0;n<g.ring.length;n++){i=(i+1)%g.ring.length;const p=P(g.ring[i]);if(p&&p.id!==id&&here(p))break}
   if(!P(g.ring[i])||g.ring[i]===id)return;G.card.x.hold=g.ring[i];g.since=Date.now();beep(620,.06);pub();draw()}
 const blame=()=>{G.mg.pick=[];go('blame','Who lost?',{g:G.mg.g},TIME.blame)};
-function loudEnd(head,detail,ids){ids=ids.filter(P);show(head,`${detail} ${ids.length?(ids.length===G.players.length?'Everyone drinks 1.':ids.length===1?`${P(ids[0]).n} drinks 1.`:'They each drink 1.'):''}`.trim(),Object.fromEntries(ids.map(i=>[i,1])))}
+function loudEnd(head,detail,ids){ids=ids.filter(P);show(head,`${detail} ${ids.length?(ids.length===G.players.length?'Everyone takes a shot.':ids.length===1?`${P(ids[0]).n} takes a shot.`:'They each take a shot.'):''}`.trim(),Object.fromEntries(ids.map(i=>[i,1])))}
 // the extra button on the big screen (also the space bar)
 function loudAct(){
   const k=G.mg.g;if(G.phase!=='round'||G.card.k!=='loud'||G.paused)return false;
@@ -2999,11 +3062,11 @@ function bluffVote(){
 }
 const okVote=(k,x,p)=>k==='impclue'||k==='loud'||k==='blame'||k==='govrule'?false:k==='stare'?G.mg.duel.includes(x):k==='dquiz'?num(x,0,3):k==='rps'||k==='sos'?num(x,0,2):k==='impvote'?G.mg.sus.includes(x)&&x!==p.id:k==='bluffv'?num(x,0,G.mg.o.length-1)&&!G.mg.o[x].by.includes(p.id):
   k==='match'||k==='bluffw'||k==='memory'?typeof x==='string'&&!!x.trim()&&x.length<=40:k==='color'?num(x,0,3):num(x,0,60000);
-// best to worst: the first hands out 2, the last three drink 1
+// best to worst: the first hands out a shot, the last three take one each
 function settle(head,detail,good,bad){
   const order=[...good,...bad],w=good[0],last=order.filter(id=>id!==w).slice(-3),d=Object.fromEntries(last.map(id=>[id,1]));
-  if(w)win(w,2);
-  show(w?head:'Nobody got it',`${detail} ${w?`${P(w).n} hands out 2. `:''}${last.length?(last.length===1?'Last place drinks 1.':`Bottom ${last.length} drink 1.`):''}`.trim(),d);
+  if(w)win(w,1);
+  show(w?head:'Nobody got it',`${detail} ${w?`${P(w).n} hands out a shot. `:''}${last.length?(last.length===1?'Last place takes a shot.':`Bottom ${last.length} take a shot each.`):''}`.trim(),d);
 }
 function endMini(){
   if(/^(loud|blame|govrule)$/.test(G.card.k))return loudDone();
@@ -3018,13 +3081,13 @@ function endMini(){
     const n={};V.forEach(([,v])=>n[v.x]=(n[v.x]||0)+1);const m=Math.max(0,...Object.values(n)),t=Object.keys(n).filter(x=>n[x]===m),im=G.mg.imp,I=P(im)?.n||'The imposter',caught=t.length===1&&t[0]===im;
     const vs=V.filter(v=>v[0]!==im);G.ok=Object.fromEntries(vs.map(v=>[v[0],v[1].x===im?1:0]));
     if(caught){const g=ids(vs.filter(v=>v[1].x===im).sort(ms)),w=ids(vs.filter(v=>v[1].x!==im).sort(ms)).slice(-2);return settle(`${I} was the imposter`,`Caught! The word was ${G.mg.w}.`,g,[...g.length?[]:[],...w,im].slice(-3))}
-    const fell=t.filter(x=>x!==im&&P(x)).slice(0,3);if(P(im))win(im,2);
-    return show(`${I} got away with it`,`The word was ${G.mg.w}. ${I} hands out 2.${fell.length?' The wrongly accused drink 1.':''}`,Object.fromEntries(fell.map(x=>[x,1])))}
+    const fell=t.filter(x=>x!==im&&P(x)).slice(0,3);if(P(im))win(im,1);
+    return show(`${I} got away with it`,`The word was ${G.mg.w}. ${I} hands out a shot.${fell.length?' The wrongly accused take a shot.':''}`,Object.fromEntries(fell.map(x=>[x,1])))}
   if(k==='bluffv'){
     const o=G.mg.o,f={};V.forEach(([,v])=>o[v.x].by.forEach(id=>f[id]=(f[id]||0)+1));const top=Object.keys(f).filter(P).sort((a,b)=>f[b]-f[a])[0],right=V.filter(v=>o[v[1].x].ok).sort(ms),wrong=V.filter(v=>!o[v[1].x].ok).sort(ms);
-    mark(v=>o[v[1].x].ok);const w=top||right[0]?.[0],d=Object.fromEntries(ids(wrong).filter(x=>x!==w).slice(-3).map(x=>[x,1]));if(w)win(w,2);
-    return show(G.mg.truth,`${top?`${P(top).n} fooled ${f[top]} and hands out 2.`:right[0]?`Nobody's lie worked. ${nm(right)} spotted the truth first and hands out 2.`:'Nobody found the truth.'}${Object.keys(d).length?' The last to fall for it drink 1.':''}`,d)}
-  if(!V.length)return show('Nobody answered','Everyone drinks 1 for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
+    mark(v=>o[v[1].x].ok);const w=top||right[0]?.[0],d=Object.fromEntries(ids(wrong).filter(x=>x!==w).slice(-3).map(x=>[x,1]));if(w)win(w,1);
+    return show(G.mg.truth,`${top?`${P(top).n} fooled ${f[top]} and hands out a shot.`:right[0]?`Nobody's lie worked. ${nm(right)} spotted the truth first and hands out a shot.`:'Nobody found the truth.'}${Object.keys(d).length?' The last to fall for it take a shot.':''}`,d)}
+  if(!V.length)return show('Nobody answered','Everyone takes a shot for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
   if(k==='match'){
     const g={},key=(id,v)=>norm(v.x).replace(/s$/,'')+(team()?'|'+P(id).team:'');V.forEach(v=>(g[key(...v)]??=[]).push(v));
     const gs=Object.values(g).filter(x=>x.length>1).sort((a,b)=>b.length-a.length),good=ids(gs.flatMap(x=>x.sort(ms))),bad=ids(V.filter(v=>!good.includes(v[0])).sort(ms));mark(v=>good.includes(v[0]));
@@ -3039,7 +3102,7 @@ function endMini(){
 const botMini=(p,c)=>{const k=c.k;return k==='rps'?[rnd(3),1500+rnd(4000)]:k==='sos'?[rnd(2),2000+rnd(5000)]:k==='dquiz'?[Math.random()<.5?G.ans:rnd(4),2500+rnd(6000)]:k==='stare'?[pick(G.mg.duel),8000+rnd(9000)]:k==='timing'?[rnd(1500),13000]:k==='frenzy'?[18+rnd(25),8500]:k==='memory'?[Math.random()<.6?G.ans:'1234567890',13000+rnd(7000)]:k==='color'?[Math.random()<.75?G.ans:rnd(4),1500+rnd(4000)]:k==='match'?[pick(G.mg.say),3000+rnd(6000)]:
   k==='impvote'?[pick(G.mg.sus.filter(x=>x!==p.id)),2500+rnd(6000)]:k==='bluffw'?[pick(G.mg.spare),4000+rnd(6000)]:k==='bluffv'?[pick(G.mg.o.map((_,i)=>i).filter(i=>!G.mg.o[i].by.includes(p.id))),3000+rnd(6000)]:[1,6000+rnd(14000)]};
 /* ---- DRINKS for every square and round except minigames and duels ---- */
-const POUR={win:1,lose:1};
+const POUR={win:1,lose:1};   // every penalty in the game is one shot; show() enforces it
 const REAL_PER_HOUR=1;   // real shots per person per hour; the rest are water shots
 const ticks=s=>Math.max(0,Math.round(s*4)-1);
 const ROUND=['likely','split','trivia','tap','guess'];
@@ -3143,7 +3206,7 @@ const card=(k,q,o={})=>G.card={id:rid(6),k,q,...o};
 // the pacer: each person gets at most REAL_PER_HOUR real shots an hour, spread out; the rest are water shots.
 // Both count the same on the drink board. It runs on the wall clock, so a rematch doesn't reset it.
 function pour(p,n){const gap=3600e3/REAL_PER_HOUR;if(n<1||Date.now()-(p.rt||0)<gap)return 0;p.rt=Date.now();p.real=(p.real||0)+1;return 1}
-function show(q,d,dr={},s=TIME.result){G.real={};for(const id in dr){const p=P(id);if(p)G.real[id]=pour(p,dr[id])}card('msg',q,{d,kk:G.card&&(G.card.kk||G.card.k),o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
+function show(q,d,dr={},s=TIME.result){for(const id in dr)dr[id]=1;G.real={};for(const id in dr){const p=P(id);if(p)G.real[id]=pour(p,dr[id])}card('msg',q,{d,kk:G.card&&(G.card.kk||G.card.k),o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
 const all=(u,n)=>Object.fromEntries(members(u).map(p=>[p.id,n]));
 const team=()=>G.mode==='teams';
 function land(u){
@@ -3156,8 +3219,8 @@ function land(u){
   }
   if(s.k==='door')return choose(POUR.win,'Right at the front door');
   if(s.k==='dare'){card('dare',deck('dare'));G.phase='dare';timer(TIME.dare);pub();return draw()}
-  if(s.k==='rule'){const r=deck('rule');G.rules=[r,...G.rules].slice(0,2);return show(r,'New house rule. Break it and take a water shot. The two newest rules are in play.')}
-  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} misses a turn, and takes 1 shot while waiting.`,all(u,1))}
+  if(s.k==='rule'){const r=deck('rule');G.rules=[r,...G.rules].slice(0,2);return show(r,'New house rule. Break it and take one shot, water counts. The two newest rules are in play.')}
+  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} misses a turn, and takes a shot${team()?' each':''} while waiting.`,all(u,1))}
   if(s.k==='water')return water('Water station');
   if(s.k==='taxi'){let j;do j=rnd(28);while(SQ[j].k==='taxi');u.pos=j;G.phase='move';G.steps=0;G.wait=ticks(TIME.taxi);G.taxi=SQ[j].n;pub();return draw()}
   if(s.k==='mini')return mini();
@@ -3166,8 +3229,8 @@ function land(u){
 }
 function water(t){show(t,`Everyone drinks a glass of water. Refill your cups, the game waits ${TIME.water} seconds.`,{},TIME.water)}
 function choose(n,q){card('give',q,{n});G.phase='choose';timer(TIME.pick);pub();draw()}
-function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} drinks ${n}`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n})}
-function dare(ok){const p=P(G.who);if(ok){if(!p)return next();choose(POUR.win,`${p.n} did it`)}else show(`${p?.n??'Someone'} drinks ${POUR.lose}`,'The dare got the better of them.',p?{[p.id]:POUR.lose}:{})}
+function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} takes a shot`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n})}
+function dare(ok){const p=P(G.who);if(ok){if(!p)return next();choose(POUR.win,`${p.n} did it`)}else show(`${p?.n??'Someone'} takes a shot`,'The dare got the better of them.',p?{[p.id]:POUR.lose}:{})}
 function round(k){
   G.votes={};const c=k==='trivia'||k==='guess'?quiz(k):deck(k);
   if(k==='likely')card(k,`Who's most likely to ${c}?`);
@@ -3183,16 +3246,16 @@ const names=ids=>{const n=ids.map(i=>P(i)?.n).filter(Boolean);return n.length>1?
 function endRound(){
   if(MKIND.has(G.card.k)||/^(mini|duel)$/.test(G.card.kk))return endMini();
   const k=G.card.k,V=Object.entries(G.votes).filter(([id])=>P(id)),d={};
-  if(!V.length)return show('Nobody answered','Everyone drinks 1 for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
-  if(k==='likely'){const c={};V.forEach(([,v])=>{if(P(v.x))c[v.x]=(c[v.x]||0)+1});const m=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(x=>c[x]===m);w.forEach(x=>d[x]=POUR.lose);return show(`${names(w.slice(0,4))}${w.length>4?' and more':''}`,`${G.card.q.replace("Who's most",'Most').replace('?','')}. ${plural(m,'vote')}, ${plural(POUR.lose,'shot')}.`,d)}
+  if(!V.length)return show('Nobody answered','Everyone takes a shot for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
+  if(k==='likely'){const c={};V.forEach(([,v])=>{if(P(v.x))c[v.x]=(c[v.x]||0)+1});const m=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(x=>c[x]===m);w.forEach(x=>d[x]=POUR.lose);return show(`${names(w.slice(0,4))}${w.length>4?' and more':''}`,`${G.card.q.replace("Who's most",'Most').replace(/\?$/,'')}. ${plural(m,'vote')}, ${plural(POUR.lose,'shot')}.`,d)}
   if(k==='split'){const a=V.filter(([,v])=>v.x===0),b=V.filter(([,v])=>v.x===1),o=G.card.o,l=a.length===b.length||!a.length||!b.length?V:a.length<b.length?a:b;l.forEach(([id])=>d[id]=1);
-    return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all drink 1.':`"${o[l===a?0:1]}" is the minority. Drink 1.`),d)}
+    return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all take a shot.':`"${o[l===a?0:1]}" is the minority. Take a shot.`),d)}
   if(k==='trivia'){G.ok=Object.fromEntries(V.map(([id,v])=>[id,v.x===G.ans?1:0]));const r=V.filter(([,v])=>v.x===G.ans).sort((a,b)=>a[1].ms-b[1].ms);V.forEach(([id,v])=>{if(v.x!==G.ans)d[id]=1});if(r[0])win(r[0][0],POUR.win);G.card.a=G.ans;
-    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and hands out ${POUR.win}. Wrong answers drink 1.`:'Nobody got it. Drink 1.',d)}
+    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and hands out a shot. Wrong answers take one.`:'Nobody got it. Take a shot.',d)}
   if(k==='guess'){const s=V.map(([id,v])=>[id,Math.abs(v.x-G.ans),v.x]).sort((a,b)=>a[1]-b[1]);G.ok=Object.fromEntries(s.map(x=>[x[0],x[1]===s[0][1]?1:0]));win(s[0][0],POUR.win);if(s.length>1){const f=s.at(-1)[1];if(f>s[0][1])s.filter(x=>x[1]===f).forEach(x=>d[x[0]]=POUR.lose)}
-    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and hands out ${POUR.win}. Furthest away drinks ${POUR.lose}.`,d)}
+    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and hands out a shot. Furthest away takes one.`,d)}
   const f=V.filter(([,v])=>v.x<0),g=V.filter(([,v])=>v.x>=0).sort((a,b)=>a[1].x-b[1].x);f.forEach(([id])=>d[id]=POUR.lose);if(g[0])win(g[0][0],POUR.win);if(g.length>1)d[g.at(-1)[0]]=POUR.lose;
-  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?`The winner hands out ${POUR.win}. `:''}Slowest thumb${f.length?' and early tappers drink':' drinks'} ${POUR.lose}.`,d);
+  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?`The winner hands out a shot. `:''}Slowest thumb${f.length?' and early tappers take a shot.':' takes a shot.'}`,d);
 }
 function over(){G.phase='over';G.card=null;[523,659,784,1046].forEach((f,i)=>beep(f,.25,i*.16));pub();draw()}
 function force(){({roll,choose:()=>give(pick(G.players).id),dare:()=>dare(true),round:endRound,intro:()=>beginMini(G.card.x.g),show:next,move:()=>{}})[G.phase]?.()}
@@ -3269,7 +3332,7 @@ function draw(){
   if(G.phase==='roll')h=`${chip(team()?esc(u.name):'Your turn')}${H(wn+", you're up")}<p>Tap roll on your phone.</p>`;
   if(G.phase==='move')h=`${chip(team()?esc(u.name):'On the move')}${H(wn)}<p>Watch the board.</p>`;
   if(G.phase==='choose')h=`${chip(esc(c.q))}${H(`${wn}, hand out ${plural(c.n,'shot')}`)}<p>Pick someone on your phone.</p>`;
-  if(G.phase==='dare')h=`${chip('Dare for '+wn)}${H(esc(c.q))}<p>Do it and hand out ${POUR.win}, or drink ${POUR.lose}.</p>`;
+  if(G.phase==='dare')h=`${chip('Dare for '+wn)}${H(esc(c.q))}<p>Do it and hand out a shot, or take one.</p>`;
   const vs=c?.x?.duel?`<div class="vs">${c.x.duel.map(i=>P(i)).map(p=>p?`<div><i>${cup(p.c,face(p))}</i><b>${esc(p.n)}</b></div>`:'<div>Gone</div>').join('<em>vs</em>')}</div>`:'';
   if(G.phase==='intro')h=`${chip(vs?'Duel':'Minigame')}${vs}${H(esc(c.q))}<p>${esc(c.d)}</p>`;
   if(G.phase==='round'){const n=Object.keys(G.votes).length,cnt=`<p>${n} of ${G.players.filter(p=>mayPlay(c,p.id)).length} ${k==='stare'?'voted':'answered'}</p>`,nmOf=i=>esc(P(i)?.n||'Gone'),x=c.x||{},KT={trivia:'Trivia',guess:'Closest guess',likely:'Most likely to',split:'This or that',tap:'Fastest thumb'};
@@ -3358,7 +3421,7 @@ function phone(code){
   const count=(c,f)=>{const l=loc(c);if(l.iv)return;l.iv=setInterval(()=>{const b=$('#tap'),r=3-Math.floor((performance.now()-l.t0)/1000);if(r>0){if(b)b.textContent=r;return}clearInterval(l.iv);f(l)},50)};
   const MV={
     loud:c=>{const x=c.x,who=x.who?`<p>Start with ${esc(x.who)}, then clockwise.</p>`:'',t={snake:'<h1>Look down</h1><p>Listen for three short beeps, then one long one. On the long one, look up into someone\'s eyes. Three rounds.</p>',
-      count:`<h1>Count to 10</h1><p>Try ${+x.t} of 3. Say one number, any time. If two people talk at once, both drink.</p>`,
+      count:`<h1>Count to 10</h1><p>Try ${+x.t} of 3. Say one number, any time. If two people talk at once, both take a shot.</p>`,
       rhyme:`<p>${x.hard?'Final round, hard word':'What rhymes with'}</p><div class="phrase huge">${esc(x.p)}</div>${who}`,
       clash:`<h1 class="q">${esc(x.p)}</h1><p>Clap, clap, then name one on the snap. No repeats.</p>${who}`,
       gov:`<h1>Count to 21</h1>${who}${(x.rules||[]).length?`<div class="opts">${x.rules.map(o=>`<p><b>${+o.n}</b> ${esc(o.t)}</p>`).join('')}</div>`:'<p>No rules yet.</p>'}`}[x.g];
@@ -3428,7 +3491,7 @@ function phone(code){
       if(mineTurn){if(wrap(`<h1>Hand out ${plural(c.n,'shot')}</h1>${time}<div class="opts two">${s.pl.filter(q=>q[0]!==me).map(q=>`<button data-x="${q[0]}">${esc(q[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>out({t:'give',c:s.card.id,x:d.x}))}
       else wrap(`<h1>${nameOf(s.who)} is picking someone</h1><p>Look innocent.</p>`,'',top);return}
     if(s.ph==='dare'){
-      if(mineTurn){if(wrap(`<h1 class="q">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, hand out ${POUR.win}</button><button data-d="">I'll drink ${POUR.lose} instead</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
+      if(mineTurn){if(wrap(`<h1 class="q">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, hand out a shot</button><button data-d="">I'll take the shot</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
       else wrap(`<h1>Dare for ${nameOf(s.who)}</h1><p>${esc(c.q)}</p>`,'',top);return}
     if(s.ph!=='show')document.querySelector('.flash')?.remove();
     if(s.ph==='intro'){myFake='';const du=c.x?.duel,foe=du?.includes(me)&&du.find(i=>i!==me);if(foe&&buzz!==key){buzz=key;navigator.vibrate?.([120,80,120])}
@@ -3444,7 +3507,7 @@ function phone(code){
       const o=c.k==='likely'?s.pl.map(x=>[x[0],x[1]]):c.o.map((x,i)=>[i,x]);
       if(wrap(`${q}<div class="opts ${c.k==='likely'?'two':''}">${o.map(x=>`<button data-x="${x[0]}">${esc(x[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>vote(c.k==='likely'?d.x:+d.x));return}
     if(s.ph==='show'){const d=s.dr[me];
-      if(d){if(buzz!==key){buzz=key;navigator.vibrate?.(300)}const a=s.re?.[me]||0;wrap(a?`<h1>Shot</h1><div class="big num">${a}</div>${d>a?`<h2 class="big">plus ${d-a} water</h2>`:''}<h2 class="big">${esc(c.q)}</h2><p>${esc(c.d)}</p>`:`<h1>Water shot</h1><div class="big num">${d}</div><h2 class="big">${esc(c.q)}</h2><p>Real shots are spaced out, so this one is water.</p>`,a?'drink':'drink wet',top)}
+      if(d){if(buzz!==key){buzz=key;navigator.vibrate?.(300)}const a=s.re?.[me]||0;wrap(a?`<h1>One shot</h1><div class="big num">${a}</div>${d>a?`<h2 class="big">plus ${d-a} water</h2>`:''}<h2 class="big">${esc(c.q)}</h2><p>${esc(c.d)}</p>`:`<h1>One shot of water</h1><div class="big num">${d}</div><h2 class="big">${esc(c.q)}</h2><p>Real shots are spaced out, so this one is water.</p>`,a?'drink':'drink wet',top)}
       else wrap(`<h1 class="q">${esc(c.q)}</h1><p>${esc(c.d)}</p>`,'',top);return}
     wrap(`<h1>That's the game</h1><p>You took ${plural(p[4],'shot')}. Have some water, and get a ride home.</p>`,'',top);
   }

@@ -254,22 +254,22 @@ const MINIS={
   imposter:['The Imposter','Everyone on the list knows the word except one.'],
   bluff:['Bluff Battle','Invent a fake answer, then spot the real one.'],
   // played out loud; the host taps whoever lost
-  snake:['Snake Eyes','Look down. On "Look up", stare at someone. Lock eyes and you both drink 1.'],
-  count:['Count to Ten','Count to 10 as a room, one number each, no planning. Talk over someone and you both drink 1.'],
-  potato:['Hot Potato','Name something in the category, then pass. Holding it when it blows? Drink 1.'],
-  rhyme:['Rhyme Time','Around the circle, 5 seconds each. Miss the rhyme or repeat a word and drink 1.'],
-  clash:['Category Clash','Name something on every snap. Miss the beat or repeat and drink 1.'],
-  gov:['Cheers to the Governor','Count to 21 around the circle. Break a rule or miss a number and drink 1.']};
+  snake:['Snake Eyes','Look down. On "Look up", stare at someone. Lock eyes and you both take a shot.'],
+  count:['Count to Ten','Count to 10 as a room, one number each, no planning. Talk over someone and you both take a shot.'],
+  potato:['Hot Potato','Name something in the category, then pass. Holding it when it blows? Take a shot.'],
+  rhyme:['Rhyme Time','Around the circle, 5 seconds each. Miss the rhyme or repeat a word and take a shot.'],
+  clash:['Category Clash','Name something on every snap. Miss the beat or repeat and take a shot.'],
+  gov:['Cheers to the Governor','Count to 21 around the circle. Break a rule or miss a number and take a shot.']};
 const LOUD=new Set(['snake','count','potato','rhyme','clash','gov']);
 const DUELS={
-  rps:['Rock Paper Scissors','One throw. The loser drinks 2.'],
-  sos:['Split or Steal','Both split and the room drinks. Steal alone and they drink 3. Both steal and you both drink 2.'],
-  dquiz:['Trivia Duel','First correct answer wins. The loser drinks 2.'],
-  dtype:['Typing Duel','First to type the phrase wins. The loser drinks 2.'],
-  ddraw:['Quick Draw Duel','Wait for white, then tap. The slower one drinks 2.'],
-  dtap:['Tap Duel','Most taps in 5 seconds wins. The loser drinks 2.'],
-  dnum:['Number Duel','Tap 1 to 9 in order. The slower one drinks 2.'],
-  stare:['Stare Down','No blinking. The room votes on who blinked first, and they drink 2.']};
+  rps:['Rock Paper Scissors','One throw. The loser takes a shot.'],
+  sos:['Split or Steal','Both split and everyone else takes a shot. Steal alone and they take it. Both steal and you both do.'],
+  dquiz:['Trivia Duel','First correct answer wins. The loser takes a shot.'],
+  dtype:['Typing Duel','First to type the phrase wins. The loser takes a shot.'],
+  ddraw:['Quick Draw Duel','Wait for white, then tap. The slower one takes a shot.'],
+  dtap:['Tap Duel','Most taps in 5 seconds wins. The loser takes a shot.'],
+  dnum:['Number Duel','Tap 1 to 9 in order. The slower one takes a shot.'],
+  stare:['Stare Down','No blinking. The room votes on who blinked first, and they take a shot.']};
 const GAMES={...MINIS,...DUELS};
 const THROW=['Rock','Paper','Scissors'],HAND=['✊','✋','✌️'];
 // in a duel only the two players answer, except in a stare down, where everyone else judges
@@ -301,22 +301,22 @@ function beginDuel(k){
 function endDuel(){
   const c=G.card,k=c.k,g=c.x.g2,[a,b]=c.x.duel,A=P(a),B=P(b);if(!A||!B)return show('Duel cancelled','Someone left the game.');
   const V=G.votes,va=V[a],vb=V[b],sec=t=>(t/1000).toFixed(2);
-  const lose=(id,head,detail='')=>{const w=id===a?B:A;show(head||`${w.n} wins`,`${detail} ${P(id).n} drinks 2.`.trim(),{[id]:2})},both=(head,d,n)=>show(head,`${d} You both drink ${n}.`,{[a]:n,[b]:n});
+  const lose=(id,head,detail='')=>{const w=id===a?B:A;show(head||`${w.n} wins`,`${detail} ${P(id).n} takes a shot.`.trim(),{[id]:1})},both=(head,d)=>show(head,`${d} You both take a shot.`.trim(),{[a]:1,[b]:1});
   if(k==='stare'){const n=[0,0];Object.values(V).forEach(v=>n[v.x===a?0:1]++);return n[0]===n[1]?both('Too close to call','The room is split.',1):lose(n[0]>n[1]?a:b,`${(n[0]>n[1]?A:B).n} blinked`,`${Math.max(...n)} to ${Math.min(...n)}.`)}
-  if(!va&&!vb)return both('Nobody showed up','Neither of you answered.',1);
+  if(!va&&!vb)return both('Nobody showed up','Neither of you answered.');
   if(!va||!vb)return lose(va?b:a,'',`${(va?B:A).n} didn't answer in time.`);
   if(k==='rps'){
-    if(va.x===vb.x){if(++G.mg.ties<3)return go('rps',`Two ${THROW[va.x].toLowerCase().replace(/([^s])$/,'$1s')}! Throw again`,c.x,TIME.duelPick);return both('Three ties in a row','Great minds.',1)}
+    if(va.x===vb.x){if(++G.mg.ties<3)return go('rps',`Two ${THROW[va.x].toLowerCase().replace(/([^s])$/,'$1s')}! Throw again`,c.x,TIME.duelPick);return both('Three ties in a row','Great minds.')}
     const aw=(va.x-vb.x+3)%3===1,[w,l]=aw?[va,vb]:[vb,va];return lose(aw?b:a,`${(aw?A:B).n} wins`,`${THROW[w.x]} beats ${THROW[l.x].toLowerCase()}.`)}
   if(k==='sos'){
-    if(!va.x&&!vb.x)return show('Both split',`${A.n} and ${B.n} kept their word. Everyone else drinks 1.`,Object.fromEntries(G.players.filter(p=>p.id!==a&&p.id!==b).map(p=>[p.id,1])));
-    if(va.x&&vb.x)return both('Both stole','No honour among thieves.',2);
-    const th=va.x?A:B,vi=va.x?B:A;return show(`${th.n} stole it`,`${vi.n} trusted them and drinks 3.`,{[vi.id]:3})}
+    if(!va.x&&!vb.x)return show('Both split',`${A.n} and ${B.n} kept their word. Everyone else takes a shot.`,Object.fromEntries(G.players.filter(p=>p.id!==a&&p.id!==b).map(p=>[p.id,1])));
+    if(va.x&&vb.x)return both('Both stole','No honour among thieves.');
+    const th=va.x?A:B,vi=va.x?B:A;return show(`${th.n} stole it`,`${vi.n} trusted them and takes a shot.`,{[vi.id]:1})}
   let ga=true,gb=true,ma=va.ms,mb=vb.ms,txt=v=>`${sec(v)} s`;
-  if(k==='dquiz'){ga=va.x===G.ans;gb=vb.x===G.ans;G.ok={[a]:+ga,[b]:+gb};if(!ga&&!gb)return both(c.x.o[G.ans],'Neither of you got it.',1);const w=ga&&(!gb||ma<=mb);return lose(w?b:a,c.x.o[G.ans],`${(w?A:B).n} ${ga&&gb?'was faster':'got it right'}.`)}
-  if(k==='tap'){ga=va.x>=0;gb=vb.x>=0;ma=va.x;mb=vb.x;if(!ga&&!gb)return both('Both too early','',1)}
+  if(k==='dquiz'){ga=va.x===G.ans;gb=vb.x===G.ans;G.ok={[a]:+ga,[b]:+gb};if(!ga&&!gb)return both(c.x.o[G.ans],'Neither of you got it.');const w=ga&&(!gb||ma<=mb);return lose(w?b:a,c.x.o[G.ans],`${(w?A:B).n} ${ga&&gb?'was faster':'got it right'}.`)}
+  if(k==='tap'){ga=va.x>=0;gb=vb.x>=0;ma=va.x;mb=vb.x;if(!ga&&!gb)return both('Both too early','')}
   if(k==='frenzy'){ma=-va.x;mb=-vb.x;txt=v=>plural(-v,'tap')}
-  if(ga&&gb&&ma===mb)return both('Dead heat',`${txt(ma)} each.`,1);
+  if(ga&&gb&&ma===mb)return both('Dead heat',`${txt(ma)} each.`);
   const w=ga&&(!gb||ma<mb);lose(w?b:a,'',ga&&gb?`${txt(w?ma:mb)} against ${txt(w?mb:ma)}.`:`${(w?B:A).n} jumped the gun.`);
 }
 function mini(k){
@@ -342,7 +342,7 @@ function passPotato(id){const g=G.mg;if(G.card.x.hold!==id||Date.now()-g.since<8
   let i=g.ring.indexOf(id);for(let n=0;n<g.ring.length;n++){i=(i+1)%g.ring.length;const p=P(g.ring[i]);if(p&&p.id!==id&&here(p))break}
   if(!P(g.ring[i])||g.ring[i]===id)return;G.card.x.hold=g.ring[i];g.since=Date.now();beep(620,.06);pub();draw()}
 const blame=()=>{G.mg.pick=[];go('blame','Who lost?',{g:G.mg.g},TIME.blame)};
-function loudEnd(head,detail,ids){ids=ids.filter(P);show(head,`${detail} ${ids.length?(ids.length===G.players.length?'Everyone drinks 1.':ids.length===1?`${P(ids[0]).n} drinks 1.`:'They each drink 1.'):''}`.trim(),Object.fromEntries(ids.map(i=>[i,1])))}
+function loudEnd(head,detail,ids){ids=ids.filter(P);show(head,`${detail} ${ids.length?(ids.length===G.players.length?'Everyone takes a shot.':ids.length===1?`${P(ids[0]).n} takes a shot.`:'They each take a shot.'):''}`.trim(),Object.fromEntries(ids.map(i=>[i,1])))}
 // the extra button on the big screen (also the space bar)
 function loudAct(){
   const k=G.mg.g;if(G.phase!=='round'||G.card.k!=='loud'||G.paused)return false;
@@ -406,11 +406,11 @@ function bluffVote(){
 }
 const okVote=(k,x,p)=>k==='impclue'||k==='loud'||k==='blame'||k==='govrule'?false:k==='stare'?G.mg.duel.includes(x):k==='dquiz'?num(x,0,3):k==='rps'||k==='sos'?num(x,0,2):k==='impvote'?G.mg.sus.includes(x)&&x!==p.id:k==='bluffv'?num(x,0,G.mg.o.length-1)&&!G.mg.o[x].by.includes(p.id):
   k==='match'||k==='bluffw'||k==='memory'?typeof x==='string'&&!!x.trim()&&x.length<=40:k==='color'?num(x,0,3):num(x,0,60000);
-// best to worst: the first hands out 2, the last three drink 1
+// best to worst: the first hands out a shot, the last three take one each
 function settle(head,detail,good,bad){
   const order=[...good,...bad],w=good[0],last=order.filter(id=>id!==w).slice(-3),d=Object.fromEntries(last.map(id=>[id,1]));
-  if(w)win(w,2);
-  show(w?head:'Nobody got it',`${detail} ${w?`${P(w).n} hands out 2. `:''}${last.length?(last.length===1?'Last place drinks 1.':`Bottom ${last.length} drink 1.`):''}`.trim(),d);
+  if(w)win(w,1);
+  show(w?head:'Nobody got it',`${detail} ${w?`${P(w).n} hands out a shot. `:''}${last.length?(last.length===1?'Last place takes a shot.':`Bottom ${last.length} take a shot each.`):''}`.trim(),d);
 }
 function endMini(){
   if(/^(loud|blame|govrule)$/.test(G.card.k))return loudDone();
@@ -425,13 +425,13 @@ function endMini(){
     const n={};V.forEach(([,v])=>n[v.x]=(n[v.x]||0)+1);const m=Math.max(0,...Object.values(n)),t=Object.keys(n).filter(x=>n[x]===m),im=G.mg.imp,I=P(im)?.n||'The imposter',caught=t.length===1&&t[0]===im;
     const vs=V.filter(v=>v[0]!==im);G.ok=Object.fromEntries(vs.map(v=>[v[0],v[1].x===im?1:0]));
     if(caught){const g=ids(vs.filter(v=>v[1].x===im).sort(ms)),w=ids(vs.filter(v=>v[1].x!==im).sort(ms)).slice(-2);return settle(`${I} was the imposter`,`Caught! The word was ${G.mg.w}.`,g,[...g.length?[]:[],...w,im].slice(-3))}
-    const fell=t.filter(x=>x!==im&&P(x)).slice(0,3);if(P(im))win(im,2);
-    return show(`${I} got away with it`,`The word was ${G.mg.w}. ${I} hands out 2.${fell.length?' The wrongly accused drink 1.':''}`,Object.fromEntries(fell.map(x=>[x,1])))}
+    const fell=t.filter(x=>x!==im&&P(x)).slice(0,3);if(P(im))win(im,1);
+    return show(`${I} got away with it`,`The word was ${G.mg.w}. ${I} hands out a shot.${fell.length?' The wrongly accused take a shot.':''}`,Object.fromEntries(fell.map(x=>[x,1])))}
   if(k==='bluffv'){
     const o=G.mg.o,f={};V.forEach(([,v])=>o[v.x].by.forEach(id=>f[id]=(f[id]||0)+1));const top=Object.keys(f).filter(P).sort((a,b)=>f[b]-f[a])[0],right=V.filter(v=>o[v[1].x].ok).sort(ms),wrong=V.filter(v=>!o[v[1].x].ok).sort(ms);
-    mark(v=>o[v[1].x].ok);const w=top||right[0]?.[0],d=Object.fromEntries(ids(wrong).filter(x=>x!==w).slice(-3).map(x=>[x,1]));if(w)win(w,2);
-    return show(G.mg.truth,`${top?`${P(top).n} fooled ${f[top]} and hands out 2.`:right[0]?`Nobody's lie worked. ${nm(right)} spotted the truth first and hands out 2.`:'Nobody found the truth.'}${Object.keys(d).length?' The last to fall for it drink 1.':''}`,d)}
-  if(!V.length)return show('Nobody answered','Everyone drinks 1 for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
+    mark(v=>o[v[1].x].ok);const w=top||right[0]?.[0],d=Object.fromEntries(ids(wrong).filter(x=>x!==w).slice(-3).map(x=>[x,1]));if(w)win(w,1);
+    return show(G.mg.truth,`${top?`${P(top).n} fooled ${f[top]} and hands out a shot.`:right[0]?`Nobody's lie worked. ${nm(right)} spotted the truth first and hands out a shot.`:'Nobody found the truth.'}${Object.keys(d).length?' The last to fall for it take a shot.':''}`,d)}
+  if(!V.length)return show('Nobody answered','Everyone takes a shot for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
   if(k==='match'){
     const g={},key=(id,v)=>norm(v.x).replace(/s$/,'')+(team()?'|'+P(id).team:'');V.forEach(v=>(g[key(...v)]??=[]).push(v));
     const gs=Object.values(g).filter(x=>x.length>1).sort((a,b)=>b.length-a.length),good=ids(gs.flatMap(x=>x.sort(ms))),bad=ids(V.filter(v=>!good.includes(v[0])).sort(ms));mark(v=>good.includes(v[0]));
@@ -446,7 +446,7 @@ function endMini(){
 const botMini=(p,c)=>{const k=c.k;return k==='rps'?[rnd(3),1500+rnd(4000)]:k==='sos'?[rnd(2),2000+rnd(5000)]:k==='dquiz'?[Math.random()<.5?G.ans:rnd(4),2500+rnd(6000)]:k==='stare'?[pick(G.mg.duel),8000+rnd(9000)]:k==='timing'?[rnd(1500),13000]:k==='frenzy'?[18+rnd(25),8500]:k==='memory'?[Math.random()<.6?G.ans:'1234567890',13000+rnd(7000)]:k==='color'?[Math.random()<.75?G.ans:rnd(4),1500+rnd(4000)]:k==='match'?[pick(G.mg.say),3000+rnd(6000)]:
   k==='impvote'?[pick(G.mg.sus.filter(x=>x!==p.id)),2500+rnd(6000)]:k==='bluffw'?[pick(G.mg.spare),4000+rnd(6000)]:k==='bluffv'?[pick(G.mg.o.map((_,i)=>i).filter(i=>!G.mg.o[i].by.includes(p.id))),3000+rnd(6000)]:[1,6000+rnd(14000)]};
 /* ---- DRINKS for every square and round except minigames and duels ---- */
-const POUR={win:1,lose:1};
+const POUR={win:1,lose:1};   // every penalty in the game is one shot; show() enforces it
 const REAL_PER_HOUR=1;   // real shots per person per hour; the rest are water shots
 const ticks=s=>Math.max(0,Math.round(s*4)-1);
 const ROUND=['likely','split','trivia','tap','guess'];
@@ -550,7 +550,7 @@ const card=(k,q,o={})=>G.card={id:rid(6),k,q,...o};
 // the pacer: each person gets at most REAL_PER_HOUR real shots an hour, spread out; the rest are water shots.
 // Both count the same on the drink board. It runs on the wall clock, so a rematch doesn't reset it.
 function pour(p,n){const gap=3600e3/REAL_PER_HOUR;if(n<1||Date.now()-(p.rt||0)<gap)return 0;p.rt=Date.now();p.real=(p.real||0)+1;return 1}
-function show(q,d,dr={},s=TIME.result){G.real={};for(const id in dr){const p=P(id);if(p)G.real[id]=pour(p,dr[id])}card('msg',q,{d,kk:G.card&&(G.card.kk||G.card.k),o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
+function show(q,d,dr={},s=TIME.result){for(const id in dr)dr[id]=1;G.real={};for(const id in dr){const p=P(id);if(p)G.real[id]=pour(p,dr[id])}card('msg',q,{d,kk:G.card&&(G.card.kk||G.card.k),o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
 const all=(u,n)=>Object.fromEntries(members(u).map(p=>[p.id,n]));
 const team=()=>G.mode==='teams';
 function land(u){
@@ -563,8 +563,8 @@ function land(u){
   }
   if(s.k==='door')return choose(POUR.win,'Right at the front door');
   if(s.k==='dare'){card('dare',deck('dare'));G.phase='dare';timer(TIME.dare);pub();return draw()}
-  if(s.k==='rule'){const r=deck('rule');G.rules=[r,...G.rules].slice(0,2);return show(r,'New house rule. Break it and take a water shot. The two newest rules are in play.')}
-  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} misses a turn, and takes 1 shot while waiting.`,all(u,1))}
+  if(s.k==='rule'){const r=deck('rule');G.rules=[r,...G.rules].slice(0,2);return show(r,'New house rule. Break it and take one shot, water counts. The two newest rules are in play.')}
+  if(s.k==='queue'){u.skip=true;return show('Stuck in the washroom line',`${u.name} misses a turn, and takes a shot${team()?' each':''} while waiting.`,all(u,1))}
   if(s.k==='water')return water('Water station');
   if(s.k==='taxi'){let j;do j=rnd(28);while(SQ[j].k==='taxi');u.pos=j;G.phase='move';G.steps=0;G.wait=ticks(TIME.taxi);G.taxi=SQ[j].n;pub();return draw()}
   if(s.k==='mini')return mini();
@@ -573,8 +573,8 @@ function land(u){
 }
 function water(t){show(t,`Everyone drinks a glass of water. Refill your cups, the game waits ${TIME.water} seconds.`,{},TIME.water)}
 function choose(n,q){card('give',q,{n});G.phase='choose';timer(TIME.pick);pub();draw()}
-function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} drinks ${n}`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n})}
-function dare(ok){const p=P(G.who);if(ok){if(!p)return next();choose(POUR.win,`${p.n} did it`)}else show(`${p?.n??'Someone'} drinks ${POUR.lose}`,'The dare got the better of them.',p?{[p.id]:POUR.lose}:{})}
+function give(id){const n=G.card.n,a=P(G.who),b=P(id);show(`${b.n} takes a shot`,a?(a.id===id?'They picked themselves. Respect.':`Courtesy of ${a.n}.`):'',{[id]:n})}
+function dare(ok){const p=P(G.who);if(ok){if(!p)return next();choose(POUR.win,`${p.n} did it`)}else show(`${p?.n??'Someone'} takes a shot`,'The dare got the better of them.',p?{[p.id]:POUR.lose}:{})}
 function round(k){
   G.votes={};const c=k==='trivia'||k==='guess'?quiz(k):deck(k);
   if(k==='likely')card(k,`Who's most likely to ${c}?`);
@@ -590,16 +590,16 @@ const names=ids=>{const n=ids.map(i=>P(i)?.n).filter(Boolean);return n.length>1?
 function endRound(){
   if(MKIND.has(G.card.k)||/^(mini|duel)$/.test(G.card.kk))return endMini();
   const k=G.card.k,V=Object.entries(G.votes).filter(([id])=>P(id)),d={};
-  if(!V.length)return show('Nobody answered','Everyone drinks 1 for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
-  if(k==='likely'){const c={};V.forEach(([,v])=>{if(P(v.x))c[v.x]=(c[v.x]||0)+1});const m=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(x=>c[x]===m);w.forEach(x=>d[x]=POUR.lose);return show(`${names(w.slice(0,4))}${w.length>4?' and more':''}`,`${G.card.q.replace("Who's most",'Most').replace('?','')}. ${plural(m,'vote')}, ${plural(POUR.lose,'shot')}.`,d)}
+  if(!V.length)return show('Nobody answered','Everyone takes a shot for being slow.',Object.fromEntries(G.players.map(p=>[p.id,1])));
+  if(k==='likely'){const c={};V.forEach(([,v])=>{if(P(v.x))c[v.x]=(c[v.x]||0)+1});const m=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(x=>c[x]===m);w.forEach(x=>d[x]=POUR.lose);return show(`${names(w.slice(0,4))}${w.length>4?' and more':''}`,`${G.card.q.replace("Who's most",'Most').replace(/\?$/,'')}. ${plural(m,'vote')}, ${plural(POUR.lose,'shot')}.`,d)}
   if(k==='split'){const a=V.filter(([,v])=>v.x===0),b=V.filter(([,v])=>v.x===1),o=G.card.o,l=a.length===b.length||!a.length||!b.length?V:a.length<b.length?a:b;l.forEach(([id])=>d[id]=1);
-    return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all drink 1.':`"${o[l===a?0:1]}" is the minority. Drink 1.`),d)}
+    return show(`${a.length} to ${b.length}`,(l===V?(a.length===b.length?'Dead even.':'Everyone agrees, which is suspicious.')+' You all take a shot.':`"${o[l===a?0:1]}" is the minority. Take a shot.`),d)}
   if(k==='trivia'){G.ok=Object.fromEntries(V.map(([id,v])=>[id,v.x===G.ans?1:0]));const r=V.filter(([,v])=>v.x===G.ans).sort((a,b)=>a[1].ms-b[1].ms);V.forEach(([id,v])=>{if(v.x!==G.ans)d[id]=1});if(r[0])win(r[0][0],POUR.win);G.card.a=G.ans;
-    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and hands out ${POUR.win}. Wrong answers drink 1.`:'Nobody got it. Drink 1.',d)}
+    return show(G.card.o[G.ans],r[0]?`${P(r[0][0]).n} was fastest and hands out a shot. Wrong answers take one.`:'Nobody got it. Take a shot.',d)}
   if(k==='guess'){const s=V.map(([id,v])=>[id,Math.abs(v.x-G.ans),v.x]).sort((a,b)=>a[1]-b[1]);G.ok=Object.fromEntries(s.map(x=>[x[0],x[1]===s[0][1]?1:0]));win(s[0][0],POUR.win);if(s.length>1){const f=s.at(-1)[1];if(f>s[0][1])s.filter(x=>x[1]===f).forEach(x=>d[x[0]]=POUR.lose)}
-    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and hands out ${POUR.win}. Furthest away drinks ${POUR.lose}.`,d)}
+    return show(String(G.ans),`${P(s[0][0]).n} was closest with ${s[0][2]} and hands out a shot. Furthest away takes one.`,d)}
   const f=V.filter(([,v])=>v.x<0),g=V.filter(([,v])=>v.x>=0).sort((a,b)=>a[1].x-b[1].x);f.forEach(([id])=>d[id]=POUR.lose);if(g[0])win(g[0][0],POUR.win);if(g.length>1)d[g.at(-1)[0]]=POUR.lose;
-  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?`The winner hands out ${POUR.win}. `:''}Slowest thumb${f.length?' and early tappers drink':' drinks'} ${POUR.lose}.`,d);
+  show(g[0]?`${P(g[0][0]).n}, ${(g[0][1].x/1000).toFixed(2)} seconds`:'Everyone jumped the gun',`${g[0]?`The winner hands out a shot. `:''}Slowest thumb${f.length?' and early tappers take a shot.':' takes a shot.'}`,d);
 }
 function over(){G.phase='over';G.card=null;[523,659,784,1046].forEach((f,i)=>beep(f,.25,i*.16));pub();draw()}
 function force(){({roll,choose:()=>give(pick(G.players).id),dare:()=>dare(true),round:endRound,intro:()=>beginMini(G.card.x.g),show:next,move:()=>{}})[G.phase]?.()}
@@ -676,7 +676,7 @@ function draw(){
   if(G.phase==='roll')h=`${chip(team()?esc(u.name):'Your turn')}${H(wn+", you're up")}<p>Tap roll on your phone.</p>`;
   if(G.phase==='move')h=`${chip(team()?esc(u.name):'On the move')}${H(wn)}<p>Watch the board.</p>`;
   if(G.phase==='choose')h=`${chip(esc(c.q))}${H(`${wn}, hand out ${plural(c.n,'shot')}`)}<p>Pick someone on your phone.</p>`;
-  if(G.phase==='dare')h=`${chip('Dare for '+wn)}${H(esc(c.q))}<p>Do it and hand out ${POUR.win}, or drink ${POUR.lose}.</p>`;
+  if(G.phase==='dare')h=`${chip('Dare for '+wn)}${H(esc(c.q))}<p>Do it and hand out a shot, or take one.</p>`;
   const vs=c?.x?.duel?`<div class="vs">${c.x.duel.map(i=>P(i)).map(p=>p?`<div><i>${cup(p.c,face(p))}</i><b>${esc(p.n)}</b></div>`:'<div>Gone</div>').join('<em>vs</em>')}</div>`:'';
   if(G.phase==='intro')h=`${chip(vs?'Duel':'Minigame')}${vs}${H(esc(c.q))}<p>${esc(c.d)}</p>`;
   if(G.phase==='round'){const n=Object.keys(G.votes).length,cnt=`<p>${n} of ${G.players.filter(p=>mayPlay(c,p.id)).length} ${k==='stare'?'voted':'answered'}</p>`,nmOf=i=>esc(P(i)?.n||'Gone'),x=c.x||{},KT={trivia:'Trivia',guess:'Closest guess',likely:'Most likely to',split:'This or that',tap:'Fastest thumb'};
@@ -765,7 +765,7 @@ function phone(code){
   const count=(c,f)=>{const l=loc(c);if(l.iv)return;l.iv=setInterval(()=>{const b=$('#tap'),r=3-Math.floor((performance.now()-l.t0)/1000);if(r>0){if(b)b.textContent=r;return}clearInterval(l.iv);f(l)},50)};
   const MV={
     loud:c=>{const x=c.x,who=x.who?`<p>Start with ${esc(x.who)}, then clockwise.</p>`:'',t={snake:'<h1>Look down</h1><p>Listen for three short beeps, then one long one. On the long one, look up into someone\'s eyes. Three rounds.</p>',
-      count:`<h1>Count to 10</h1><p>Try ${+x.t} of 3. Say one number, any time. If two people talk at once, both drink.</p>`,
+      count:`<h1>Count to 10</h1><p>Try ${+x.t} of 3. Say one number, any time. If two people talk at once, both take a shot.</p>`,
       rhyme:`<p>${x.hard?'Final round, hard word':'What rhymes with'}</p><div class="phrase huge">${esc(x.p)}</div>${who}`,
       clash:`<h1 class="q">${esc(x.p)}</h1><p>Clap, clap, then name one on the snap. No repeats.</p>${who}`,
       gov:`<h1>Count to 21</h1>${who}${(x.rules||[]).length?`<div class="opts">${x.rules.map(o=>`<p><b>${+o.n}</b> ${esc(o.t)}</p>`).join('')}</div>`:'<p>No rules yet.</p>'}`}[x.g];
@@ -835,7 +835,7 @@ function phone(code){
       if(mineTurn){if(wrap(`<h1>Hand out ${plural(c.n,'shot')}</h1>${time}<div class="opts two">${s.pl.filter(q=>q[0]!==me).map(q=>`<button data-x="${q[0]}">${esc(q[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>out({t:'give',c:s.card.id,x:d.x}))}
       else wrap(`<h1>${nameOf(s.who)} is picking someone</h1><p>Look innocent.</p>`,'',top);return}
     if(s.ph==='dare'){
-      if(mineTurn){if(wrap(`<h1 class="q">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, hand out ${POUR.win}</button><button data-d="">I'll drink ${POUR.lose} instead</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
+      if(mineTurn){if(wrap(`<h1 class="q">${esc(c.q)}</h1>${time}<button class="go" data-d="1">Did it, hand out a shot</button><button data-d="">I'll take the shot</button>`,'',top))act('[data-d]',d=>out({t:'dare',c:s.card.id,x:!!d.d}))}
       else wrap(`<h1>Dare for ${nameOf(s.who)}</h1><p>${esc(c.q)}</p>`,'',top);return}
     if(s.ph!=='show')document.querySelector('.flash')?.remove();
     if(s.ph==='intro'){myFake='';const du=c.x?.duel,foe=du?.includes(me)&&du.find(i=>i!==me);if(foe&&buzz!==key){buzz=key;navigator.vibrate?.([120,80,120])}
@@ -851,7 +851,7 @@ function phone(code){
       const o=c.k==='likely'?s.pl.map(x=>[x[0],x[1]]):c.o.map((x,i)=>[i,x]);
       if(wrap(`${q}<div class="opts ${c.k==='likely'?'two':''}">${o.map(x=>`<button data-x="${x[0]}">${esc(x[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>vote(c.k==='likely'?d.x:+d.x));return}
     if(s.ph==='show'){const d=s.dr[me];
-      if(d){if(buzz!==key){buzz=key;navigator.vibrate?.(300)}const a=s.re?.[me]||0;wrap(a?`<h1>Shot</h1><div class="big num">${a}</div>${d>a?`<h2 class="big">plus ${d-a} water</h2>`:''}<h2 class="big">${esc(c.q)}</h2><p>${esc(c.d)}</p>`:`<h1>Water shot</h1><div class="big num">${d}</div><h2 class="big">${esc(c.q)}</h2><p>Real shots are spaced out, so this one is water.</p>`,a?'drink':'drink wet',top)}
+      if(d){if(buzz!==key){buzz=key;navigator.vibrate?.(300)}const a=s.re?.[me]||0;wrap(a?`<h1>One shot</h1><div class="big num">${a}</div>${d>a?`<h2 class="big">plus ${d-a} water</h2>`:''}<h2 class="big">${esc(c.q)}</h2><p>${esc(c.d)}</p>`:`<h1>One shot of water</h1><div class="big num">${d}</div><h2 class="big">${esc(c.q)}</h2><p>Real shots are spaced out, so this one is water.</p>`,a?'drink':'drink wet',top)}
       else wrap(`<h1 class="q">${esc(c.q)}</h1><p>${esc(c.d)}</p>`,'',top);return}
     wrap(`<h1>That's the game</h1><p>You took ${plural(p[4],'shot')}. Have some water, and get a ride home.</p>`,'',top);
   }
