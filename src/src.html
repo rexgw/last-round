@@ -94,7 +94,7 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 .crowd i{display:block;width:60px;margin:0 auto 4px}.crowd span{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.1}
 .crowd.many{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}.many i{width:42px}.many span{font-size:13px}
 .bots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}.bots button{min-height:44px;padding:6px 12px}
-.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.set label{font-size:15px;font-weight:700;color:var(--muted)}.set select{margin-top:4px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.set label{font-size:15px;font-weight:700;color:var(--muted)}.set select{margin-top:4px}
 
 /* table */
 .table{height:100%;min-height:560px;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);gap:10px 16px;padding:10px 14px 14px}
@@ -447,6 +447,7 @@ const botMini=(p,c)=>{const k=c.k;return k==='rps'?[rnd(3),1500+rnd(4000)]:k==='
   k==='impvote'?[pick(G.mg.sus.filter(x=>x!==p.id)),2500+rnd(6000)]:k==='bluffw'?[pick(G.mg.spare),4000+rnd(6000)]:k==='bluffv'?[pick(G.mg.o.map((_,i)=>i).filter(i=>!G.mg.o[i].by.includes(p.id))),3000+rnd(6000)]:[1,6000+rnd(14000)]};
 /* ---- DRINKS for every square and round except minigames and duels ---- */
 const POUR={win:1,lose:1};
+const REAL_PER_HOUR=1;   // real shots per person per hour; the rest are water shots
 const ticks=s=>Math.max(0,Math.round(s*4)-1);
 const ROUND=['likely','split','trivia','tap','guess'];
 
@@ -458,7 +459,7 @@ const members=u=>G.mode==='solo'?G.players.filter(p=>p.id===u.id):G.players.filt
 const here=p=>p.bot||Date.now()-(p.seen||0)<40000;
 const base=()=>location.href.split('#')[0];
 
-function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,len:60,every:2,cap:3,phase:'lobby',players:[],units:[],bars:{},cur:null,who:null,card:null,votes:{},drinks:{},rules:[],left:0,full:0,turns:0,played:0,water:TIME.waterEvery*60e3,used:{},paused:false,die:0,steps:0};host()}
+function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,len:60,every:2,phase:'lobby',players:[],units:[],bars:{},cur:null,who:null,card:null,votes:{},drinks:{},rules:[],left:0,full:0,turns:0,played:0,water:TIME.waterEvery*60e3,used:{},paused:false,die:0,steps:0};host()}
 function host(){
   net?.end();net=link(G.code,['c'],onPhone,()=>{pub();draw()});
   awake();setInterval(tick,250);setInterval(()=>send(),4000);
@@ -546,9 +547,9 @@ const deck=(k,ok=()=>true)=>{const a=CARDS[k],all=a.map((_,i)=>i).filter(i=>ok(a
 // trivia and guesses: exactly one general-knowledge card in every five
 const quiz=k=>{G.mix??={};if(!G.mix[k]?.length)G.mix[k]=shuffle([1,0,0,0,0]);const g=G.mix[k].pop();return deck(k,c=>+!!c[2]===g)};
 const card=(k,q,o={})=>G.card={id:rid(6),k,q,...o};
-// the pacer: each person gets at most G.cap real shots an hour, spread out; the rest are water shots.
+// the pacer: each person gets at most REAL_PER_HOUR real shots an hour, spread out; the rest are water shots.
 // Both count the same on the drink board. It runs on the wall clock, so a rematch doesn't reset it.
-function pour(p,n){const gap=3600e3/(G.cap||3);if(n<1||Date.now()-(p.rt||0)<gap)return 0;p.rt=Date.now();p.real=(p.real||0)+1;return 1}
+function pour(p,n){const gap=3600e3/REAL_PER_HOUR;if(n<1||Date.now()-(p.rt||0)<gap)return 0;p.rt=Date.now();p.real=(p.real||0)+1;return 1}
 function show(q,d,dr={},s=TIME.result){G.real={};for(const id in dr){const p=P(id);if(p)G.real[id]=pour(p,dr[id])}card('msg',q,{d,kk:G.card&&(G.card.kk||G.card.k),o:G.card?.o,t:G.card?.t,a:G.card?.a});G.drinks=dr;for(const id in dr){const p=P(id);if(p)p.sips+=dr[id]}G.phase='show';timer(s);if(Object.keys(dr).length){beep(220,.25);beep(180,.35,.2)}pub();draw()}
 const all=(u,n)=>Object.fromEntries(members(u).map(p=>[p.id,n]));
 const team=()=>G.mode==='teams';
@@ -706,12 +707,12 @@ function lobby(){
   const online=/^https?:/.test(location.protocol)&&!/^(localhost|127)/.test(location.hostname);
   const r=put(app,`<div class="lobby"><header>${LOGO}<button class="ghost" id="how">How to play</button></header>
   <div class="col"><h1>Get the <span class="out">crew</span> in.</h1><div class="inv"><div class="qr">${qr()}</div><div class="col"><p>Scan to join, or enter the code.</p><div class="code">${G.code}</div><button id="copy">Copy invite link</button></div></div>${online?'':'<p class="err">This page is running from your computer, so phones can\'t open it. Open it from its web address instead.</p>'}${status()}
-  <div class="set">${sel('mode','Play as',[['teams','Teams'],['solo','Everyone solo']],G.mode)}${G.mode==='teams'?sel('nt','Teams',[2,3,4,5,6,7,8].map(n=>[n,n]),G.nt):''}${sel('len','Length',[[30,'30 minutes'],[60,'60 minutes'],[90,'90 minutes'],[0,'Until I end it']],G.len)}${sel('every','Whole-room round',[[1,'After every turn'],[2,'Every 2 turns'],[3,'Every 3 turns'],[5,'Every 5 turns']],G.every)}${sel('cap','Real shots, per person',[[1,'1 an hour'],[2,'2 an hour'],[3,'3 an hour'],[4,'4 an hour']],G.cap||3)}</div></div>
+  <div class="set">${sel('mode','Play as',[['teams','Teams'],['solo','Everyone solo']],G.mode)}${G.mode==='teams'?sel('nt','Teams',[2,3,4,5,6,7,8].map(n=>[n,n]),G.nt):''}${sel('len','Length',[[30,'30 minutes'],[60,'60 minutes'],[90,'90 minutes'],[0,'Until I end it']],G.len)}${sel('every','Whole-room round',[[1,'After every turn'],[2,'Every 2 turns'],[3,'Every 3 turns'],[5,'Every 5 turns']],G.every)}</div></div>
   <div class="box"><div><h2 class="up">Players</h2><b>${G.players.length} in</b></div><div class="crowd${G.players.length>14?' many':''}">${G.players.map(p=>`<button data-p="${p.id}" title="Remove or move ${esc(p.n)}"><i>${cup(p.c,face(p))}</i><span>${esc(p.n)}</span></button>`).join('')||'<p style="grid-column:1/-1;color:var(--muted)">Nobody is in yet. Players show up here as they join.</p>'}</div>
   <div class="bots">Testing alone? <button class="ghost" id="b1">Add a bot</button><button class="ghost" id="b5">Add 5 bots</button>${G.players.some(p=>p.bot)?'<button class="ghost" id="b0">Remove all bots</button>':''}</div>
   <button class="go" id="start"${G.players.length<2?' disabled':''}>Start with ${G.players.length}</button></div></div>`);
   if(!r)return;
-  for(const k of['nt','len','every','cap'])if($('#'+k))$('#'+k).onchange=e=>{G[k]=+e.target.value;if(k==='nt')G.players.forEach((p,i)=>{if(p.team>=G.nt)p.team=i%G.nt});paint();pub();draw()};
+  for(const k of['nt','len','every'])if($('#'+k))$('#'+k).onchange=e=>{G[k]=+e.target.value;if(k==='nt')G.players.forEach((p,i)=>{if(p.team>=G.nt)p.team=i%G.nt});paint();pub();draw()};
   $('#mode').onchange=e=>{G.mode=e.target.value;G.players.forEach(p=>p.own=0);paint();pub();draw()};
   $('#b1').onclick=()=>addBots(1);$('#b5').onclick=()=>addBots(5);if($('#b0'))$('#b0').onclick=()=>{G.players=G.players.filter(p=>!p.bot);pub();draw()};
   $('#how').onclick=howTo;$('#copy').onclick=e=>{const b=e.target;navigator.clipboard.writeText(base()+'#'+G.code).then(()=>b.textContent='Copied',()=>b.textContent=base().replace(/^https?:\/\//,'')+'#'+G.code)};
