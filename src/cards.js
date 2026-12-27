@@ -142,9 +142,9 @@ guess: [
 ],
 tap: ["Fastest thumb in the room"],
 rule: [
-"No saying anyone's name.","Drink with your weaker hand only.","No pointing.","Nobody can say the word 'drink'.","Pinkies out whenever you sip.",
+"No saying anyone's name.","Drink with your weaker hand only.","No pointing.","Nobody can say the word 'shot'.","Pinkies out whenever you drink.",
 "No phones above chest height unless you're tapping.","Every question must be answered with another question.","No saying 'yes' or 'no'.",
-"You must clink someone's cup before every sip.","Anyone who sits down has to announce it.","Everyone must whisper.","No crossing your arms or legs.",
+"You must clink someone's cup before every shot.","Anyone who sits down has to announce it.","Everyone must whisper.","No crossing your arms or legs.",
 "Bow before you roll.","Applaud after every dare, no matter what.","Refer to yourself in the third person.","No saying the word 'what'."
 ]
 };
