@@ -76,7 +76,7 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 .phrase{font:900 clamp(22px,7vw,30px)/1.2 "Archivo Black","Arial Black",Arial,sans-serif;background:var(--lav);color:var(--ink);border:3px solid #000;border-radius:14px;padding:16px;box-shadow:var(--sh);user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
 .phrase.huge{font-size:clamp(40px,14vw,64px);letter-spacing:.06em}
 .ink{font:900 clamp(52px,19vw,92px)/1 "Archivo Black","Arial Black",Arial,sans-serif;background:var(--bg);border:3px solid #000;border-radius:14px;padding:22px 6px;letter-spacing:-.03em}
-.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid9 button{aspect-ratio:1;font:900 38px/1 "Archivo Black","Arial Black",Arial,sans-serif}.grid9 .off{background:var(--teal);opacity:.35}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid9 button{aspect-ratio:1;font:900 32px/1 "Archivo Black","Arial Black",Arial,sans-serif}.grid9 .off{background:var(--teal);opacity:.35}
 .shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
 /* lobby */
@@ -260,7 +260,7 @@ const MINIS={
   frenzy:['Tap Frenzy','Tap as many times as you can in 5 seconds.'],
   memory:['Memory Flash','Ten digits appear, then vanish. Type them back.'],
   color:['Color Confusion','Pick the colour of the ink, not the word.'],
-  number:['Number Hunt','Tap 1 to 9 in order. Fastest wins.'],
+  number:['Number Hunt','Nine numbers. Tap them from lowest to highest. Fastest wins.'],
   match:['Mind Meld','Answer the prompt. You want to match someone.'],
   imposter:['The Imposter','Everyone on the list knows the word except one.'],
   bluff:['Bluff Battle','Invent a fake answer, then spot the real one.'],
@@ -278,7 +278,7 @@ const DUELS={
   dtype:['Typing Duel','First to type the phrase wins. The loser takes a shot.'],
   ddraw:['Quick Draw Duel','Wait for white, then tap. The slower one takes a shot.'],
   dtap:['Tap Duel','Most taps in 5 seconds wins. The loser takes a shot.'],
-  dnum:['Number Duel','Tap 1 to 9 in order. The slower one takes a shot.'],
+  dnum:['Number Duel','Nine numbers. Tap them from lowest to highest. The slower one takes a shot.'],
   stare:['Stare Down','No blinking. The room votes on who blinked first, and they take a shot.']};
 const GAMES={...MINIS,...DUELS};
 const THROW=['Rock','Paper','Scissors'],HAND=['✊','✋','✌️'];
@@ -287,6 +287,8 @@ const mayPlay=(c,id)=>!c?.x?.duel||(c.k==='stare'?!c.x.duel.includes(id):c.x.due
 const MKIND=new Set(['loud','blame','rps','sos','dquiz','stare','typing','hand','reverse','timing','frenzy','memory','color','number','match','impclue','impvote','bluffw','bluffv']);
 const norm=t=>String(t).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+// nine different random numbers from 1 to 100, in a random layout; everyone gets the same ones
+const nine=()=>shuffle([...Array(100).keys()]).slice(0,9).map(n=>n+1);
 const nice=t=>{t=t.replace(/\s+/g,' ').trim().replace(/\.+$/,'');return t[0].toUpperCase()+t.slice(1)};
 // each minigame comes up once before any repeats; the group ones need enough people
 const fits=k=>G.players.filter(here).length>=({imposter:4,bluff:3,match:3,stare:3,snake:3,count:3,rhyme:3,clash:3}[k]||2);
@@ -302,7 +304,7 @@ function beginDuel(k){
   if(k==='dtype')return go('typing',deck('typing'),x(),TIME.typing);
   if(k==='ddraw')return go('tap','Quick Draw',x({d:2000+rnd(4000)}),TIME.tap);
   if(k==='dtap')return go('frenzy','Tap, tap, tap',x(),13);
-  if(k==='dnum')return go('number','Tap 1 to 9 in order',x({g:shuffle([1,2,3,4,5,6,7,8,9])}),TIME.number);
+  if(k==='dnum')return go('number','Tap lowest to highest',x({g:nine()}),TIME.number);
   if(k==='dquiz'){const c=quiz('trivia'),o=shuffle(c[1].map((t,i)=>[t,i]));G.ans=o.findIndex(t=>t[1]===0);return go('dquiz',c[0],x({o:o.map(t=>t[0])}),TIME.duelPick)}
   if(k==='rps')return go('rps','Make your throw',x(),TIME.duelPick);
   if(k==='sos')return go('sos','Split or steal?',x(),TIME.duelPick);
@@ -394,7 +396,7 @@ function beginMini(k){
   if(k==='frenzy')return go(k,'Tap, tap, tap',{},13);
   if(k==='memory'){G.ans='';while(G.ans.length<10){const n=String(rnd(10));if(n!==G.ans.at(-1))G.ans+=n};return go(k,'Remember the digits',{s:G.ans},TIME.memory)}
   if(k==='color'){const o=shuffle(INKS.map((_,i)=>i)).slice(0,4),ink=o[rnd(4)],word=pick(o.filter(i=>i!==ink));G.ans=o.indexOf(ink);return go(k,'What colour is the ink?',{w:INKS[word][0],h:INKS[ink][1],o:o.map(i=>INKS[i][0])},TIME.color)}
-  if(k==='number')return go(k,'Tap 1 to 9 in order',{g:shuffle([1,2,3,4,5,6,7,8,9])},TIME.number);
+  if(k==='number')return go(k,'Tap lowest to highest',{g:nine()},TIME.number);
   if(k==='match'){const m=deck('match');G.mg={say:m[1]};return go(k,m[0],{},TIME.match)}
   if(k==='imposter'){
     const hs=shuffle(G.players.filter(p=>here(p)&&!p.bot)),bs=shuffle(G.players.filter(p=>p.bot)),sus=shuffle([...hs,...bs].slice(0,6)),imp=pick(sus).id,w=deck('secret'),say={};let i=0;
@@ -831,8 +833,8 @@ function phone(code){
     memory:c=>{const l=loc(c);return l.hid?[`<h1>What was it?</h1>${textBox('Ten digits','Lock it in',1)}`,()=>{onText(v=>vote(v,Math.round(performance.now()-l.hid)));$('#tx').focus()}]:
       [`<p>Remember this</p><div class="phrase huge" style="font-size:min(8.4vw,40px);letter-spacing:0;white-space:nowrap;padding-inline:6px">${esc(c.x.s.slice(0,5))} ${esc(c.x.s.slice(5))}</div>`,()=>{l.iv??=setTimeout(()=>{l.hid=performance.now();if(L===l)view()},TIME.show*1000)}]},
     color:c=>[`<h1 class="q">What colour is the ink?</h1><div class="ink" style="color:${/^#[0-9A-F]{6}$/i.test(c.x.h)?c.x.h:'#fff'}">${esc(c.x.w)}</div><div class="opts two">${c.x.o.map((o,i)=>`<button data-x="${i}">${esc(o)}</button>`).join('')}</div>`,()=>act('[data-x]',d=>vote(+d.x,since()))],
-    number:c=>[`<h1 class="q">Tap 1 to 9 in order</h1><div class="grid9">${c.x.g.map(n=>`<button data-x="${+n}">${+n}</button>`).join('')}</div>`,()=>{const l=L;l.at??=1;const paintN=()=>app.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('off',+b.dataset.x<l.at));paintN();
-      app.querySelectorAll('[data-x]').forEach(b=>b.onpointerdown=()=>{if(+b.dataset.x===l.at){l.at++;paintN();if(l.at>9)vote(1,since())}else if(+b.dataset.x>l.at)shake(b)})}],
+    number:c=>[`<h1 class="q">Tap lowest to highest</h1><div class="grid9">${c.x.g.map(n=>`<button data-x="${+n}">${+n}</button>`).join('')}</div>`,()=>{const l=L,ord=[...c.x.g].sort((a,b)=>a-b),at=b=>ord.indexOf(+b.dataset.x);l.at??=0;const paintN=()=>app.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('off',at(b)<l.at));paintN();
+      app.querySelectorAll('[data-x]').forEach(b=>b.onpointerdown=()=>{if(at(b)===l.at){l.at++;paintN();if(l.at===ord.length)vote(1,since())}else if(at(b)>l.at)shake(b)})}],
     match:c=>[`<h1 class="q">${esc(c.q)}</h1>${textBox('One short answer')}`,()=>onText(v=>vote(v,since()))],
     bluffw:c=>[`<h1 class="q">${esc(c.q)}</h1><p>Make up a believable lie. If people pick it, you win.</p>${textBox('Your fake answer','Send my lie')}`,()=>onText(v=>{myFake=v;vote(v,since())})],
     bluffv:c=>[`<h1 class="q">${esc(c.q)}</h1><p>Which one is true?</p><div class="opts">${c.x.o.map((o,i)=>`<button data-x="${i}"${myFake&&norm(o)===norm(myFake)?' disabled':''}>${esc(o)}</button>`).join('')}</div>`,()=>act('[data-x]',d=>vote(+d.x,since()))],
