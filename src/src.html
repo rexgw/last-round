@@ -118,6 +118,7 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 .stage h2{font-size:min(7.6cqw,12.5cqh)}.stage h2.long{font-size:min(5.8cqw,9.4cqh)}
 .stage p{font-size:min(3.5cqw,5.4cqh);line-height:1.3;color:var(--muted)}
 .stage .opt{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;width:100%}.stage .opt div{background:var(--text);color:var(--ink);border:3px solid #000;border-radius:12px;padding:1.2cqh 1cqw;font-weight:900;font-size:min(3.1cqw,4.8cqh);box-shadow:3px 3px 0 #000}
+.stage .opt.gv{grid-template-columns:repeat(3,1fr);gap:.8cqw}.stage .opt.gv div{padding:.5cqh .6cqw;font-size:min(2.4cqw,3.7cqh);line-height:1.15}
 .stage .dr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:27cqh;overflow:hidden;padding:4px}
 .stage .dr b{background:var(--lime);color:var(--ink);border:3px solid #000;border-radius:10px;padding:3px 12px;font-size:min(3.4cqw,5.2cqh)}
 .stage .dr .wa{background:var(--teal)}
@@ -140,6 +141,12 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 @keyframes spin{to{transform:rotateX(360deg) rotateY(720deg)}}
 .after{animation:show .2s var(--t,1s) both}@keyframes show{from{opacity:0}}
 
+#live{display:flex;flex-direction:column;align-items:center;gap:1.5cqh}#live b{font:900 min(17cqw,27cqh)/1 "Archivo Black","Arial Black",Arial,sans-serif;letter-spacing:-.04em}#live .hit{color:var(--lime);text-transform:uppercase;font-size:min(13cqw,22cqh)}
+.bomb{font-size:min(17cqw,24cqh);line-height:1;transition:transform .1s}.bomb.t2{transform:scale(1.14) rotate(6deg)}
+.beat{display:flex;gap:2cqw}.beat span{border:3px solid #000;border-radius:14px;background:var(--raised);color:var(--muted);font-weight:900;font-size:min(5.4cqw,8cqh);padding:2cqh 3cqw}.beat .on{background:var(--lime);color:var(--ink)}.beat span:nth-child(3).on{background:var(--pink)}
+.stage h2.word{font-size:min(14cqw,22cqh);color:var(--lime)}.stage p b{color:var(--text)}.stage .act{background:var(--lav)}
+.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2cqh 1.2cqw;width:100%;overflow:auto;padding:3px}.names button{min-height:0;padding:1.3cqh 4px;font-size:min(2.7cqw,4.3cqh);box-shadow:2px 2px 0 #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.names .on{background:var(--pink)}.names.two{grid-template-columns:1fr 1fr}.names.two button{white-space:normal}
+.own{display:grid;grid-template-columns:min(15cqw,110px) 1fr auto;gap:8px;width:100%}.own input,.own button{min-height:0;padding:6px 10px}
 .vs{display:flex;align-items:center;justify-content:center;gap:5cqw}.vs div{display:flex;flex-direction:column;align-items:center;gap:.6cqh}.vs i{width:min(13cqw,17cqh)}.vs b{font-size:min(4cqw,6cqh)}.vs em{font:900 min(6cqw,9cqh)/1 "Archivo Black","Arial Black",Arial,sans-serif;color:var(--c,#FF5C4D)}
 .thr{font-size:22px;display:flex;align-items:center;justify-content:center;gap:12px}.thr span{font-size:38px;line-height:1}
 .stage:has(.vs):has(.opt) .vs i{width:min(9cqw,11cqh)}
@@ -228,6 +235,7 @@ const TIME={
   likely:70, split:63, trivia:65, guess:75, tap:14,  // whole-room rounds, which end early once everyone answers
   intro:6, typing:40, memory:35, show:8, color:20, number:35, match:35, write:50, clues:75, vote:35,  // minigames
   duelPick:30, stare:60,  // duels
+  loud:75, blame:60,      // out-loud games: time per try, and to pick who lost
   flash:1.8,      // green or red flash on phones after trivia and guesses
   answered:1.5    // pause after the last answer comes in
 };
@@ -244,7 +252,15 @@ const MINIS={
   number:['Number Hunt','Tap 1 to 9 in order. Fastest wins.'],
   match:['Mind Meld','Answer the prompt. You want to match someone.'],
   imposter:['The Imposter','Everyone on the list knows the word except one.'],
-  bluff:['Bluff Battle','Invent a fake answer, then spot the real one.']};
+  bluff:['Bluff Battle','Invent a fake answer, then spot the real one.'],
+  // played out loud; the host taps whoever lost
+  snake:['Snake Eyes','Look down. On "Look up", stare at someone. Lock eyes and you both drink 1.'],
+  count:['Count to Ten','Count to 10 as a room, one number each, no planning. Talk over someone and you both drink 1.'],
+  potato:['Hot Potato','Name something in the category, then pass. Holding it when it blows? Drink 1.'],
+  rhyme:['Rhyme Time','Around the circle, 5 seconds each. Miss the rhyme or repeat a word and drink 1.'],
+  clash:['Category Clash','Name something on every snap. Miss the beat or repeat and drink 1.'],
+  gov:['Cheers to the Governor','Count to 21 around the circle. Break a rule or miss a number and drink 1.']};
+const LOUD=new Set(['snake','count','potato','rhyme','clash','gov']);
 const DUELS={
   rps:['Rock Paper Scissors','One throw. The loser drinks 2.'],
   sos:['Split or Steal','Both split and the room drinks. Steal alone and they drink 3. Both steal and you both drink 2.'],
@@ -258,12 +274,12 @@ const GAMES={...MINIS,...DUELS};
 const THROW=['Rock','Paper','Scissors'],HAND=['✊','✋','✌️'];
 // in a duel only the two players answer, except in a stare down, where everyone else judges
 const mayPlay=(c,id)=>!c?.x?.duel||(c.k==='stare'?!c.x.duel.includes(id):c.x.duel.includes(id));
-const MKIND=new Set(['rps','sos','dquiz','stare','typing','hand','reverse','timing','frenzy','memory','color','number','match','impclue','impvote','bluffw','bluffv']);
+const MKIND=new Set(['loud','blame','govrule','rps','sos','dquiz','stare','typing','hand','reverse','timing','frenzy','memory','color','number','match','impclue','impvote','bluffw','bluffv']);
 const norm=t=>String(t).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const nice=t=>{t=t.replace(/\s+/g,' ').trim().replace(/\.+$/,'');return t[0].toUpperCase()+t.slice(1)};
 // each minigame comes up once before any repeats; the group ones need enough people
-const fits=k=>G.players.filter(here).length>=({imposter:4,bluff:3,match:3,stare:3}[k]||2);
+const fits=k=>G.players.filter(here).length>=({imposter:4,bluff:3,match:3,stare:3,snake:3,count:3,rhyme:3,clash:3,gov:3}[k]||2);
 function duel(k){
   if(!k){G.dbag=(G.dbag||[]).filter(x=>DUELS[x]);if(!G.dbag.some(fits))G.dbag=shuffle(Object.keys(DUELS));k=G.dbag.find(fits)||'rps';G.dbag=G.dbag.filter(x=>x!==k)}
   const a=P(G.who)||pick(G.players),others=G.players.filter(p=>p.id!==a.id),awake=others.filter(here),foes=(awake.length?awake:others),far=team()?foes.filter(p=>p.team!==a.team):foes,b=pick(far.length?far:foes);
@@ -310,7 +326,61 @@ function mini(k){
   G.phase='intro';timer(TIME.intro);beep(520);beep(660,.12,.12);beep(880,.18,.24);pub();draw();
 }
 function go(k,q,x,sec){G.votes={};card(k,q,{x,kk:x.duel?'duel':'mini',d:k==='tap'?x.d:undefined});G.phase='round';timer(sec);beep(780,.15);pub();draw()}
+/* ---- out-loud games: the big screen runs them, the host taps who lost ---- */
+function loud(x,sec){const g=G.mg;go('loud',MINIS[g.g][0],{g:g.g,...x},sec)}
+function beginLoud(k){
+  G.mg={g:k,lost:[],tries:1,who:pick(G.players.filter(here)).n};
+  if(k==='snake')return loud({hide:1},19);
+  if(k==='count')return loud({t:1},TIME.loud);
+  if(k==='rhyme'){G.mg.at=G.played;return loud({p:deck('rhyme'),who:G.mg.who},12)}
+  if(k==='clash')return loud({p:deck('cats'),who:G.mg.who,hide:1},75);
+  if(k==='gov')return loud({t:1,who:G.mg.who,rules:G.gov||[]},TIME.loud);
+  G.mg.ring=shuffle(G.players.filter(here)).map(p=>p.id);G.mg.since=Date.now();const t=10+Math.random()*35;G.mg.fake=t>16?4+Math.random()*(t-14):-9;
+  loud({p:deck('cats'),hold:G.mg.ring[0],hide:1},t);
+}
+function passPotato(id){const g=G.mg;if(G.card.x.hold!==id||Date.now()-g.since<800)return;
+  let i=g.ring.indexOf(id);for(let n=0;n<g.ring.length;n++){i=(i+1)%g.ring.length;const p=P(g.ring[i]);if(p&&p.id!==id&&here(p))break}
+  if(!P(g.ring[i])||g.ring[i]===id)return;G.card.x.hold=g.ring[i];g.since=Date.now();beep(620,.06);pub();draw()}
+const blame=()=>{G.mg.pick=[];go('blame','Who lost?',{g:G.mg.g},TIME.blame)};
+function loudEnd(head,detail,ids){ids=ids.filter(P);show(head,`${detail} ${ids.length?(ids.length===G.players.length?'Everyone drinks 1.':ids.length===1?`${P(ids[0]).n} drinks 1.`:'They each drink 1.'):''}`.trim(),Object.fromEntries(ids.map(i=>[i,1])))}
+// the extra button on the big screen (also the space bar)
+function loudAct(){
+  const k=G.mg.g;if(G.phase!=='round'||G.card.k!=='loud'||G.paused)return false;
+  if(k==='rhyme'){const long=G.played-G.mg.at>60e3;if(long&&!G.card.x.hard){loud({p:deck('rhymehard'),hard:1},8)}else{timer(5);beep(700,.05);pub();draw()}return true}
+  if(k==='count'){loudEnd('The room made it to 10',G.mg.lost.length?'':'Not a single clash.',G.mg.lost);return true}
+  if(k==='gov'){const used=new Set((G.gov||[]).map(x=>x.n)),free=shuffle([...Array(20).keys()].map(i=>i+1).filter(n=>!used.has(n)));beep(523);beep(784,.2,.12);
+    G.mg.offer=shuffle(CARDS.gov).slice(0,4).map((t,i)=>({n:free[i%free.length]||7,t}));go('govrule','Cheers to the Governor!',{g:k,offer:G.mg.offer},45);return true}
+  return false}
+function addGov(i){const o=G.mg.offer[i];if(o)G.gov=[...(G.gov||[]),o].slice(-10);loudEnd(o?`${o.n} ${o.t}`:'No new rule','The rules carry over to the next time you play.',G.mg.lost)}
+function loudDone(){
+  const c=G.card,g=G.mg,k=g.g;
+  if(c.k==='govrule')return addGov(-1);
+  if(c.k==='loud'){
+    if(k==='potato'){beep(90,.6);beep(60,.8,.1);return loudEnd('Boom',`${P(c.x.hold)?.n||'Nobody'} was holding it.`,[c.x.hold])}
+    beep(200,.3);return blame()}
+  // names are in
+  g.lost=[...new Set([...g.lost,...g.pick])];
+  if(k==='count'||k==='gov'){
+    if(g.tries<3){g.tries++;return loud({t:g.tries,who:k==='gov'?pick(G.players).n:undefined,rules:k==='gov'?G.gov||[]:undefined},TIME.loud)}
+    if(k==='count')return loudEnd('Never made it to 10','Three tries, zero tens.',G.players.map(p=>p.id));
+    return loudEnd('The Governor is disappointed','Nobody reached 21.',g.lost)}
+  loudEnd(g.lost.length?`${names(g.lost.slice(0,4))}${g.lost.length>4?' and more':''}`:'Nobody lost',g.lost.length?'':'Suspicious, but fine.',g.lost);
+}
+// everything that moves on the big screen during these games: countdowns, beats and ticking
+let LV={};
+function liveLoop(){
+  const now=performance.now(),dt=Math.min(now-(LV.now||now),200);
+  if(!G||G.phase!=='round'||G.card?.k!=='loud'){LV={};return}
+  if(LV.id!==G.card.id)LV={id:G.card.id,e:0,b:-1,next:900,gap:720,n:0};LV.now=now;if(G.paused)return;LV.e+=dt;
+  const el=$('#live'),g=G.mg.g;if(!el)return;
+  if(g==='snake'){const step=Math.floor(LV.e/1000),i=step%6,t=step>=18?'Done':i<3?3-i:'Look up!';if(step!==LV.b){LV.b=step;if(i<3)beep(440,.12);else if(i===3)beep(880,.6);el.innerHTML=`<b class="${i<3?'':'hit'}">${t}</b><p>Round ${Math.min(3,Math.floor(step/6)+1)} of 3</p>`}}
+  if(g==='clash'&&LV.e>=LV.next){LV.b=(LV.b+1)%3;LV.next+=LV.gap;if(LV.b===2){beep(1200,.05);if(++LV.n%8===0)LV.gap=Math.max(360,LV.gap*.85)}else beep(260,.05);
+    if(LV.n===16&&!LV.l){LV.l=pick([...'BCDFGLMPRST'])}el.innerHTML=`<div class="beat">${['Clap','Clap','Snap'].map((t,i)=>`<span class="${i===LV.b?'on':''}">${t}</span>`).join('')}</div>${LV.l?`<p>Bonus: it must start with ${LV.l}</p>`:''}`}
+  if(g==='potato'&&LV.e>=LV.next){const f=G.mg.fake*1000,fast=G.left<6000||(LV.e>f&&LV.e<f+3000);LV.next=LV.e+(fast?230:800);beep(fast?980:760,.04);el.classList.toggle('t2',LV.n++%2===0)}
+}
+setInterval(liveLoop,25);
 function beginMini(k){
+  if(LOUD.has(k))return beginLoud(k);
   if(DUELS[k])return beginDuel(k);
   if(k==='typing'||k==='hand')return go(k,deck('typing'),{},TIME.typing);
   if(k==='reverse')return go(k,deck('reverse'),{},TIME.typing);
@@ -334,7 +404,7 @@ function bluffVote(){
   const f=shuffle([...by.values()]).slice(0,5);for(const t of G.mg.spare)if(f.length<3&&!f.some(x=>norm(x.t)===norm(t)))f.push({t,by:[]});
   const o=shuffle([{t:G.mg.truth,by:[],ok:1},...f]);G.mg.o=o;go('bluffv',G.card.q,{o:o.map(x=>x.t)},TIME.vote);
 }
-const okVote=(k,x,p)=>k==='impclue'?false:k==='stare'?G.mg.duel.includes(x):k==='dquiz'?num(x,0,3):k==='rps'||k==='sos'?num(x,0,2):k==='impvote'?G.mg.sus.includes(x)&&x!==p.id:k==='bluffv'?num(x,0,G.mg.o.length-1)&&!G.mg.o[x].by.includes(p.id):
+const okVote=(k,x,p)=>k==='impclue'||k==='loud'||k==='blame'||k==='govrule'?false:k==='stare'?G.mg.duel.includes(x):k==='dquiz'?num(x,0,3):k==='rps'||k==='sos'?num(x,0,2):k==='impvote'?G.mg.sus.includes(x)&&x!==p.id:k==='bluffv'?num(x,0,G.mg.o.length-1)&&!G.mg.o[x].by.includes(p.id):
   k==='match'||k==='bluffw'||k==='memory'?typeof x==='string'&&!!x.trim()&&x.length<=40:k==='color'?num(x,0,3):num(x,0,60000);
 // best to worst: the first hands out 2, the last three drink 1
 function settle(head,detail,good,bad){
@@ -343,6 +413,7 @@ function settle(head,detail,good,bad){
   show(w?head:'Nobody got it',`${detail} ${w?`${P(w).n} hands out 2. `:''}${last.length?(last.length===1?'Last place drinks 1.':`Bottom ${last.length} drink 1.`):''}`.trim(),d);
 }
 function endMini(){
+  if(/^(loud|blame|govrule)$/.test(G.card.k))return loudDone();
   if(G.card.x?.duel)return endDuel();
   const c=G.card,k=c.k;
   if(k==='impclue'){beep(500,.2);return go('impvote','Who is the imposter?',{sus:G.mg.sus},TIME.vote)}
@@ -391,7 +462,7 @@ function newGame(){G={code:rid(5).toUpperCase(),v:Date.now(),mode:'teams',nt:5,l
 function host(){
   net?.end();net=link(G.code,['c'],onPhone,()=>{pub();draw()});
   awake();setInterval(tick,250);setInterval(()=>send(),4000);
-  addEventListener('keydown',e=>{if(e.code==='Space'&&G.phase!=='lobby'&&G.phase!=='over'&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();force()}});
+  addEventListener('keydown',e=>{if(e.code==='Space'&&G.phase!=='lobby'&&G.phase!=='over'&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();if(!loudAct())force()}});
   draw();
 }
 let pubT;
@@ -399,7 +470,7 @@ function pub(){G.v=Math.max(G.v+1,Date.now());store.set('bd_host',{at:Date.now()
 function send(){
   const c=G.card, hide=G.phase==='round';
   net.send('s',{v:G.v,ph:G.phase,mode:G.mode,nt:G.nt,pl:G.players.map(p=>[p.id,p.n,p.c,p.team,p.sips,p.ic||'']),
-    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,x:c.x,kk:c.kk,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},re:G.phase==='show'?G.real||{}:{},ok:G.phase==='show'?G.ok||{}:{},rules:G.rules});
+    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,x:c.x,kk:c.kk,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:c?.x?.hide?1e6:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},re:G.phase==='show'?G.real||{}:{},ok:G.phase==='show'?G.ok||{}:{},rules:G.rules});
 }
 const num=(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b;
 function onPhone(m){
@@ -422,6 +493,7 @@ function onPhone(m){
     pub();draw();return}
   if(!p)return;
   if(m.t==='icon'){if(G.phase==='lobby'&&freeIcon(m.x,p.id)){p.ic=m.x;pub();draw()}return}
+  if(m.t==='pass'){if(G.phase==='round'&&G.card.k==='loud'&&G.card.id===m.c&&!G.paused)passPotato(p.id);return}
   if(m.t==='roll'&&G.phase==='roll'&&G.who===p.id)roll();
   else if(m.t==='give'&&G.phase==='choose'&&G.who===p.id&&P(m.x)&&m.c===G.card.id)give(m.x);
   else if(m.t==='dare'&&G.phase==='dare'&&G.who===p.id&&m.c===G.card.id)dare(!!m.x);
@@ -535,6 +607,7 @@ const BOTS=['Bima','Wati','Gus','Olive','Ziggy','Pip','Mochi','Hank','Juno','Tac
 function addBots(n){for(;n>0&&G.players.length<60;n--){const id='bot_'+rid(8),free=BOTS.filter(b=>!G.players.some(p=>p.n==='Bot '+b));onPhone({p:id,t:'join',n:'Bot '+pick(free.length?free:BOTS)});const p=P(id);if(p)p.bot=1}pub();draw()}
 let botKey='',botAt={};
 function runBots(){
+  if(G.phase==='round'&&G.card?.k==='loud'){const h=P(G.card.x.hold);if(h?.bot&&Date.now()-G.mg.since>(G.mg.wait??=1200+rnd(2200))){G.mg.wait=null;passPotato(h.id)}return}
   const key=()=>G.phase+(G.card?.id||'')+G.turns,k=key();if(k!==botKey){botKey=k;botAt={}}
   for(const p of G.players.filter(p=>p.bot)){
     if(key()!==k)return;
@@ -574,6 +647,11 @@ function draw(){
   if(!$('.table')){app._h=null;app.innerHTML=`<div class="table"><header>${LOGO}<button class="ghost" id="pick">Minigames</button><button class="ghost" id="ppl">Players</button><button class="ghost" id="sound"></button><button class="ghost" id="pause"></button><button class="ghost" id="end">End game</button></header>
   <div class="board"><div class="tiles">${SQ.map((s,i)=>{const[c,r]=cell(i);return`<div class="t" id="t${i}" style="--c:${HUE[s.k]};grid-area:${r+1}/${c+1}"><div id="q${i}"></div>${icon(s.i)}</div>`}).join('')}<div class="mid0" id="mid"></div></div><div id="toks"></div></div>
   <div class="right"><div class="pane" id="pane"><section class="stage" aria-live="polite"><div class="fill" id="stage"></div><div class="clock" id="clk"><div class="time"><b id="bar"></b></div><span id="sec"></span></div><button id="force"></button></section></div><div class="sc" id="sc"></div></div></div>`;
+    $('#stage').onclick=e=>{const b=e.target.closest('[data-l],[data-act],[data-g]');if(!b||G.paused)return;b.blur();
+      if(b.dataset.l){const a=G.mg.pick,i=a.indexOf(b.dataset.l);i<0?a.push(b.dataset.l):a.splice(i,1);return draw()}
+      if(b.dataset.act)return loudAct();
+      if(b.dataset.g==='own'){const n=+$('#gn').value,t=$('#gt').value.trim().slice(0,40);if(n>=1&&n<=21&&t){G.mg.offer=[{n:Math.floor(n),t}];addGov(0)}else $(n?'#gt':'#gn').focus();return}
+      addGov(+b.dataset.g)};
     $('#force').onclick=e=>{e.target.blur();force()};$('#pause').onclick=e=>{e.target.blur();G.paused=!G.paused;pub();draw()};$('#sound').onclick=()=>{snd=!snd;draw()};$('#ppl').onclick=people;
     $('#pick').onclick=()=>modal(`<h2>Play a minigame</h2><p>It starts as soon as this turn ends.</p>${[['Whole room',MINIS],['Duels',DUELS]].map(([t,set])=>`<h3 style="margin-top:14px">${t}</h3><div class="opts two pk">${Object.entries(set).map(([k,m])=>`<button data-k="${k}"${fits(k)?'':' disabled'}>${m[0]}</button>`).join('')}</div>`).join('')}<div class="opts"><button class="ghost">Cancel</button></div>`,d=>{if(d.k){G.nextMini=d.k;pub();draw()}});
     $('#end').onclick=()=>ask('End the game now?','Show the winners',over)}
@@ -589,7 +667,7 @@ function draw(){
   put($('#sc'),`<div class="hd"><h3 class="up">Drink board</h3>${team()?`<div class="tt">${G.units.map(u=>`<span title="${esc(u.name)}"><i>${cup(u.c)}</i>${members(u).reduce((n,p)=>n+p.sips,0)}</span>`).join('')}</div>`:''}${more>0?`<span>+${more} more</span>`:''}</div><div class="rows">${top.slice(0,12).map(p=>`<div><i>${cup(p.c,face(p))}</i><span>${esc(p.n)}</span><b>${p.sips}</b></div>`).join('')}</div><div class="rules"><b>House rules:</b> ${G.rules.map(esc).join(' ')||'none yet.'}${G.nextMini?` <b>Up next:</b> ${GAMES[G.nextMini][0]}.`:''}</div>`);
   put($('#pause'),G.paused?'Resume':'Pause');put($('#sound'),snd?'Mute':'Unmute');
   const u=cu,w=P(G.who),c=G.card,wn=w?esc(w.n):'',k=c?.k,kk=c?.kk||k;
-  put($('#force'),{roll:'Roll for them',choose:'Pick at random',dare:'They did it',intro:'Start now',round:k==='impclue'?'Start the vote':k==='bluffw'?'Show the answers':'Close voting',show:'Next',move:'Moving'}[G.phase]);
+  put($('#force'),{roll:'Roll for them',choose:'Pick at random',dare:'They did it',intro:'Start now',round:k==='impclue'?'Start the vote':k==='bluffw'?'Show the answers':k==='loud'?({potato:'Blow it up',count:'Someone clashed',gov:'Someone messed up'}[c.x.g]||'Who lost?'):k==='blame'?(G.mg.pick.length?`${G.mg.pick.length} lost, continue`:'Nobody lost'):k==='govrule'?'No new rule':'Close voting',show:'Next',move:'Moving'}[G.phase]);
   // middle of the board: the die while it rolls, the invite the rest of the time
   put($('#mid'),G.phase==='move'?(G.taxi?`${icon('taxi')}<h2>Taxi to ${esc(G.taxi)}</h2>`:`${die(G.die)}<h2 class="after" style="--t:${TIME.tumble}s">Rolled ${G.die}</h2>`):`${LOGO}<div class="qr">${qr()}</div><div class="code">${G.code}</div>`);
   const hue=G.phase==='roll'||G.phase==='move'?u?.c:HUE[kk]||HUE[SQ[u?.pos??0].k]||'#D9FA57';$('#pane').style.setProperty('--c',hue);
@@ -601,8 +679,17 @@ function draw(){
   const vs=c?.x?.duel?`<div class="vs">${c.x.duel.map(i=>P(i)).map(p=>p?`<div><i>${cup(p.c,face(p))}</i><b>${esc(p.n)}</b></div>`:'<div>Gone</div>').join('<em>vs</em>')}</div>`:'';
   if(G.phase==='intro')h=`${chip(vs?'Duel':'Minigame')}${vs}${H(esc(c.q))}<p>${esc(c.d)}</p>`;
   if(G.phase==='round'){const n=Object.keys(G.votes).length,cnt=`<p>${n} of ${G.players.filter(p=>mayPlay(c,p.id)).length} ${k==='stare'?'voted':'answered'}</p>`,nmOf=i=>esc(P(i)?.n||'Gone'),x=c.x||{},KT={trivia:'Trivia',guess:'Closest guess',likely:'Most likely to',split:'This or that',tap:'Fastest thumb'};
-    const ttl=kk==='duel'?DUELS[c.x.g2][0]:kk==='mini'?MINIS[{impclue:'imposter',impvote:'imposter',bluffw:'bluff',bluffv:'bluff'}[k]||k][0]:KT[k];
-    h=chip(ttl)+vs+(kk==='duel'?`${k==='typing'?`<div class="phrase">${esc(c.q)}</div>`:H(k==='stare'?'Stare. No blinking.':k==='tap'?'Wait for white':esc(c.q))}${k==='dquiz'?opt(x.o):''}${k==='stare'?'<p>Everyone else: tap whoever blinks first.</p>':''}${cnt}`:k==='typing'||k==='hand'||k==='reverse'?`<div class="phrase">${esc(c.q)}</div><p>${MINIS[k][1]}</p>${cnt}`:
+    const lk=/^(loud|blame|govrule)$/.test(k)&&x.g;
+    const ttl=lk?MINIS[lk][0]:kk==='duel'?DUELS[c.x.g2][0]:kk==='mini'?MINIS[{impclue:'imposter',impvote:'imposter',bluffw:'bluff',bluffv:'bluff'}[k]||k][0]:KT[k];
+    const start=x.who?`<p>Start with <b>${esc(x.who)}</b>, then go clockwise.</p>`:'',btn=t=>`<button class="act" data-act="1">${t}</button>`,rl=(x.rules||[]);
+    h=chip(ttl)+vs+(lk?(k==='blame'?`<h2 class="long">Tap everyone who lost</h2><div class="names">${[...G.players].sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<button data-l="${p.id}" class="${G.mg.pick.includes(p.id)?'on':''}">${esc(p.n)}</button>`).join('')}</div>`:
+      k==='govrule'?`<h2 class="long">Whoever said 21 picks a new rule</h2><div class="names two">${x.offer.map((o,i)=>`<button data-g="${i}">${o.n} ${esc(o.t)}</button>`).join('')}</div><div class="own"><input id="gn" type="number" min="1" max="21" placeholder="No." aria-label="Number"><input id="gt" maxlength="40" placeholder="Or make your own" aria-label="Your rule"><button data-g="own">Add</button></div>`:
+      x.g==='snake'?`<p>Everyone in a circle, eyes on the floor.</p><div id="live"></div>`:
+      x.g==='count'?`${H('Count to 10, one number each')}<p>Try ${x.t} of 3. Eyes closed, no signals.</p>${btn('We reached 10')}`:
+      x.g==='rhyme'?`${x.hard?'<p>Final round, hard word</p>':'<p>What rhymes with</p>'}<h2 class="word">${esc(x.p)}</h2>${start}${btn('Good, next player')}`:
+      x.g==='clash'?`${H(esc(x.p))}${start}<div id="live"></div>`:
+      x.g==='potato'?`${H(esc(x.p))}<div id="live" class="bomb">${em('💣')}</div><h2 class="long">${nmOf(x.hold)} has it</h2>`:
+      `${H('Count to 21')}<p>Try ${x.t} of 3.</p>${start}${rl.length?`<div class="opt${rl.length>4?' gv':''}">${rl.map(o=>`<div>${o.n} ${esc(o.t)}</div>`).join('')}</div>`:'<p>No rules yet. Reach 21 to add the first one.</p>'}${btn('We reached 21')}`):kk==='duel'?`${k==='typing'?`<div class="phrase">${esc(c.q)}</div>`:H(k==='stare'?'Stare. No blinking.':k==='tap'?'Wait for white':esc(c.q))}${k==='dquiz'?opt(x.o):''}${k==='stare'?'<p>Everyone else: tap whoever blinks first.</p>':''}${cnt}`:k==='typing'||k==='hand'||k==='reverse'?`<div class="phrase">${esc(c.q)}</div><p>${MINIS[k][1]}</p>${cnt}`:
       k==='impclue'?`${H('One clue each, out loud')}<div class="opt">${x.sus.map((i,j)=>`<div>${j+1}. ${nmOf(i)}${x.say[i]?`: "${esc(x.say[i])}"`:''}</div>`).join('')}</div><p>One of them doesn't know the word.</p>`:
       k==='impvote'?`${H(esc(c.q))}${opt(x.sus.map(i=>P(i)?.n||'Gone'))}${cnt}`:
       k==='bluffv'?`${H(esc(c.q))}${opt(x.o)}${cnt}`:
@@ -612,7 +699,7 @@ function draw(){
   if(G.phase==='show'){const e=Object.entries(G.drinks).filter(([i])=>P(i));h=`${H(esc(c.q))}<p>${esc(c.d)}</p>${e.length>1&&e.length===G.players.length?'<div class="dr"><b>Everyone, check your phone: shot or water</b></div>':e.length?`<div class="dr">${e.map(([i,n])=>{const a=G.real?.[i]||0;return`<b${a?'':' class="wa"'}>${esc(P(i).n)} ${a?plural(a,'shot'):''}${a&&n>a?' + ':''}${n>a?`${n-a} water`:''}</b>`}).join('')}</div>`:''}`}
   if(G.paused)h='<h2>Paused</h2><p>Press Resume when everyone is back.</p>';
   if(!net.up())h+=status();
-  put($('#stage'),h);$('#sec').textContent=Math.max(0,Math.ceil(G.left/1000));$('#bar').style.width=Math.max(0,G.left/(G.full||1)*100)+'%';$('#clk').style.visibility=G.phase==='move'?'hidden':'';
+  put($('#stage'),h);$('#sec').textContent=Math.max(0,Math.ceil(G.left/1000));$('#bar').style.width=Math.max(0,G.left/(G.full||1)*100)+'%';$('#clk').style.visibility=G.phase==='move'||c?.x?.hide?'hidden':'';
 }
 function lobby(){
   const sel=(id,l,o,v)=>`<label>${l}<select id="${id}">${o.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select></label>`;
@@ -635,7 +722,7 @@ function finale(){
   const n={};Object.values(G.bars).forEach(b=>n[b.u]=(n[b.u]||0)+1);const o=U(Object.keys(n).sort((a,b)=>n[b]-n[a])[0]);
   const hues=['#D9FA57','#FF719F','#84CAFF','#AB9AFF'];let hi=0;const a=(x,t,d)=>x?`<div style="--c:${hues[hi++%4]}"><i>${''}${cup(x.c,x.ic||P(x.id)?.ic||P(x.last)?.ic||ini(x.n||x.name))}</i><p style="margin:0">${t}</p><h3>${esc(x.n||x.name)}</h3><p style="margin:0">${d}</p></div>`:'';
   if(put(app,`<div class="over">${LOGO}<h1>Final verdict</h1><h2>${s?esc(s.n)+' tops the drink board':'Game over'}</h2><div class="aw">${a(s,'Most shots',s&&`${plural(s.sips,'shot')}, ${plural(s.real||0,'real one')}`)}${a(w,team()?'Thirstiest team':'Runner-up',w&&plural(team()?tot(w):w.sips,'shot'))}${a(l,'Suspiciously sober',l&&plural(l.sips,'shot'))}${a(o,'Owns the house',o&&plural(n[o.id],'room'))}</div><p>Drink some water, eat something, and get a ride home.</p><p><button class="go" id="again">Play again with the same people</button></p></div>`))
-    $('#again').onclick=()=>{Object.assign(G,{phase:'lobby',units:[],bars:{},cur:null,ci:0,after:null,who:null,card:null,votes:{},drinks:{},rules:[],turns:0,rd:0,played:0,water:TIME.waterEvery*60e3,paused:false});G.players.forEach(p=>{p.sips=0;p.miss=0;p.real=0});pub();draw()};
+    $('#again').onclick=()=>{Object.assign(G,{phase:'lobby',units:[],bars:{},cur:null,ci:0,after:null,who:null,card:null,votes:{},drinks:{},rules:[],gov:[],turns:0,rd:0,played:0,water:TIME.waterEvery*60e3,paused:false});G.players.forEach(p=>{p.sips=0;p.miss=0;p.real=0});pub();draw()};
 }
 const modal=(h,f)=>{dlg.innerHTML=h;dlg.showModal();dlg.querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();f(b.dataset)})};
 const ask=(q,y,f)=>modal(`<h2>${q}</h2><br><div class="opts two"><button data-y="1">${y}</button><button>Cancel</button></div>`,d=>d.y&&f());
@@ -662,7 +749,7 @@ function phone(code){
   const picker=()=>`<button type="button" id="rand">${em('🎲')} Random emoji</button><div class="picker" role="group" aria-label="Your emoji">${TOKENS.map(t=>`<button type="button" data-i="${t}" aria-label="${t}">${em(t)}</button>`).join('')}</div>`;
   const markIcons=cur=>{const tk=new Set(s.pl.filter(q=>q[0]!==me).map(q=>q[5]));app.querySelectorAll('[data-i]').forEach(b=>{b.disabled=tk.has(b.dataset.i);b.classList.toggle('on',b.dataset.i===cur);b.setAttribute('aria-pressed',b.dataset.i===cur)})};
   const flash=good=>{const f=document.createElement('div');f.className='flash '+(good?'good':'bad');f.setAttribute('role','status');f.innerHTML=`<span>${good?'✓':'✕'}</span><b>${good?'Correct':'Wrong'}</b>`;document.body.append(f);navigator.vibrate?.(good?[60,60,60]:400);setTimeout(()=>f.remove(),TIME.flash*1000)};
-  const chipOf=()=>{if(!s||s.left==null||!/dare|round|intro/.test(s.ph)||!s.card)return'';const c=s.card,kk=c.kk||c.k,t=kk==='duel'?DUELS[c.x.g2||c.x.g][0]:kk==='mini'?(MINIS[{impclue:'imposter',impvote:'imposter',bluffw:'bluff',bluffv:'bluff'}[c.k]||(s.ph==='intro'?c.x.g:c.k)]||['Minigame'])[0]:{trivia:'Trivia',guess:'Closest guess',likely:'Most likely to',split:'This or that',tap:'Fastest thumb',dare:'Dare'}[kk];return`<span class="chip" style="--c:${HUE[kk]||'#D9FA57'}">${t}</span>`};
+  const chipOf=()=>{if(!s||s.left==null||!/dare|round|intro/.test(s.ph)||!s.card)return'';const c=s.card,kk=c.kk||c.k,t=kk==='duel'?DUELS[c.x.g2||c.x.g][0]:kk==='mini'?(MINIS[{impclue:'imposter',impvote:'imposter',bluffw:'bluff',bluffv:'bluff'}[c.k]||(s.ph==='intro'||/^(loud|blame|govrule)$/.test(c.k)?c.x.g:c.k)]||['Minigame'])[0]:{trivia:'Trivia',guess:'Closest guess',likely:'Most likely to',split:'This or that',tap:'Fastest thumb',dare:'Dare'}[kk];return`<span class="chip" style="--c:${HUE[kk]||'#D9FA57'}">${t}</span>`};
   const randomIcon=()=>pick(TOKENS.filter(t=>!s.pl.some(q=>q[5]===t)));
   /* ---- minigame screens ---- */
   let L={},priv={},myFake='';
@@ -676,6 +763,16 @@ function phone(code){
   // 3, 2, 1, then f()
   const count=(c,f)=>{const l=loc(c);if(l.iv)return;l.iv=setInterval(()=>{const b=$('#tap'),r=3-Math.floor((performance.now()-l.t0)/1000);if(r>0){if(b)b.textContent=r;return}clearInterval(l.iv);f(l)},50)};
   const MV={
+    loud:c=>{const x=c.x,who=x.who?`<p>Start with ${esc(x.who)}, then clockwise.</p>`:'',t={snake:'<h1>Look down</h1><p>Listen for three short beeps, then one long one. On the long one, look up into someone\'s eyes. Three rounds.</p>',
+      count:`<h1>Count to 10</h1><p>Try ${+x.t} of 3. Say one number, any time. If two people talk at once, both drink.</p>`,
+      rhyme:`<p>${x.hard?'Final round, hard word':'What rhymes with'}</p><div class="phrase huge">${esc(x.p)}</div>${who}`,
+      clash:`<h1 class="q">${esc(x.p)}</h1><p>Clap, clap, then name one on the snap. No repeats.</p>${who}`,
+      gov:`<h1>Count to 21</h1>${who}${(x.rules||[]).length?`<div class="opts">${x.rules.map(o=>`<p><b>${+o.n}</b> ${esc(o.t)}</p>`).join('')}</div>`:'<p>No rules yet.</p>'}`}[x.g];
+      if(x.g!=='potato')return[t,()=>{}];
+      if(x.hold!==me)return[`<h1 class="q">${esc(x.p)}</h1><p>${nameOf2(x.hold)} has the potato. Have an answer ready.</p>`,()=>{}];
+      return[`<h1 class="q">${esc(x.p)}</h1><p>Say one out loud, then pass it.</p><button class="go tap" id="pass" disabled><span style="font-size:90px">${em('💣')}</span><br>Pass it</button>`,()=>{navigator.vibrate?.(150);const b=$('#pass');setTimeout(()=>b.disabled=false,900);b.onclick=()=>out({t:'pass',c:c.id})}]},
+    blame:()=>['<h1>Who lost?</h1><p>The host is tapping names on the big screen. Snitch loudly.</p>',()=>{}],
+    govrule:()=>['<h1>New rule time</h1><p>Whoever said 21 picks a rule on the big screen.</p>',()=>{}],
     rps:c=>[`<h1 class="q">${esc(c.q)}</h1><div class="opts">${THROW.map((t,i)=>`<button class="thr" data-x="${i}"><span>${em(HAND[i])}</span>${t}</button>`).join('')}</div>`,()=>act('[data-x]',d=>vote(+d.x,since()))],
     sos:c=>[`<h1 class="q">Split or steal?</h1><p>${nameOf2(c.x.duel.find(i=>i!==me))} is choosing too. Talk it out, then lie if you want.</p><div class="opts"><button class="go" data-x="0">Split</button><button class="go pinkb" data-x="1">Steal</button></div>`,()=>act('[data-x]',d=>vote(+d.x,since()))],
     dquiz:c=>[`<h1 class="q">${esc(c.q)}</h1><div class="opts">${c.x.o.map((o,i)=>`<button data-x="${i}">${esc(o)}</button>`).join('')}</div>`,()=>act('[data-x]',d=>vote(+d.x,since()))],
@@ -745,7 +842,7 @@ function phone(code){
     if(s.ph==='round'){
       if(s.voted.includes(me)||mine?.c===c.id){wrap(`<h1>Locked in</h1><p>${doneText(c.k)}</p>`,'',top);return}
       if(!mayPlay(c,me)){wrap(c.k==='stare'?`<h1>Don't blink</h1><p>Stare at ${nameOf(c.x.duel.find(i=>i!==me))}. The room is judging.</p>${time}`:`<h1 class="q">${nameOf(c.x.duel[0])} vs ${nameOf(c.x.duel[1])}</h1><p>Watch the big screen and pick a side.</p>${time}`,'',top);return}
-      if(MV[c.k]){loc(c);const[h,run]=MV[c.k](c);if(wrap(h+(c.k==='memory'&&!L.hid?'':time),'',top))run();return}
+      if(MV[c.k]){loc(c);const[h,run]=MV[c.k](c);if(wrap(h+((c.k==='memory'&&!L.hid)||c.k==='blame'||c.x?.hide?'':time),'',top))run();return}
       if(c.k==='tap'){if(wrap(`<button class="go tap" id="tap">Wait for white</button>`,'',top)&&tapped!==c.id){tapped=c.id;tapS=null;clearTimeout(tapT);tapT=setTimeout(()=>{const b=$('#tap');if(b){b.classList.add('now');b.textContent='Tap!'}requestAnimationFrame(()=>tapS=performance.now());navigator.vibrate?.(60)},c.x?.d||c.d)}
         const b=$('#tap');if(b)b.onpointerdown=()=>{if(mine?.c===c.id)return;clearTimeout(tapT);vote(tapS==null?-1:Math.round(performance.now()-tapS))};return}
       const q=`<h1 class="q">${esc(c.q)}</h1>${time}`;
