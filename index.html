@@ -118,7 +118,7 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 .stage h2{font-size:min(7.6cqw,12.5cqh)}.stage h2.long{font-size:min(5.8cqw,9.4cqh)}
 .stage p{font-size:min(3.5cqw,5.4cqh);line-height:1.3;color:var(--muted)}
 .stage .opt{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;width:100%}.stage .opt div{background:var(--text);color:var(--ink);border:3px solid #000;border-radius:12px;padding:1.2cqh 1cqw;font-weight:900;font-size:min(3.1cqw,4.8cqh);box-shadow:3px 3px 0 #000}
-.stage .opt.gv{grid-template-columns:repeat(3,1fr);gap:.8cqw}.stage .opt.gv div{padding:.5cqh .6cqw;font-size:min(2.4cqw,3.7cqh);line-height:1.15}
+.stage .opt.gv{grid-template-columns:repeat(3,1fr);gap:.8cqw}.stage .opt.gv div{padding:.4cqh .6cqw;font-size:min(2.3cqw,3.5cqh);line-height:1.12;display:grid;place-items:center}
 .stage .dr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:27cqh;overflow:hidden;padding:4px}
 .stage .dr b{background:var(--lime);color:var(--ink);border:3px solid #000;border-radius:10px;padding:3px 12px;font-size:min(3.4cqw,5.2cqh)}
 .stage .dr .wa{background:var(--teal)}
@@ -2944,7 +2944,7 @@ function loudAct(){
   if(k==='gov'){const used=new Set((G.gov||[]).map(x=>x.n)),free=shuffle([...Array(20).keys()].map(i=>i+1).filter(n=>!used.has(n)));beep(523);beep(784,.2,.12);
     G.mg.offer=shuffle(CARDS.gov).slice(0,4).map((t,i)=>({n:free[i%free.length]||7,t}));go('govrule','Cheers to the Governor!',{g:k,offer:G.mg.offer},45);return true}
   return false}
-function addGov(i){const o=G.mg.offer[i];if(o)G.gov=[...(G.gov||[]),o].slice(-10);loudEnd(o?`${o.n} ${o.t}`:'No new rule','The rules carry over to the next time you play.',G.mg.lost)}
+function addGov(i){const o=G.mg.offer[i];if(o)G.gov=[...(G.gov||[]),o].slice(-9);loudEnd(o?`${o.n} ${o.t}`:'No new rule','The rules carry over to the next time you play.',G.mg.lost)}
 function loudDone(){
   const c=G.card,g=G.mg,k=g.g;
   if(c.k==='govrule')return addGov(-1);
@@ -3282,7 +3282,7 @@ function draw(){
       x.g==='rhyme'?`${x.hard?'<p>Final round, hard word</p>':'<p>What rhymes with</p>'}<h2 class="word">${esc(x.p)}</h2>${start}${btn('Good, next player')}`:
       x.g==='clash'?`${H(esc(x.p))}${start}<div id="live"></div>`:
       x.g==='potato'?`${H(esc(x.p))}<div id="live" class="bomb">${em('💣')}</div><h2 class="long">${nmOf(x.hold)} has it</h2>`:
-      `${H('Count to 21')}<p>Try ${x.t} of 3.</p>${start}${rl.length?`<div class="opt${rl.length>4?' gv':''}">${rl.map(o=>`<div>${o.n} ${esc(o.t)}</div>`).join('')}</div>`:'<p>No rules yet. Reach 21 to add the first one.</p>'}${btn('We reached 21')}`):kk==='duel'?`${k==='typing'?`<div class="phrase">${esc(c.q)}</div>`:H(k==='stare'?'Stare. No blinking.':k==='tap'?'Wait for white':esc(c.q))}${k==='dquiz'?opt(x.o):''}${k==='stare'?'<p>Everyone else: tap whoever blinks first.</p>':''}${cnt}`:k==='typing'||k==='hand'||k==='reverse'?`<div class="phrase">${esc(c.q)}</div><p>${MINIS[k][1]}</p>${cnt}`:
+      `<h2 class="long">Count to 21</h2><p>Try ${x.t} of 3. Start with <b>${esc(x.who)}</b>, then go clockwise.</p>${btn('We reached 21')}${rl.length?`<div class="opt${rl.length>2?' gv':''}">${rl.map(o=>`<div>${o.n} ${esc(o.t)}</div>`).join('')}</div>`:'<p>No rules yet. Reach 21 to add the first one.</p>'}`):kk==='duel'?`${k==='typing'?`<div class="phrase">${esc(c.q)}</div>`:H(k==='stare'?'Stare. No blinking.':k==='tap'?'Wait for white':esc(c.q))}${k==='dquiz'?opt(x.o):''}${k==='stare'?'<p>Everyone else: tap whoever blinks first.</p>':''}${cnt}`:k==='typing'||k==='hand'||k==='reverse'?`<div class="phrase">${esc(c.q)}</div><p>${MINIS[k][1]}</p>${cnt}`:
       k==='impclue'?`${H('One clue each, out loud')}<div class="opt">${x.sus.map((i,j)=>`<div>${j+1}. ${nmOf(i)}${x.say[i]?`: "${esc(x.say[i])}"`:''}</div>`).join('')}</div><p>One of them doesn't know the word.</p>`:
       k==='impvote'?`${H(esc(c.q))}${opt(x.sus.map(i=>P(i)?.n||'Gone'))}${cnt}`:
       k==='bluffv'?`${H(esc(c.q))}${opt(x.o)}${cnt}`:
