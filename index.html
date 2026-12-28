@@ -105,6 +105,18 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 .bots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}.bots button{min-height:44px;padding:6px 12px}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.set label{font-size:15px;font-weight:700;color:var(--muted)}.set select{margin-top:4px}
 
+/* team line-up */
+.line{min-height:100%;padding:20px 2.4vw;display:flex;flex-direction:column;gap:min(18px,2.4vh)}.line header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.line .bt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.line>h1{font-size:clamp(36px,min(5vw,8vh),76px)}.line .tip{color:var(--muted)}
+.ts{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+.ts section{background:var(--panel);border:4px solid var(--c);border-radius:20px;overflow:hidden}
+.ts h2{background:var(--c);color:var(--ink);padding:10px 14px;font-size:clamp(20px,1.9vw,30px);display:flex;justify-content:space-between;gap:8px}
+.ts section>div{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;align-content:start}.ts p{color:var(--muted)}
+.ts button{display:flex;align-items:center;gap:10px;background:none;border:0;box-shadow:none;color:var(--text);padding:0;min-height:44px;text-align:left;font-size:clamp(17px,1.35vw,22px)}.ts button i{width:44px;flex:none}.ts button b{overflow-wrap:anywhere;line-height:1.1}
+.ts.many button{min-height:36px;font-size:17px}.ts.many button i{width:34px}
+@media(max-width:860px){.ts{grid-template-columns:minmax(0,1fr)}}
+.mates{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;font-weight:700}.mates span{display:flex;align-items:center;gap:6px}.mates i{width:32px}
+
 /* table */
 .table{height:100%;min-height:560px;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);gap:10px 16px;padding:10px 14px 14px}
 .table header{grid-column:1/-1;display:flex;align-items:center;gap:10px}.table header .logo{margin-right:auto;font-size:21px}
@@ -3187,7 +3199,7 @@ function pub(){G.v=Math.max(G.v+1,Date.now());if(!G.test)store.set('bd_host',{at
 function send(){
   const c=G.card, hide=G.phase==='round';
   net.send('s',{v:G.v,ph:G.phase,mode:G.mode,nt:G.nt,pl:G.players.map(p=>[p.id,p.n,p.c,p.team,p.sips,p.ic||'']),
-    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,x:c.x,kk:c.kk,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:c?.x?.hide?1e6:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},ok:G.phase==='show'?G.ok||{}:{},rules:G.rules});
+    who:G.who,card:c&&{id:c.id,k:c.k,q:c.q,o:c.o,n:c.n,d:c.d,x:c.x,kk:c.kk,t:hide?undefined:c.t},die:G.phase==='move'?G.die:0,left:G.paused?null:c?.x?.hide?1e6:G.left,full:G.full,voted:Object.keys(G.votes),dr:G.phase==='show'?G.drinks:{},ok:G.phase==='show'?G.ok||{}:{},rules:G.rules,rv:G.rv&&team()?1:0});
 }
 const num=(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b;
 function onPhone(m){
@@ -3259,7 +3271,9 @@ const smallest=()=>{const c=Array(G.nt).fill(0);G.players.forEach(p=>c[p.team]++
 const paint=()=>G.players.forEach((p,i)=>p.c=G.mode==='teams'?COL[p.team]:p.c&&p.own?p.c:(p.own=1,COL[i%COL.length]));
 const unit=p=>({id:p.id,name:p.n,c:p.c,pos:0,skip:false,ri:0});
 function start(){
-  if(G.players.length<2)return; beep(520);beep(660,.12,.12);beep(780,.2,.24);
+  if(G.players.length<2)return;
+  if(team()&&!G.rv){G.rv=1;beep(520);beep(780,.2,.12);pub();return draw()}   // show who is on which team first
+  G.rv=0;beep(520);beep(660,.12,.12);beep(780,.2,.24);
   if(G.mode==='solo')G.units=shuffle(G.players.map(unit));
   else G.units=TEAM.slice(0,G.nt).map((n,i)=>({id:'t'+i,t:i,name:n,c:COL[i],pos:0,skip:false,ri:0}));
   next();
@@ -3454,7 +3468,17 @@ function draw(){
   if(!net.up())h+=status();
   put($('#stage'),h);$('#sec').textContent=Math.max(0,Math.ceil(G.left/1000));$('#bar').style.width=Math.max(0,G.left/(G.full||1)*100)+'%';$('#clk').style.visibility=/move|test|intro/.test(G.phase)||c?.x?.hide?'hidden':'';
 }
+// who is on which team; the game starts from here
+function lineup(){
+  const ts=TEAM.slice(0,G.nt).map((t,i)=>[t,i,G.players.filter(p=>p.team===i)]),big=Math.max(...ts.map(t=>t[2].length));
+  if(!put(app,`<div class="line"><header>${LOGO}<div class="bt"><button class="ghost" id="back">Back to the lobby</button><button class="ghost" id="mix">Shuffle teams</button><button class="go" id="start"${G.players.length<2?' disabled':''}>Start the game</button></div></header>
+  <h1>Know your team</h1><div class="ts${big>7||G.nt>6?' many':''}" style="--n:${G.nt<4?G.nt:Math.ceil(G.nt/2)}">${ts.map(([t,i,a])=>`<section style="--c:${COL[i]}"><h2>${t}<span>${a.length}</span></h2><div>${a.map(p=>`<button data-p="${p.id}" title="Move or remove ${esc(p.n)}"><i>${cup(p.c,face(p))}</i><b>${esc(p.n)}</b></button>`).join('')||'<p>Nobody yet</p>'}</div></section>`).join('')}</div><p class="tip">Tap a name to move someone. ${G.players.length} players, room ${G.code}.</p></div>`))return;
+  $('#start').onclick=()=>start();$('#back').onclick=()=>{G.rv=0;pub();draw()};
+  $('#mix').onclick=()=>{shuffle(G.players).forEach((p,i)=>{p.team=i%G.nt});paint();pub();draw()};
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>person(b.dataset.p));
+}
 function lobby(){
+  if(G.rv&&team())return lineup();
   const sel=(id,l,o,v)=>`<label>${l}<select id="${id}">${o.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select></label>`;
   const online=/^https?:/.test(location.protocol)&&!/^(localhost|127)/.test(location.hostname);
   const r=put(app,`<div class="lobby"><header>${LOGO}<button class="ghost" id="how">How to play</button></header>
@@ -3468,7 +3492,7 @@ function lobby(){
   $('#mode').onchange=e=>{G.mode=e.target.value;G.players.forEach(p=>p.own=0);paint();pub();draw()};
   $('#b1').onclick=()=>addBots(1);$('#b5').onclick=()=>addBots(5);if($('#b0'))$('#b0').onclick=()=>{G.players=G.players.filter(p=>!p.bot);pub();draw()};
   $('#how').onclick=howTo;$('#copy').onclick=e=>{const b=e.target;navigator.clipboard.writeText(base()+'#'+G.code).then(()=>b.textContent='Copied',()=>b.textContent=base().replace(/^https?:\/\//,'')+'#'+G.code)};
-  $('#start').onclick=start;app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>person(b.dataset.p));
+  $('#start').onclick=()=>start();app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>person(b.dataset.p));
 }
 function finale(){
   const o1=[...G.players].sort((a,b)=>b.sips-a.sips),s=o1[0],l=o1.at(-1),tot=u=>members(u).reduce((n,p)=>n+p.sips,0),w=team()?[...G.units].sort((a,b)=>tot(b)-tot(a))[0]:o1[1];
@@ -3574,6 +3598,7 @@ function phone(code){
     const key=s.ph+(c?.id||'')+(s.who||'');if(key!==shown){shown=key;shownAt=Date.now();if(s.ph!=='round')mine=null}
     if(s.ph==='show'&&s.ok?.[me]!==undefined&&flashed!==c.id){flashed=c.id;flash(s.ok[me])}
     if(s.left==null){wrap('<h1>Paused</h1><p>Good time for a refill.</p>','',top);return}
+    if(s.ph==='lobby'&&s.rv){const ms=s.pl.filter(q=>q[3]===p[3]&&q[0]!==me);wrap(`<p>You're on</p><div class="phrase" style="background:${COL[p[3]]};font-size:34px">${TEAM[p[3]]}</div>${ms.length?`<p>with</p><div class="mates">${ms.map(q=>`<span><i>${cup(q[2],q[5]||ini(q[1]))}</i>${esc(q[1])}</span>`).join('')}</div>`:'<p>Just you for now.</p>'}<p>The host starts the game when everyone is ready.</p>`,'',top);return}
     if(s.ph==='lobby'){if(wrap(`<h1>You're in</h1><p>${s.mode==='teams'?'You\'re with '+TEAM[p[3]]+'. ':''}Watch the big screen. <span id="cnt"></span></p><p>Want a different emoji? Tap one.</p>${picker()}`,'',top)){act('[data-i]',d=>out({t:'icon',x:d.i}));$('#rand').onclick=()=>out({t:'icon',x:randomIcon()})}$('#cnt').textContent=plural(s.pl.length,'player')+' so far.';markIcons(p[5]);return}
     if(s.ph==='roll'){
       if(mineTurn){if(buzz!==key){buzz=key;navigator.vibrate?.([120,80,120])}
