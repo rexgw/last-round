@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
 <title>Bad Decisions</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D9FA57'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='16' text-anchor='middle'%3EBD%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Good friends. Bad decisions. One screen, and everyone plays on their phone.">
@@ -11,6 +12,10 @@
 :root{color-scheme:dark;--bg:#171719;--panel:#242427;--raised:#27282B;--line:#464649;--text:#F7F4E7;--muted:#B7B5B0;--ink:#171719;--lime:#D9FA57;--lav:#AB9AFF;--sky:#84CAFF;--pink:#FF719F;--peach:#FFA77D;--amber:#FFBD42;--teal:#5DE1BE;--sh:4px 4px 0 #000}
 *{box-sizing:border-box;min-width:0}
 html,body,#app{height:100%}
+/* phones: no pull-to-refresh, no boosted text, no text selection or long-press menu on buttons */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overscroll-behavior:none}
+button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 Arial,Helvetica,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3,.big{font-family:"Archivo Black","Arial Black",Arial,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
 h1,.up{text-transform:uppercase}
@@ -72,12 +77,16 @@ input,select{min-height:52px;border:3px solid #000;border-radius:12px;padding:10
 .em{height:1em;width:1em;vertical-align:-.14em;pointer-events:none}.picker .em{height:32px;width:32px;vertical-align:middle}
 .stick{position:sticky;bottom:12px}
 .flash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:"Archivo Black","Arial Black",sans-serif;animation:flash .35s ease-out}.flash span{font-size:200px;line-height:1}.flash b{font-weight:900;font-size:52px;letter-spacing:-.03em;text-transform:uppercase}.good{background:#0aa82f}.bad{background:#ff0019}@keyframes flash{from{background:#fff}}
-.tap{flex:1;font-size:40px!important;min-height:46vh;width:100%;background:var(--amber)!important;text-transform:uppercase}.tap.now{background:#fff!important}.tap.lav{background:var(--lav)!important}
+.tap{touch-action:none;flex:1;font-size:40px!important;min-height:46vh;width:100%;background:var(--amber)!important;text-transform:uppercase}.tap.now{background:#fff!important}.tap.lav{background:var(--lav)!important}
 .phrase{font:900 clamp(22px,7vw,30px)/1.2 "Archivo Black","Arial Black",Arial,sans-serif;background:var(--lav);color:var(--ink);border:3px solid #000;border-radius:14px;padding:16px;box-shadow:var(--sh);user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
 .phrase.huge{font-size:clamp(40px,14vw,64px);letter-spacing:.06em}
 .ink{font:900 clamp(52px,19vw,92px)/1 "Archivo Black","Arial Black",Arial,sans-serif;background:var(--bg);border:3px solid #000;border-radius:14px;padding:22px 6px;letter-spacing:-.03em}
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid9 button{aspect-ratio:1;padding:0;font:900 32px/1 "Archivo Black","Arial Black",Arial,sans-serif}.grid9 .off{background:var(--teal);opacity:.35}
 .shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* the on-screen keyboard is open: keep the prompt, the box and the button in view together */
+@media(max-width:860px) and (max-height:480px) and (orientation:portrait){.phone{padding:8px 12px;gap:8px}.phone:has(#tx,#g) .me,.phone:has(#tx,#g) .chip{display:none}.phone .mid{gap:8px}.pan{padding:10px 12px;gap:8px}.phrase{padding:10px;font-size:22px}.phrase.huge{font-size:34px!important}.pan .opts{gap:8px}.pan .opts button{min-height:48px;padding:8px 14px;font-size:20px}.phone h1.q{font-size:21px}}
+@media(orientation:landscape) and (max-height:480px){.phone:has(#tx,#g) .me,.phone:has(#tx,#g) .chip{display:none}.phone{padding:8px 12px;gap:8px}.pan{padding:10px 12px;gap:8px}}
 
 /* lobby */
 .lobby{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4vw;padding:20px 2.4vw 24px;align-content:start;grid-template-rows:auto 1fr}
@@ -3480,6 +3489,7 @@ function phone(code){
   const out=m=>n.send('c',{p:me,...m});
   const n=link(code,['s','p/'+me],(m,t)=>{if(t!=='s'){if(m.c&&m.r){priv=m;if(s)view()}return}if(!Array.isArray(m.pl)||(s&&m.v<s.v))return;s=m;at=Date.now();view()},()=>out({t:'hi'}));
   setInterval(()=>{if(!document.hidden)out({t:'ping'})},8000);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('button'))e.preventDefault()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){n.wake();out({t:'hi'});if(s?.pl.some(p=>p[0]===me))awake()}});
   // resend an unconfirmed answer, and keep the clock moving
   setInterval(()=>{if(mine&&s&&s.ph==='round'&&s.card.id===mine.c&&!s.voted.includes(me)&&Date.now()-sent>2000){sent=Date.now();out(mine)}
@@ -3501,7 +3511,7 @@ function phone(code){
   const loc=c=>{if(L.id!==c.id){clearInterval(L.iv);L={id:c.id,t0:performance.now()}}return L};
   const since=()=>Math.round(performance.now()-L.t0);
   const shake=e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');navigator.vibrate?.(80)};
-  const textBox=(ph,b='Lock it in',num)=>`<form class="opts"><input id="tx" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${num?'inputmode="numeric"':''} aria-label="${ph}" placeholder="${ph}"><button class="go">${b}</button></form>`;
+  const textBox=(ph,b='Lock it in',num)=>`<form class="opts"><input id="tx" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" ${num?'inputmode="numeric"':''} aria-label="${ph}" placeholder="${ph}"><button class="go">${b}</button></form>`;
   const onText=f=>{const t=$('#tx');t.onpaste=e=>e.preventDefault();$('form').onsubmit=e=>{e.preventDefault();if(t.value.trim())f(t.value.trim(),t)}};
   const race=want=>onText((v,t)=>{if(norm(v)===norm(want))vote(1,since());else shake(t)});
   // 3, 2, 1, then f()
@@ -3549,7 +3559,7 @@ function phone(code){
     if(!p){
       if(joining){wrap('<h1>Joining</h1><p>One second.</p>');return}
       const tm=s.mode==='teams';
-      if(put(app,`<form class="phone">${LOGO}<div class="mid"><h1>What do we call you?</h1><input id="nm" maxlength="14" autocomplete="off" aria-label="Your name" placeholder="Your name">${tm?`<p>Pick a team, or leave it and we'll even things out.</p><div class="opts two">${TEAM.slice(0,s.nt).map((t,i)=>`<button type="button" data-t="${i}" style="background:${COL[i]};color:#171719">${t}</button>`).join('')}</div>`:''}<p>Pick your emoji. Faded ones are taken.</p>${picker()}<button class="go stick">Join the party</button></div></form>`)){
+      if(put(app,`<form class="phone">${LOGO}<div class="mid"><h1>What do we call you?</h1><input id="nm" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Your name" placeholder="Your name">${tm?`<p>Pick a team, or leave it and we'll even things out.</p><div class="opts two">${TEAM.slice(0,s.nt).map((t,i)=>`<button type="button" data-t="${i}" style="background:${COL[i]};color:#171719">${t}</button>`).join('')}</div>`:''}<p>Pick your emoji. Faded ones are taken.</p>${picker()}<button class="go stick">Join the party</button></div></form>`)){
         $('#nm').value=nm;$('#rand').onclick=()=>{ic=randomIcon()||null;markIcons(ic);app.querySelector('.picker .on')?.scrollIntoView({block:'nearest'})};act('[data-i]',d=>{ic=ic===d.i?null:d.i;markIcons(ic)});
         const f=$('form');$('#nm').oninput=e=>nm=e.target.value;
         const mark=()=>app.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===team));mark();
@@ -3588,7 +3598,7 @@ function phone(code){
       if(c.k==='tap'){if(wrap(`<button class="go tap" id="tap">Wait for white</button>`,'',top)&&tapped!==c.id){tapped=c.id;tapS=null;clearTimeout(tapT);tapT=setTimeout(()=>{const b=$('#tap');if(b){b.classList.add('now');b.textContent='Tap!'}requestAnimationFrame(()=>tapS=performance.now());navigator.vibrate?.(60)},c.x?.d||c.d)}
         const b=$('#tap');if(b)b.onpointerdown=()=>{if(mine?.c===c.id)return;clearTimeout(tapT);vote(tapS==null?-1:Math.round(performance.now()-tapS))};return}
       const q=`<h1 class="q">${esc(c.q)}</h1>${time}`;
-      if(c.k==='guess'){if(wrap(`${q}<form class="opts"><input id="g" type="number" inputmode="numeric" step="any" aria-label="Your guess" placeholder="Your guess"><button class="go">Lock it in</button></form>`,'',top))$('form').onsubmit=e=>{e.preventDefault();const v=$('#g').valueAsNumber;if(isFinite(v))vote(v)};return}
+      if(c.k==='guess'){if(wrap(`${q}<form class="opts"><input id="g" type="number" inputmode="numeric" step="any" autocomplete="off" enterkeyhint="done" aria-label="Your guess" placeholder="Your guess"><button class="go">Lock it in</button></form>`,'',top))$('form').onsubmit=e=>{e.preventDefault();const v=$('#g').valueAsNumber;if(isFinite(v))vote(v)};return}
       const o=c.k==='likely'?s.pl.map(x=>[x[0],x[1]]):c.o.map((x,i)=>[i,x]);
       if(wrap(`${q}<div class="opts ${c.k==='likely'?'two':''}">${o.map(x=>`<button data-x="${x[0]}">${esc(x[1])}</button>`).join('')}</div>`,'',top))act('[data-x]',d=>vote(c.k==='likely'?d.x:+d.x));return}
     if(s.ph==='show'){const d=s.dr[me];
